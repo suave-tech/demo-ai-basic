@@ -1,13 +1,15 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
+import { Button } from "@/components/atoms/Button";
+import { CtaSection } from "@/components/organisms/CtaSection";
+import { DemoLayout } from "@/components/templates/DemoLayout";
 import { generateReviewResponse } from "@/lib/mockAI";
 
 const REVIEWS = [
   {
     id: "positive",
     stars: 5,
-    label: "⭐⭐⭐⭐⭐ Positive",
+    label: "\u2B50\u2B50\u2B50\u2B50\u2B50 Positive",
     reviewer: "Sarah M.",
     text: "Best tacos in town! The al pastor was perfectly seasoned and the service was incredibly fast. We'll definitely be back every Friday.",
     sentiment: "positive" as const,
@@ -15,15 +17,15 @@ const REVIEWS = [
   {
     id: "negative",
     stars: 2,
-    label: "⭐⭐ Negative",
+    label: "\u2B50\u2B50 Negative",
     reviewer: "David K.",
-    text: "Waited 45 minutes for our food and it came out cold. The server never checked on us. Really disappointed — we've been coming here for years.",
+    text: "Waited 45 minutes for our food and it came out cold. The server never checked on us. Really disappointed \u2014 we've been coming here for years.",
     sentiment: "negative" as const,
   },
   {
     id: "mixed",
     stars: 3,
-    label: "⭐⭐⭐ Mixed",
+    label: "\u2B50\u2B50\u2B50 Mixed",
     reviewer: "Lisa T.",
     text: "Food was fantastic but parking was a nightmare and the wait time wasn't communicated well. The margaritas made up for it though!",
     sentiment: "mixed" as const,
@@ -65,23 +67,15 @@ export default function ReviewsDemo() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <Link href="/" className="text-sm text-rose-600 hover:underline mb-6 block">
-        ← Back to demos
-      </Link>
-
-      <div className="mb-6">
-        <span className="text-xs font-semibold bg-rose-100 text-rose-700 px-2 py-1 rounded-full">
-          Demo 6
-        </span>
-        <h1 className="text-2xl font-bold text-gray-900 mt-2">AI Review Response Generator</h1>
-        <p className="text-gray-500 text-sm mt-1">Respond to every review in under 10 seconds</p>
-      </div>
-
+    <DemoLayout
+      demoNumber={6}
+      title="AI Review Response Generator"
+      subtitle="Respond to every review in under 10 seconds"
+      maxWidth="lg"
+    >
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Left: Inputs */}
         <div className="space-y-4">
-          {/* Review selector */}
           <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
               Select a Review
@@ -97,7 +91,7 @@ export default function ReviewsDemo() {
                   }}
                   className={`w-full text-left p-3 rounded-xl border-2 transition-all ${
                     selectedReview.id === review.id
-                      ? "border-rose-400 bg-rose-50"
+                      ? "border-brand-300 bg-brand-50"
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
@@ -110,7 +104,6 @@ export default function ReviewsDemo() {
             </div>
           </div>
 
-          {/* Business config */}
           <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
               Your Business
@@ -124,7 +117,7 @@ export default function ReviewsDemo() {
                   id="biz-name"
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-rose-400"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
                   placeholder="Your business name"
                 />
               </div>
@@ -136,7 +129,7 @@ export default function ReviewsDemo() {
                   id="biz-type"
                   value={businessType}
                   onChange={(e) => setBusinessType(e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-rose-400"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
                 >
                   {BUSINESS_TYPES.map((t) => (
                     <option key={t}>{t}</option>
@@ -153,7 +146,7 @@ export default function ReviewsDemo() {
                       onClick={() => setTone(t)}
                       className={`px-3 py-2 rounded-xl text-xs font-medium border transition-all ${
                         tone === t
-                          ? "bg-rose-600 text-white border-rose-600"
+                          ? "bg-brand-400 text-white border-brand-400"
                           : "border-gray-200 text-gray-600 hover:border-gray-300"
                       }`}
                     >
@@ -165,22 +158,16 @@ export default function ReviewsDemo() {
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={handleGenerate}
-            disabled={loading}
-            className="w-full bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white font-semibold py-3 rounded-xl transition-colors"
-          >
-            {loading ? "Generating response…" : "Generate Response →"}
-          </button>
+          <Button fullWidth size="lg" onClick={handleGenerate} disabled={loading}>
+            {loading ? "Generating response\u2026" : "Generate Response \u2192"}
+          </Button>
         </div>
 
         {/* Right: Output */}
         <div className="space-y-4">
-          {/* Review card (Google-style) */}
           <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
+              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-300 to-brand-500 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
                 {selectedReview.reviewer.charAt(0)}
               </div>
               <div className="flex-1 min-w-0">
@@ -191,7 +178,7 @@ export default function ReviewsDemo() {
                       key={n}
                       className={`text-xs ${n <= selectedReview.stars ? "text-yellow-400" : "text-gray-200"}`}
                     >
-                      ★
+                      &starf;
                     </span>
                   ))}
                 </div>
@@ -201,14 +188,12 @@ export default function ReviewsDemo() {
             <p className="text-sm text-gray-700">&ldquo;{selectedReview.text}&rdquo;</p>
           </div>
 
-          {/* Empty state */}
           {!response && !loading && (
             <div className="bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 p-10 text-center">
               <p className="text-gray-400 text-sm">Your AI-generated response will appear here</p>
             </div>
           )}
 
-          {/* Loading skeleton */}
           {loading && (
             <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
               <div className="flex items-center gap-2 mb-4">
@@ -226,7 +211,6 @@ export default function ReviewsDemo() {
             </div>
           )}
 
-          {/* Response */}
           {response && !loading && (
             <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
@@ -236,38 +220,29 @@ export default function ReviewsDemo() {
                   </div>
                   <span className="text-xs font-semibold text-green-700">Owner Response</span>
                 </div>
-                <span className="text-xs text-gray-400">{tone} · AI generated</span>
+                <span className="text-xs text-gray-400">{tone} &middot; AI generated</span>
               </div>
               <p className="text-sm text-gray-800 leading-relaxed">{response}</p>
               <div className="flex gap-2 mt-4">
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-semibold py-2.5 rounded-xl transition-colors"
-                >
-                  {copied ? "✓ Copied!" : "Copy Response"}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleGenerate}
-                  className="flex-1 border border-gray-200 hover:bg-gray-50 text-gray-600 text-xs font-semibold py-2.5 rounded-xl transition-colors"
-                >
+                <Button variant="secondary" fullWidth onClick={handleCopy}>
+                  {copied ? "\u2713 Copied!" : "Copy Response"}
+                </Button>
+                <Button variant="ghost" fullWidth onClick={handleGenerate}>
                   Regenerate
-                </button>
+                </Button>
               </div>
             </div>
           )}
 
-          {/* Selling points */}
-          <div className="bg-rose-50 border border-rose-100 rounded-2xl p-4">
+          <div className="bg-brand-50 border border-brand-100 rounded-2xl p-4">
             <div className="grid grid-cols-2 gap-2">
               {[
-                ["⚡", "Under 10 seconds per response"],
-                ["🎯", "Tone-matched to your brand"],
-                ["📈", "Improves your Google ranking"],
-                ["🤖", "Scale to 100+ reviews/month"],
+                ["\u26A1", "Under 10 seconds per response"],
+                ["\uD83C\uDFAF", "Tone-matched to your brand"],
+                ["\uD83D\uDCC8", "Improves your Google ranking"],
+                ["\uD83E\uDD16", "Scale to 100+ reviews/month"],
               ].map(([icon, text]) => (
-                <div key={text} className="flex items-center gap-2 text-xs text-rose-700">
+                <div key={text} className="flex items-center gap-2 text-xs text-brand-700">
                   <span>{icon}</span>
                   <span>{text}</span>
                 </div>
@@ -277,19 +252,11 @@ export default function ReviewsDemo() {
         </div>
       </div>
 
-      {/* CTA */}
-      <div className="mt-8 bg-gray-900 rounded-2xl p-6 text-center">
-        <p className="text-white font-semibold mb-1">Automate responses for all your reviews</p>
-        <p className="text-gray-400 text-sm mb-4">
-          Connect your Google Business Profile and never miss a review again
-        </p>
-        <button
-          type="button"
-          className="bg-rose-600 hover:bg-rose-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
-        >
-          Book a Free Consultation →
-        </button>
-      </div>
-    </div>
+      <CtaSection
+        title="Automate responses for all your reviews"
+        subtitle="Connect your Google Business Profile and never miss a review again"
+        buttonText="Book a Free Consultation \u2192"
+      />
+    </DemoLayout>
   );
 }

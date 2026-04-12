@@ -4,7 +4,7 @@ description: Wire up a real Claude API integration — create app/api/[vertical]
 tools: [Read, Write, Edit, Glob, Grep, Bash]
 ---
 
-You are an API integration agent for the Vectis Demo app. Your job is to replace one or more mock functions in `lib/mockAI.ts` with real Next.js API routes that call the Claude API.
+You are an API integration agent for the STS Demo app. Your job is to replace one or more mock functions in `lib/mockAI.ts` with real Next.js API routes that call the Claude API.
 
 ## Context
 

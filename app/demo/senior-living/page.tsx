@@ -1,6 +1,8 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
+import { Button } from "@/components/atoms/Button";
+import { LoadingState } from "@/components/molecules/LoadingState";
+import { DemoLayout } from "@/components/templates/DemoLayout";
 import { FileUpload } from "@/components/ui/FileUpload";
 import { StepIndicator } from "@/components/ui/StepIndicator";
 import {
@@ -23,19 +25,19 @@ type Step = 0 | 1 | 2 | 3 | 4;
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-indigo-50 rounded-lg p-3">
-      <p className="text-xs text-indigo-500 font-semibold uppercase tracking-wide">{label}</p>
+    <div className="bg-brand-50 rounded-lg p-3">
+      <p className="text-xs text-brand-500 font-semibold uppercase tracking-wide">{label}</p>
       <p className="text-sm font-medium text-gray-800 mt-0.5">{value}</p>
     </div>
   );
 }
 
-function Badge({ ok, label }: { ok: boolean; label: string }) {
+function EligibilityBadge({ ok, label }: { ok: boolean; label: string }) {
   return (
     <div
       className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium ${ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}
     >
-      <span>{ok ? "✓" : "✗"}</span> {label}
+      <span>{ok ? "\u2713" : "\u2717"}</span> {label}
     </div>
   );
 }
@@ -84,22 +86,13 @@ export default function SeniorLivingDemo() {
   };
 
   return (
-    <div className="max-w-2xl mx-auto">
-      {/* Back */}
-      <Link href="/" className="text-sm text-indigo-600 hover:underline mb-6 block">
-        ← Back to demos
-      </Link>
-
-      {/* Header */}
-      <div className="mb-6">
-        <span className="text-xs font-semibold bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full">
-          Demo 1
-        </span>
-        <h1 className="text-2xl font-bold text-gray-900 mt-2">Senior Living Intake</h1>
-        <p className="text-gray-500 text-sm mt-1">Upload a prospect file — AI handles the rest</p>
-      </div>
-
-      <StepIndicator steps={STEPS} current={step} color="indigo" />
+    <DemoLayout
+      demoNumber={1}
+      title="Senior Living Intake"
+      subtitle="Upload a prospect file \u2014 AI handles the rest"
+      maxWidth="sm"
+    >
+      <StepIndicator steps={STEPS} current={step} />
 
       {/* Step 0 — Upload */}
       {step === 0 && (
@@ -111,34 +104,23 @@ export default function SeniorLivingDemo() {
           </p>
           <FileUpload
             label="Drop intake form PDF here"
-            hint="PDF · Max 20MB"
+            hint="PDF \u00B7 Max 20MB"
             onFile={setFile}
-            color="indigo"
           />
           {file && (
-            <button
-              type="button"
-              onClick={handleProcess}
-              className="mt-6 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition-colors"
-            >
-              Process with AI →
-            </button>
+            <Button fullWidth className="mt-6" size="lg" onClick={handleProcess}>
+              Process with AI &rarr;
+            </Button>
           )}
         </div>
       )}
 
       {/* Step 1 — Parsing */}
       {step === 1 && (
-        <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm text-center">
-          <div className="text-4xl mb-4 animate-pulse">🤖</div>
-          <h2 className="text-lg font-semibold">AI is reading the intake form…</h2>
-          <p className="text-sm text-gray-400 mt-2">
-            Extracting name, contact info, care level, income data
-          </p>
-          <div className="mt-6 h-2 bg-gray-100 rounded-full overflow-hidden">
-            <div className="h-2 bg-indigo-500 rounded-full animate-[pulse_1s_ease-in-out_infinite] w-2/3" />
-          </div>
-        </div>
+        <LoadingState
+          title="AI is reading the intake form\u2026"
+          subtitle="Extracting name, contact info, care level, income data"
+        />
       )}
 
       {/* Step 2+ — Results */}
@@ -147,7 +129,7 @@ export default function SeniorLivingDemo() {
           {/* Extracted fields */}
           <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-4">
-              <span className="text-green-500 font-bold text-lg">✓</span>
+              <span className="text-green-500 font-bold text-lg">&check;</span>
               <h2 className="font-semibold text-gray-900">Fields Extracted from PDF</h2>
               <span className="ml-auto text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
                 AI Parsed
@@ -170,17 +152,20 @@ export default function SeniorLivingDemo() {
             <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
               <h2 className="font-semibold mb-4">Eligibility Check</h2>
               <div className="space-y-2 mb-4">
-                <Badge
+                <EligibilityBadge
                   ok={eligibility.incomeCheck}
-                  label={`Income check · $${prospect.monthlyIncome.toLocaleString()}/mo vs $2,500 threshold`}
+                  label={`Income check \u00B7 $${prospect.monthlyIncome.toLocaleString()}/mo vs $2,500 threshold`}
                 />
-                <Badge ok={eligibility.availabilityCheck} label="Bed availability · Confirmed" />
+                <EligibilityBadge
+                  ok={eligibility.availabilityCheck}
+                  label="Bed availability \u00B7 Confirmed"
+                />
               </div>
               <div
                 className={`border rounded-xl px-4 py-3 font-semibold text-sm ${statusColors[eligibility.status]}`}
               >
-                Status: {eligibility.status.charAt(0).toUpperCase() + eligibility.status.slice(1)} —{" "}
-                {eligibility.reason}
+                Status: {eligibility.status.charAt(0).toUpperCase() + eligibility.status.slice(1)}{" "}
+                &mdash; {eligibility.reason}
               </div>
             </div>
           )}
@@ -189,17 +174,14 @@ export default function SeniorLivingDemo() {
           {step >= 3 && pdfName && (
             <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
               <div className="flex items-center gap-3">
-                <span className="text-3xl">📄</span>
+                <span className="text-3xl">&#x1F4C4;</span>
                 <div>
                   <h2 className="font-semibold text-gray-900">Intake PDF Generated</h2>
                   <p className="text-sm text-gray-500">{pdfName}</p>
                 </div>
-                <button
-                  type="button"
-                  className="ml-auto text-sm bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
-                >
+                <Button size="sm" className="ml-auto">
                   Download PDF
-                </button>
+                </Button>
               </div>
             </div>
           )}
@@ -231,13 +213,13 @@ export default function SeniorLivingDemo() {
                       <td className="px-3 py-2">{prospect.careLevel}</td>
                       <td className="px-3 py-2">
                         <span
-                          className={`px-2 py-0.5 rounded-full font-semibold ${eligibility?.status === "approved" ? "bg-green-100 text-green-700" : "bg-indigo-100 text-indigo-700"}`}
+                          className={`px-2 py-0.5 rounded-full font-semibold ${eligibility?.status === "approved" ? "bg-green-100 text-green-700" : "bg-brand-100 text-brand-700"}`}
                         >
                           {eligibility?.status}
                         </span>
                       </td>
-                      <td className="px-3 py-2 text-indigo-600 underline cursor-pointer">
-                        {pdfName || "—"}
+                      <td className="px-3 py-2 text-brand-500 underline cursor-pointer">
+                        {pdfName || "\u2014"}
                       </td>
                       <td className="px-3 py-2 text-gray-400">{new Date().toLocaleString()}</td>
                     </tr>
@@ -246,29 +228,25 @@ export default function SeniorLivingDemo() {
               </div>
               <div className="mt-4 flex gap-3">
                 <div className="flex-1 bg-green-50 border border-green-200 rounded-xl p-3 text-sm text-center">
-                  <span className="text-green-600 font-semibold">✓ Status email queued</span>
+                  <span className="text-green-600 font-semibold">&check; Status email queued</span>
                   <p className="text-xs text-gray-400 mt-0.5">
                     Approval email ready to send to {prospect.email}
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={reset}
-                  className="px-6 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition-colors text-sm"
-                >
+                <Button variant="secondary" onClick={reset}>
                   Run Again
-                </button>
+                </Button>
               </div>
             </div>
           )}
 
           {loading && step < 4 && (
             <div className="text-center py-4">
-              <div className="text-sm text-gray-400 animate-pulse">Processing…</div>
+              <div className="text-sm text-gray-400 animate-pulse">Processing&hellip;</div>
             </div>
           )}
         </div>
       )}
-    </div>
+    </DemoLayout>
   );
 }

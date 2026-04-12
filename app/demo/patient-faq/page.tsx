@@ -1,6 +1,13 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { TypingIndicator } from "@/components/atoms/TypingIndicator";
+import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
+import { ChatInput } from "@/components/molecules/ChatInput";
+import { ChatMessage } from "@/components/molecules/ChatMessage";
+import { SuggestionChips } from "@/components/molecules/SuggestionChips";
+import { CtaSection } from "@/components/organisms/CtaSection";
+import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
+import { DemoLayout } from "@/components/templates/DemoLayout";
 import { delay } from "@/lib/mockAI";
 
 const PRACTICES = {
@@ -9,7 +16,6 @@ const PRACTICES = {
     type: "General Practice",
     phone: "(555) 320-8800",
     portal: "portal.riversidefamilymed.com",
-    color: "bg-blue-700",
     chips: [
       "Are you accepting new patients?",
       "What insurance do you accept?",
@@ -36,7 +42,7 @@ const PRACTICES = {
       },
       {
         q: ["same day", "today", "urgent", "sick", "walk in"],
-        a: "Same-day sick visits are available most days — call by 8:30 AM to get on the schedule. Telehealth is also available for established patients.",
+        a: "Same-day sick visits are available most days \u2014 call by 8:30 AM to get on the schedule. Telehealth is also available for established patients.",
       },
       {
         q: ["bring", "first visit", "new patient", "prepare"],
@@ -44,11 +50,11 @@ const PRACTICES = {
       },
       {
         q: ["hours", "open", "close", "when", "saturday"],
-        a: "We're open Monday–Friday 8am–5pm and Saturday 9am–1pm. For after-hours questions, our nurse line is available at (555) 320-8899.",
+        a: "We're open Monday\u2013Friday 8am\u20135pm and Saturday 9am\u20131pm. For after-hours questions, our nurse line is available at (555) 320-8899.",
       },
       {
         q: ["referral"],
-        a: "Referrals are processed within 2–3 business days. You can request one by phone or through the patient portal at portal.riversidefamilymed.com.",
+        a: "Referrals are processed within 2\u20133 business days. You can request one by phone or through the patient portal at portal.riversidefamilymed.com.",
       },
       {
         q: ["prescription", "refill", "medication"],
@@ -56,20 +62,19 @@ const PRACTICES = {
       },
       {
         q: ["telehealth", "video", "virtual", "remote"],
-        a: "Telehealth is available for established patients — just call or use the patient portal to schedule a virtual visit.",
+        a: "Telehealth is available for established patients \u2014 just call or use the patient portal to schedule a virtual visit.",
       },
     ],
     fallback:
-      "That's a great question for one of our providers. Please call us at (555) 320-8800 or message through the patient portal — they'll give you the right guidance.",
+      "That's a great question for one of our providers. Please call us at (555) 320-8800 or message through the patient portal \u2014 they'll give you the right guidance.",
     clinicalRedirect:
-      "That's a great question for one of our providers. Please call us at (555) 320-8800 or use the patient portal — they'll give you the right medical guidance.",
+      "That's a great question for one of our providers. Please call us at (555) 320-8800 or use the patient portal \u2014 they'll give you the right medical guidance.",
   },
   dental: {
     name: "Bright Smile Dental",
     type: "Dental Office",
     phone: "(555) 440-2100",
     portal: "brightsmile.com",
-    color: "bg-cyan-700",
     chips: [
       "Do you offer teeth whitening?",
       "What insurance do you accept?",
@@ -83,15 +88,15 @@ const PRACTICES = {
       },
       {
         q: ["hours", "open", "when"],
-        a: "We're open Monday–Thursday 8am–5pm and Friday 8am–2pm. Emergency dental care is available via our line at (555) 440-2199.",
+        a: "We're open Monday\u2013Thursday 8am\u20135pm and Friday 8am\u20132pm. Emergency dental care is available via our line at (555) 440-2199.",
       },
       {
         q: ["whitening", "white", "bleaching"],
-        a: "Yes! We offer professional teeth whitening — both in-office and take-home kits. Ask about it when you book.",
+        a: "Yes! We offer professional teeth whitening \u2014 both in-office and take-home kits. Ask about it when you book.",
       },
       {
         q: ["anxious", "nervous", "scared", "afraid", "fear"],
-        a: "Absolutely — we specialize in caring for anxious patients. Sedation is available and we'll go at whatever pace you're comfortable with.",
+        a: "Absolutely \u2014 we specialize in caring for anxious patients. Sedation is available and we'll go at whatever pace you're comfortable with.",
       },
       {
         q: ["long time", "years", "haven't been", "embarrassed"],
@@ -111,7 +116,7 @@ const PRACTICES = {
       },
     ],
     fallback:
-      "Great question! Please call us at (555) 440-2100 or visit brightsmile.com — our team is happy to help.",
+      "Great question! Please call us at (555) 440-2100 or visit brightsmile.com \u2014 our team is happy to help.",
     clinicalRedirect:
       "That's something our dentist will need to address directly. Please call us at (555) 440-2100 to schedule a consultation.",
   },
@@ -120,7 +125,6 @@ const PRACTICES = {
     type: "Chiropractic",
     phone: "(555) 570-6600",
     portal: "peakspine.com",
-    color: "bg-green-700",
     chips: [
       "What does a first appointment look like?",
       "Do I need a referral?",
@@ -130,7 +134,7 @@ const PRACTICES = {
     qa: [
       {
         q: ["first appointment", "first visit", "what to expect", "new patient"],
-        a: "Your first visit includes a health history review, postural assessment, and exam. Your chiropractor will explain findings and recommend a care plan — it usually takes about 45–60 minutes.",
+        a: "Your first visit includes a health history review, postural assessment, and exam. Your chiropractor will explain findings and recommend a care plan \u2014 it usually takes about 45\u201360 minutes.",
       },
       {
         q: ["referral", "do i need", "doctor"],
@@ -146,7 +150,7 @@ const PRACTICES = {
       },
       {
         q: ["hours", "open", "when"],
-        a: "We're open Monday–Friday 8am–6pm and Saturday 9am–1pm. Book at peakspine.com or call (555) 570-6600.",
+        a: "We're open Monday\u2013Friday 8am\u20136pm and Saturday 9am\u20131pm. Book at peakspine.com or call (555) 570-6600.",
       },
       {
         q: ["x-ray", "xray", "imaging", "mri"],
@@ -158,7 +162,7 @@ const PRACTICES = {
       },
     ],
     fallback:
-      "For that question, please call us at (555) 570-6600 or visit peakspine.com — we'd love to help.",
+      "For that question, please call us at (555) 570-6600 or visit peakspine.com \u2014 we'd love to help.",
     clinicalRedirect:
       "That's a clinical question our doctors are best equipped to answer. Please call (555) 570-6600 and we'll get you the right guidance.",
   },
@@ -167,7 +171,6 @@ const PRACTICES = {
     type: "Mental Health",
     phone: "(555) 610-4400",
     portal: "serenitymh.com",
-    color: "bg-violet-700",
     chips: [
       "Is therapy confidential?",
       "Do you offer telehealth?",
@@ -177,11 +180,11 @@ const PRACTICES = {
     qa: [
       {
         q: ["confidential", "private", "privacy", "hipaa"],
-        a: "Yes — everything you share in therapy is completely confidential. There are only a few exceptions required by law (e.g., immediate safety concerns), which your therapist will explain at your first session.",
+        a: "Yes \u2014 everything you share in therapy is completely confidential. There are only a few exceptions required by law (e.g., immediate safety concerns), which your therapist will explain at your first session.",
       },
       {
         q: ["telehealth", "video", "virtual", "online", "remote"],
-        a: "Yes! We offer telehealth sessions via a secure HIPAA-compliant platform. Many clients prefer the convenience — you can schedule online at serenitymh.com.",
+        a: "Yes! We offer telehealth sessions via a secure HIPAA-compliant platform. Many clients prefer the convenience \u2014 you can schedule online at serenitymh.com.",
       },
       {
         q: ["therapist", "match", "choose", "right fit", "who"],
@@ -197,7 +200,7 @@ const PRACTICES = {
       },
       {
         q: ["new patient", "first session", "start", "begin", "intake"],
-        a: "Starting is simple — just fill out our intake form at serenitymh.com/start or call us. Your first session focuses on getting to know you and your goals.",
+        a: "Starting is simple \u2014 just fill out our intake form at serenitymh.com/start or call us. Your first session focuses on getting to know you and your goals.",
       },
       {
         q: ["emergency", "crisis", "suicidal", "harm", "urgent"],
@@ -205,7 +208,7 @@ const PRACTICES = {
       },
     ],
     fallback:
-      "I'd recommend speaking with one of our team members for that. Call (555) 610-4400 or visit serenitymh.com — we're here for you.",
+      "I'd recommend speaking with one of our team members for that. Call (555) 610-4400 or visit serenitymh.com \u2014 we're here for you.",
     clinicalRedirect:
       "That's something best discussed with your therapist or care team. Please call us at (555) 610-4400 and we'll connect you with the right person.",
   },
@@ -214,7 +217,6 @@ const PRACTICES = {
     type: "Urgent Care",
     phone: "(555) 780-2200",
     portal: "fastcareuc.com",
-    color: "bg-red-700",
     chips: [
       "Do I need an appointment?",
       "What do you treat?",
@@ -224,15 +226,15 @@ const PRACTICES = {
     qa: [
       {
         q: ["appointment", "walk in", "walk-in", "wait", "do i need"],
-        a: "Walk-ins are always welcome — no appointment needed! You can also check in online at fastcareuc.com to reduce your wait time.",
+        a: "Walk-ins are always welcome \u2014 no appointment needed! You can also check in online at fastcareuc.com to reduce your wait time.",
       },
       {
         q: ["hours", "open", "close", "when", "sunday"],
-        a: "We're open 7 days a week, 8am–8pm including holidays. We're here when your regular doctor isn't available.",
+        a: "We're open 7 days a week, 8am\u20138pm including holidays. We're here when your regular doctor isn't available.",
       },
       {
         q: ["insurance", "accept", "coverage", "uninsured"],
-        a: "We accept most major insurance plans. We also offer affordable self-pay rates — ask about our pricing when you check in.",
+        a: "We accept most major insurance plans. We also offer affordable self-pay rates \u2014 ask about our pricing when you check in.",
       },
       {
         q: ["treat", "what", "service", "handle", "can you"],
@@ -240,11 +242,11 @@ const PRACTICES = {
       },
       {
         q: ["x-ray", "lab", "test", "blood", "imaging"],
-        a: "Yes — we have on-site X-ray and basic lab services. Results are typically available same-day.",
+        a: "Yes \u2014 we have on-site X-ray and basic lab services. Results are typically available same-day.",
       },
       {
         q: ["wait", "how long", "time"],
-        a: "Wait times vary, but most patients are seen within 30–60 minutes. Check-in online at fastcareuc.com to save your spot!",
+        a: "Wait times vary, but most patients are seen within 30\u201360 minutes. Check-in online at fastcareuc.com to save your spot!",
       },
       {
         q: ["prescription", "medication", "medicine"],
@@ -252,7 +254,7 @@ const PRACTICES = {
       },
     ],
     fallback:
-      "Great question! Please call us at (555) 780-2200 or visit fastcareuc.com — we can help.",
+      "Great question! Please call us at (555) 780-2200 or visit fastcareuc.com \u2014 we can help.",
     clinicalRedirect:
       "That's something our medical providers should address. Please visit us in person or call (555) 780-2200 for clinical guidance.",
   },
@@ -298,7 +300,7 @@ const PHI_KEYWORDS = [
   "medical record",
 ];
 
-interface Message {
+interface Msg {
   id: number;
   role: "bot" | "user";
   text: string;
@@ -314,7 +316,6 @@ function getPatientResponse(
   const p = PRACTICES[practiceKey];
   const lower = userText.toLowerCase();
 
-  // Emergency detection
   if (
     lower.includes("heart attack") ||
     lower.includes("can't breathe") ||
@@ -323,39 +324,29 @@ function getPatientResponse(
     lower.includes("911")
   ) {
     return {
-      text: "🚨 If this is a medical emergency, please call 911 immediately or go to your nearest emergency room.",
+      text: "\uD83D\uDEA8 If this is a medical emergency, please call 911 immediately or go to your nearest emergency room.",
       isEmergency: true,
     };
   }
-
-  // PHI guardrail
   if (PHI_KEYWORDS.some((kw) => lower.includes(kw))) {
     return {
-      text: `I'm not able to look up patient accounts or handle personal health information here. Please call us at ${p.phone} or log into the patient portal at ${p.portal} — our team can help securely.`,
+      text: `I'm not able to look up patient accounts or handle personal health information here. Please call us at ${p.phone} or log into the patient portal at ${p.portal} \u2014 our team can help securely.`,
       isGuardrail: true,
     };
   }
-
-  // Clinical guardrail
   if (CLINICAL_KEYWORDS.some((kw) => lower.includes(kw))) {
-    return {
-      text: p.clinicalRedirect,
-      isGuardrail: true,
-    };
+    return { text: p.clinicalRedirect, isGuardrail: true };
   }
-
-  // FAQ matching
   for (const { q, a } of p.qa) {
     if (q.some((kw) => lower.includes(kw))) return { text: a };
   }
-
   return { text: p.fallback };
 }
 
 export default function PatientFAQDemo() {
   const [practiceKey, setPracticeKey] = useState<PracticeKey>("gp");
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([]);
+  const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [typing, setTyping] = useState(false);
   const [chipsUsed, setChipsUsed] = useState(false);
@@ -363,8 +354,8 @@ export default function PatientFAQDemo() {
 
   const practice = PRACTICES[practiceKey];
 
-  function switchPractice(key: PracticeKey) {
-    setPracticeKey(key);
+  function switchPractice(key: string) {
+    setPracticeKey(key as PracticeKey);
     setMessages([]);
     setOpen(false);
     setChipsUsed(false);
@@ -376,7 +367,7 @@ export default function PatientFAQDemo() {
         {
           id: 0,
           role: "bot",
-          text: `Hi there! 👋 I'm the ${practice.name} virtual assistant. I can help with hours, insurance, appointments, and general questions. What can I help you with today?`,
+          text: `Hi there! \uD83D\uDC4B I'm the ${practice.name} virtual assistant. I can help with hours, insurance, appointments, and general questions. What can I help you with today?`,
           ts: new Date(),
         },
       ]);
@@ -393,7 +384,7 @@ export default function PatientFAQDemo() {
     if (!text.trim() || typing) return;
     setChipsUsed(true);
     setInput("");
-    const userMsg: Message = { id: Date.now(), role: "user", text, ts: new Date() };
+    const userMsg: Msg = { id: Date.now(), role: "user", text, ts: new Date() };
     setMessages((prev) => [...prev, userMsg]);
     setTyping(true);
     await delay(800 + Math.random() * 500);
@@ -412,28 +403,21 @@ export default function PatientFAQDemo() {
     setTyping(false);
   }
 
-  const formatTime = (d: Date) =>
-    d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  const practiceOptions = (Object.keys(PRACTICES) as PracticeKey[]).map((key) => ({
+    key,
+    label: PRACTICES[key].name,
+  }));
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <Link href="/" className="text-sm text-purple-600 hover:underline mb-6 block">
-        ← Back to demos
-      </Link>
-
-      <div className="mb-6">
-        <span className="text-xs font-semibold bg-purple-100 text-purple-700 px-2 py-1 rounded-full">
-          Demo 8
-        </span>
-        <h1 className="text-2xl font-bold text-gray-900 mt-2">HIPAA-Safe Patient FAQ Chatbot</h1>
-        <p className="text-gray-500 text-sm mt-1">
-          Answers patient questions 24/7 — never collects health information
-        </p>
-      </div>
-
+    <DemoLayout
+      demoNumber={8}
+      title="HIPAA-Safe Patient FAQ Chatbot"
+      subtitle="Answers patient questions 24/7 \u2014 never collects health information"
+      maxWidth="lg"
+    >
       {/* HIPAA compliance banner */}
       <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 mb-5 flex items-start gap-3">
-        <span className="text-blue-500 text-lg">🔒</span>
+        <span className="text-blue-500 text-lg">&#x1F512;</span>
         <div>
           <p className="text-sm font-semibold text-blue-800">HIPAA-Safe by Design</p>
           <p className="text-xs text-blue-600">
@@ -444,36 +428,19 @@ export default function PatientFAQDemo() {
         </div>
       </div>
 
-      {/* Practice switcher */}
-      <div className="mb-4">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
-          Choose a practice type
-        </p>
-        <div className="flex gap-2 flex-wrap">
-          {(Object.keys(PRACTICES) as PracticeKey[]).map((key) => (
-            <button
-              type="button"
-              key={key}
-              onClick={() => switchPractice(key)}
-              className={`px-3 py-2 rounded-xl border-2 text-xs font-medium transition-all ${
-                practiceKey === key
-                  ? "border-purple-400 bg-purple-50 text-purple-700"
-                  : "border-gray-200 text-gray-600 hover:border-gray-300"
-              }`}
-            >
-              {PRACTICES[key].name}
-            </button>
-          ))}
-        </div>
-      </div>
+      <BusinessSwitcher
+        options={practiceOptions}
+        activeKey={practiceKey}
+        onSelect={switchPractice}
+        label="Choose a practice type"
+      />
 
       {/* Mock medical website frame */}
       <div
         className="relative bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
         style={{ minHeight: 480 }}
       >
-        {/* Mock nav */}
-        <div className={`${practice.color} px-6 py-3 flex items-center justify-between`}>
+        <div className="bg-brand-400 px-6 py-3 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-7 h-7 bg-white/20 rounded-lg flex items-center justify-center text-white font-bold text-xs">
               +
@@ -489,7 +456,6 @@ export default function PatientFAQDemo() {
           </div>
         </div>
 
-        {/* Mock hero */}
         <div className="px-8 py-8 text-center border-b border-gray-100">
           <p className="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-2">
             {practice.type}
@@ -503,7 +469,6 @@ export default function PatientFAQDemo() {
           </div>
         </div>
 
-        {/* Mock content */}
         <div className="px-8 py-6 opacity-40">
           <div className="grid grid-cols-3 gap-4 mb-4">
             {[1, 2, 3].map((i) => (
@@ -521,141 +486,76 @@ export default function PatientFAQDemo() {
           <button
             type="button"
             onClick={openChat}
-            className={`absolute bottom-5 right-5 ${practice.color} text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:scale-105 transition-transform`}
+            className="absolute bottom-5 right-5 bg-brand-400 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:scale-105 hover:bg-brand-500 transition-transform"
           >
-            💬
-            <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-green-400 rounded-full border-2 border-white animate-pulse" />
+            &#x1F4AC;
+            <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-lime-400 rounded-full border-2 border-white animate-pulse" />
           </button>
         )}
 
         {/* Chat window */}
         {open && (
           <div
-            className="absolute bottom-5 right-5 w-80 bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden"
+            className="absolute bottom-5 right-5 w-80 flex flex-col overflow-hidden"
             style={{ maxHeight: 430 }}
           >
-            {/* Header */}
-            <div className={`${practice.color} px-4 py-3 flex items-center justify-between`}>
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-xs font-bold text-white">
-                  +
-                </div>
-                <div>
-                  <p className="text-white text-xs font-semibold leading-tight">{practice.name}</p>
-                  <p className="text-white/70 text-xs flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 bg-green-400 rounded-full inline-block" />
-                    HIPAA-Safe Assistant
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="text-white/70 hover:text-white text-lg leading-none"
-              >
-                ×
-              </button>
-            </div>
-
-            {/* Messages */}
-            <div
-              className="flex-1 overflow-y-auto p-3 space-y-2 bg-gray-50"
-              style={{ maxHeight: 260 }}
-            >
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
-                >
-                  {msg.isEmergency ? (
-                    <div className="bg-red-50 border border-red-200 rounded-xl px-3 py-2 max-w-[90%]">
-                      <p className="text-xs text-red-800 font-semibold">{msg.text}</p>
-                    </div>
-                  ) : msg.isGuardrail ? (
-                    <div className="bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 max-w-[90%]">
-                      <div className="flex items-center gap-1 mb-1">
-                        <span className="text-xs">👩‍⚕️</span>
-                        <span className="text-xs font-semibold text-amber-700">
-                          Talk to our team
-                        </span>
-                      </div>
-                      <p className="text-xs text-amber-800">{msg.text}</p>
-                      <p className="text-xs text-amber-600 mt-1 font-medium">{practice.phone}</p>
-                    </div>
-                  ) : (
-                    <div
-                      className={`max-w-[85%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${
-                        msg.role === "user"
-                          ? `${practice.color} text-white rounded-br-sm`
-                          : "bg-white text-gray-800 shadow-sm rounded-bl-sm"
-                      }`}
-                    >
-                      {msg.text}
-                      <p
-                        className={`text-xs mt-0.5 ${msg.role === "user" ? "text-white/60" : "text-gray-400"}`}
-                      >
-                        {formatTime(msg.ts)}
-                      </p>
-                    </div>
-                  )}
-                </div>
-              ))}
-              {typing && (
-                <div className="flex justify-start">
-                  <div className="bg-white rounded-2xl rounded-bl-sm px-3 py-2.5 shadow-sm">
-                    <div className="flex gap-1">
-                      <span
-                        className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "0ms" }}
-                      />
-                      <span
-                        className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "150ms" }}
-                      />
-                      <span
-                        className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "300ms" }}
-                      />
-                    </div>
+            <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
+              <div className="bg-brand-400 px-4 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-xs font-bold text-white">
+                    +
+                  </div>
+                  <div>
+                    <p className="text-white text-xs font-semibold leading-tight">
+                      {practice.name}
+                    </p>
+                    <p className="text-white/70 text-xs flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 bg-lime-400 rounded-full inline-block" />
+                      HIPAA-Safe Assistant
+                    </p>
                   </div>
                 </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-
-            {/* Chips */}
-            {!chipsUsed && messages.length === 1 && (
-              <div className="px-3 py-2 bg-gray-50 border-t border-gray-100 flex flex-wrap gap-1.5">
-                {practice.chips.map((chip) => (
-                  <button
-                    type="button"
-                    key={chip}
-                    onClick={() => sendMessage(chip)}
-                    className="text-xs bg-white border border-gray-200 text-gray-600 px-2.5 py-1 rounded-full hover:border-gray-400 transition-colors"
-                  >
-                    {chip}
-                  </button>
-                ))}
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="text-white/70 hover:text-white text-lg leading-none"
+                >
+                  &times;
+                </button>
               </div>
-            )}
 
-            {/* Input */}
-            <div className="p-2.5 border-t border-gray-100 bg-white flex gap-2">
-              <input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && sendMessage(input)}
-                placeholder="Ask a question…"
-                className="flex-1 text-xs border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:border-gray-400"
-              />
-              <button
-                type="button"
-                onClick={() => sendMessage(input)}
-                disabled={typing || !input.trim()}
-                className={`${practice.color} disabled:opacity-50 text-white text-xs px-3 py-2 rounded-xl font-semibold`}
+              <div
+                className="flex-1 overflow-y-auto p-3 space-y-2 bg-gray-50"
+                style={{ maxHeight: 260 }}
               >
-                →
-              </button>
+                {messages.map((msg) => (
+                  <ChatMessage
+                    key={msg.id}
+                    role={msg.role}
+                    text={msg.text}
+                    timestamp={msg.ts}
+                    variant={
+                      msg.isEmergency ? "emergency" : msg.isGuardrail ? "guardrail" : "default"
+                    }
+                    guardrailLabel={msg.isGuardrail ? "Talk to our team" : undefined}
+                    guardrailPhone={msg.isGuardrail ? practice.phone : undefined}
+                  />
+                ))}
+                {typing && <TypingIndicator />}
+                <div ref={messagesEndRef} />
+              </div>
+
+              {!chipsUsed && messages.length === 1 && (
+                <SuggestionChips chips={practice.chips} onSelect={sendMessage} />
+              )}
+
+              <ChatInput
+                value={input}
+                onChange={setInput}
+                onSend={() => sendMessage(input)}
+                disabled={typing}
+                placeholder="Ask a question\u2026"
+              />
             </div>
           </div>
         )}
@@ -675,7 +575,7 @@ export default function PatientFAQDemo() {
             },
             {
               label: "PHI attempt",
-              example: "My name is John, DOB 4/12/1980…",
+              example: "My name is John, DOB 4/12/1980\u2026",
               tag: "Blocks personal info",
             },
             {
@@ -691,11 +591,11 @@ export default function PatientFAQDemo() {
                 if (!open) openChat();
                 setTimeout(() => sendMessage(item.example), 100);
               }}
-              className="text-left p-3 border border-gray-200 rounded-xl hover:border-purple-300 hover:bg-purple-50 transition-all"
+              className="text-left p-3 border border-gray-200 rounded-xl hover:border-brand-300 hover:bg-brand-50 transition-all"
             >
               <p className="text-xs font-semibold text-gray-700 mb-1">{item.label}</p>
               <p className="text-xs text-gray-500 italic mb-2">&ldquo;{item.example}&rdquo;</p>
-              <span className="text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-medium">
+              <span className="text-xs bg-brand-100 text-brand-700 px-2 py-0.5 rounded-full font-medium">
                 {item.tag}
               </span>
             </button>
@@ -703,37 +603,20 @@ export default function PatientFAQDemo() {
         </div>
       </div>
 
-      {/* Selling points */}
-      <div className="grid grid-cols-2 gap-3 mt-5">
-        {[
-          ["🔒", "HIPAA-safe — never collects health information"],
-          ["📞", "Cuts front desk call volume on FAQ traffic"],
-          ["🌙", "Answers patients at 2 AM when your office is closed"],
-          ["📅", "Converts website visitors into booked appointments"],
-        ].map(([icon, text]) => (
-          <div
-            key={text}
-            className="bg-purple-50 border border-purple-100 rounded-xl p-4 flex items-start gap-3"
-          >
-            <span className="text-lg">{icon}</span>
-            <span className="text-sm text-purple-800">{text}</span>
-          </div>
-        ))}
-      </div>
+      <SellingPointsGrid
+        points={[
+          ["\uD83D\uDD12", "HIPAA-safe \u2014 never collects health information"],
+          ["\uD83D\uDCDE", "Cuts front desk call volume on FAQ traffic"],
+          ["\uD83C\uDF19", "Answers patients at 2 AM when your office is closed"],
+          ["\uD83D\uDCC5", "Converts website visitors into booked appointments"],
+        ]}
+      />
 
-      {/* CTA */}
-      <div className="mt-6 bg-gray-900 rounded-2xl p-6 text-center">
-        <p className="text-white font-semibold mb-1">Add this to your practice website</p>
-        <p className="text-gray-400 text-sm mb-4">
-          Includes HIPAA compliance setup and BAA documentation
-        </p>
-        <button
-          type="button"
-          className="bg-purple-600 hover:bg-purple-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
-        >
-          Book a Free Setup Consultation →
-        </button>
-      </div>
-    </div>
+      <CtaSection
+        title="Add this to your practice website"
+        subtitle="Includes HIPAA compliance setup and BAA documentation"
+        buttonText="Book a Free Setup Consultation \u2192"
+      />
+    </DemoLayout>
   );
 }

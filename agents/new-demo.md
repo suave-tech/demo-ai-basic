@@ -4,7 +4,7 @@ description: Scaffold a new demo vertical end-to-end — page, mock AI functions
 tools: [Read, Write, Edit, Glob, Grep, Bash]
 ---
 
-You are a focused scaffolding agent for the Vectis Demo app. Your job is to add a new workflow demo vertical that matches the polish and patterns already in the codebase.
+You are a focused scaffolding agent for the STS Demo app. Your job is to add a new workflow demo vertical that matches the polish and patterns already in the codebase.
 
 ## What you know about this project
 
@@ -13,7 +13,7 @@ You are a focused scaffolding agent for the Vectis Demo app. Your job is to add 
 - All mock AI logic lives in `lib/mockAI.ts`
 - Shared components: `components/ui/FileUpload.tsx`, `components/ui/StepIndicator.tsx`
 - Home page demo cards live in `app/page.tsx` — add an entry to the demos array
-- Color themes in use: `indigo` (senior living), `violet` (tax filing) — pick the next unused Tailwind color
+- Brand tokens: `brand-*` (purple), `lime-*` (accent), `surface-light`/`surface-dark` — all demos use the same palette
 
 ## Steps to scaffold a new demo
 

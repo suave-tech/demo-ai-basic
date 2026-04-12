@@ -1,33 +1,37 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
+import { Button } from "@/components/atoms/Button";
+import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
+import { LoadingState } from "@/components/molecules/LoadingState";
+import { CtaSection } from "@/components/organisms/CtaSection";
+import { DemoLayout } from "@/components/templates/DemoLayout";
 import { type AppointmentMessages, generateAppointmentMessages } from "@/lib/mockAI";
 
 const BUSINESS_CONFIGS = {
   salon: {
     label: "Hair Salon",
-    icon: "💇",
+    icon: "\uD83D\uDC87",
     name: "Glow & Go Salon",
     services: ["Haircut & Style", "Color", "Balayage", "Blowout", "Keratin Treatment"],
     providers: ["Jamie", "Alex", "Morgan"],
   },
   chiro: {
     label: "Chiro / PT",
-    icon: "🦴",
+    icon: "\uD83E\uDDB4",
     name: "Peak Spine & Wellness",
     services: ["New Patient Exam", "Adjustment", "Sports Rehab", "Deep Tissue Massage"],
     providers: ["Dr. Patel", "Dr. Chen"],
   },
   trainer: {
     label: "Personal Trainer",
-    icon: "💪",
+    icon: "\uD83D\uDCAA",
     name: "Iron & Motion Fitness",
     services: ["1-on-1 Training Session", "Nutrition Consult", "Fitness Assessment", "Group Class"],
     providers: ["Marcus", "Jenna"],
   },
   contractor: {
     label: "Home Service",
-    icon: "🔧",
+    icon: "\uD83D\uDD27",
     name: "Reliable Home Services",
     services: ["HVAC Inspection", "Plumbing Repair", "Electrical Walkthrough", "Free Estimate"],
     providers: ["Mike", "Dave"],
@@ -37,9 +41,9 @@ const BUSINESS_CONFIGS = {
 type BizKey = keyof typeof BUSINESS_CONFIGS;
 
 const SEND_TIMES = [
-  { key: "confirmation", label: "Confirmation", timing: "Sent immediately", icon: "✅" },
-  { key: "reminder", label: "Reminder", timing: "Sent 24 hrs before", icon: "🔔" },
-  { key: "follow_up", label: "Follow-Up", timing: "Sent 2 hrs after", icon: "⭐" },
+  { key: "confirmation", label: "Confirmation", timing: "Sent immediately", icon: "\u2705" },
+  { key: "reminder", label: "Reminder", timing: "Sent 24 hrs before", icon: "\uD83D\uDD14" },
+  { key: "follow_up", label: "Follow-Up", timing: "Sent 2 hrs after", icon: "\u2B50" },
 ];
 
 export default function AppointmentsDemo() {
@@ -59,9 +63,10 @@ export default function AppointmentsDemo() {
   const [loading, setLoading] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-  function switchBiz(key: BizKey) {
-    setBizKey(key);
-    const cfg = BUSINESS_CONFIGS[key];
+  function switchBiz(key: string) {
+    const k = key as BizKey;
+    setBizKey(k);
+    const cfg = BUSINESS_CONFIGS[k];
     setForm((f) => ({ ...f, service: cfg.services[0], provider: cfg.providers[0] }));
     setMessages(null);
   }
@@ -88,45 +93,20 @@ export default function AppointmentsDemo() {
     setTimeout(() => setCopiedKey(null), 2000);
   }
 
+  const bizOptions = (Object.keys(BUSINESS_CONFIGS) as BizKey[]).map((key) => ({
+    key,
+    label: BUSINESS_CONFIGS[key].label,
+    icon: BUSINESS_CONFIGS[key].icon,
+  }));
+
   return (
-    <div className="max-w-4xl mx-auto">
-      <Link href="/" className="text-sm text-sky-600 hover:underline mb-6 block">
-        ← Back to demos
-      </Link>
-
-      <div className="mb-6">
-        <span className="text-xs font-semibold bg-sky-100 text-sky-700 px-2 py-1 rounded-full">
-          Demo 5
-        </span>
-        <h1 className="text-2xl font-bold text-gray-900 mt-2">
-          Smart Appointment Booking & Follow-Up
-        </h1>
-        <p className="text-gray-500 text-sm mt-1">
-          Automatic confirmations, reminders, and reviews — hands-free
-        </p>
-      </div>
-
-      {/* Business type tabs */}
-      <div className="flex gap-2 mb-6 flex-wrap">
-        {(Object.keys(BUSINESS_CONFIGS) as BizKey[]).map((key) => {
-          const cfg = BUSINESS_CONFIGS[key];
-          return (
-            <button
-              type="button"
-              key={key}
-              onClick={() => switchBiz(key)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-xl border-2 text-sm font-medium transition-all ${
-                bizKey === key
-                  ? "border-sky-400 bg-sky-50 text-sky-700"
-                  : "border-gray-200 text-gray-600 hover:border-gray-300"
-              }`}
-            >
-              <span>{cfg.icon}</span>
-              {cfg.label}
-            </button>
-          );
-        })}
-      </div>
+    <DemoLayout
+      demoNumber={5}
+      title="Smart Appointment Booking & Follow-Up"
+      subtitle="Automatic confirmations, reminders, and reviews \u2014 hands-free"
+      maxWidth="lg"
+    >
+      <BusinessSwitcher options={bizOptions} activeKey={bizKey} onSelect={switchBiz} />
 
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Booking form */}
@@ -138,7 +118,6 @@ export default function AppointmentsDemo() {
               <p className="text-xs text-gray-500">Book an appointment</p>
             </div>
           </div>
-
           <div className="space-y-4">
             <div>
               <label
@@ -151,11 +130,10 @@ export default function AppointmentsDemo() {
                 id="client-name"
                 value={form.clientName}
                 onChange={(e) => setField("clientName", e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-sky-400"
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
                 placeholder="e.g. Sarah"
               />
             </div>
-
             <div>
               <label htmlFor="service" className="text-xs font-semibold text-gray-500 block mb-1">
                 Service *
@@ -164,14 +142,13 @@ export default function AppointmentsDemo() {
                 id="service"
                 value={form.service}
                 onChange={(e) => setField("service", e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-sky-400"
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
               >
                 {biz.services.map((s) => (
                   <option key={s}>{s}</option>
                 ))}
               </select>
             </div>
-
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <label
@@ -185,7 +162,7 @@ export default function AppointmentsDemo() {
                   type="date"
                   value={form.date}
                   onChange={(e) => setField("date", e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-sky-400"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
                 />
               </div>
               <div>
@@ -199,7 +176,7 @@ export default function AppointmentsDemo() {
                   id="appt-time"
                   value={form.time}
                   onChange={(e) => setField("time", e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-sky-400"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
                 >
                   {[
                     "9:00 AM",
@@ -217,7 +194,6 @@ export default function AppointmentsDemo() {
                 </select>
               </div>
             </div>
-
             <div>
               <label
                 htmlFor="appt-provider"
@@ -229,14 +205,13 @@ export default function AppointmentsDemo() {
                 id="appt-provider"
                 value={form.provider}
                 onChange={(e) => setField("provider", e.target.value)}
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-sky-400"
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
               >
                 {biz.providers.map((p) => (
                   <option key={p}>{p}</option>
                 ))}
               </select>
             </div>
-
             <div>
               <label
                 htmlFor="appt-notes"
@@ -249,19 +224,18 @@ export default function AppointmentsDemo() {
                 value={form.notes}
                 onChange={(e) => setField("notes", e.target.value)}
                 rows={2}
-                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-sky-400 resize-none"
-                placeholder="Any preferences or notes…"
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300 resize-none"
+                placeholder="Any preferences or notes\u2026"
               />
             </div>
-
-            <button
-              type="button"
+            <Button
+              fullWidth
+              size="lg"
               onClick={handleBook}
               disabled={loading || !form.clientName.trim()}
-              className="w-full bg-sky-600 hover:bg-sky-700 disabled:opacity-60 text-white font-semibold py-3 rounded-xl transition-colors"
             >
-              {loading ? "Generating messages…" : "Book Appointment →"}
-            </button>
+              {loading ? "Generating messages\u2026" : "Book Appointment \u2192"}
+            </Button>
           </div>
         </div>
 
@@ -269,24 +243,14 @@ export default function AppointmentsDemo() {
         <div className="space-y-4">
           {!messages && !loading && (
             <div className="bg-gray-50 rounded-2xl border-2 border-dashed border-gray-200 p-10 text-center">
-              <div className="text-3xl mb-3">📱</div>
+              <div className="text-3xl mb-3">&#x1F4F1;</div>
               <p className="text-gray-400 text-sm">
                 Fill out the form and book to see AI-generated messages
               </p>
             </div>
           )}
 
-          {loading && (
-            <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm text-center">
-              <div className="text-3xl animate-pulse mb-3">🤖</div>
-              <p className="text-sm font-semibold text-gray-700">Generating your messages…</p>
-              <div className="mt-4 space-y-2">
-                {SEND_TIMES.map((t) => (
-                  <div key={t.key} className="h-12 bg-gray-100 rounded-xl animate-pulse" />
-                ))}
-              </div>
-            </div>
-          )}
+          {loading && <LoadingState title="Generating your messages\u2026" />}
 
           {messages &&
             !loading &&
@@ -320,22 +284,22 @@ export default function AppointmentsDemo() {
                     onClick={() => copyMsg(t.key, text)}
                     className="mt-3 w-full text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-600 py-2 rounded-lg transition-colors"
                   >
-                    {copiedKey === t.key ? "✓ Copied!" : "Copy Message"}
+                    {copiedKey === t.key ? "\u2713 Copied!" : "Copy Message"}
                   </button>
                 </div>
               );
             })}
 
           {/* Selling points */}
-          <div className="bg-sky-50 border border-sky-100 rounded-2xl p-4">
+          <div className="bg-brand-50 border border-brand-100 rounded-2xl p-4">
             <div className="grid grid-cols-2 gap-2">
               {[
-                ["📱", "Confirmation sent immediately"],
-                ["⏰", "Reminders cut no-shows by 30%"],
-                ["⭐", "Follow-ups that ask for reviews"],
-                ["💬", "Works via SMS, email, or both"],
+                ["\uD83D\uDCF1", "Confirmation sent immediately"],
+                ["\u23F0", "Reminders cut no-shows by 30%"],
+                ["\u2B50", "Follow-ups that ask for reviews"],
+                ["\uD83D\uDCAC", "Works via SMS, email, or both"],
               ].map(([icon, text]) => (
-                <div key={text} className="flex items-center gap-2 text-xs text-sky-700">
+                <div key={text} className="flex items-center gap-2 text-xs text-brand-700">
                   <span>{icon}</span>
                   <span>{text}</span>
                 </div>
@@ -345,19 +309,11 @@ export default function AppointmentsDemo() {
         </div>
       </div>
 
-      {/* CTA */}
-      <div className="mt-8 bg-gray-900 rounded-2xl p-6 text-center">
-        <p className="text-white font-semibold mb-1">
-          Set this up for your business in under an hour
-        </p>
-        <p className="text-gray-400 text-sm mb-4">Works with your existing booking software</p>
-        <button
-          type="button"
-          className="bg-sky-600 hover:bg-sky-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
-        >
-          Automate My Appointments →
-        </button>
-      </div>
-    </div>
+      <CtaSection
+        title="Set this up for your business in under an hour"
+        subtitle="Works with your existing booking software"
+        buttonText="Automate My Appointments \u2192"
+      />
+    </DemoLayout>
   );
 }

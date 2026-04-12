@@ -1,6 +1,11 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
+import { Button } from "@/components/atoms/Button";
+import { TypingIndicator } from "@/components/atoms/TypingIndicator";
+import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
+import { CtaSection } from "@/components/organisms/CtaSection";
+import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
+import { DemoLayout } from "@/components/templates/DemoLayout";
 import {
   getInventoryResponse,
   INVENTORY_PRESETS,
@@ -10,10 +15,10 @@ import {
 } from "@/lib/mockAI";
 
 const BUSINESS_TYPES = [
-  { key: "restaurant", label: "Restaurant", icon: "🍽️" },
-  { key: "retail", label: "Retail Shop", icon: "👗" },
-  { key: "salon", label: "Salon / Spa", icon: "💇" },
-  { key: "contractor", label: "Contractor", icon: "🔧" },
+  { key: "restaurant", label: "Restaurant", icon: "\uD83C\uDF7D\uFE0F" },
+  { key: "retail", label: "Retail Shop", icon: "\uD83D\uDC57" },
+  { key: "salon", label: "Salon / Spa", icon: "\uD83D\uDC87" },
+  { key: "contractor", label: "Contractor", icon: "\uD83D\uDD27" },
 ];
 
 const STATUS_STYLES = {
@@ -81,40 +86,20 @@ export default function InventoryDemo() {
   const lowCount = items.filter((i) => inventoryStatus(i) === "low").length;
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <Link href="/" className="text-sm text-amber-600 hover:underline mb-6 block">
-        ← Back to demos
-      </Link>
-
-      <div className="mb-6">
-        <span className="text-xs font-semibold bg-amber-100 text-amber-700 px-2 py-1 rounded-full">
-          Demo 4
-        </span>
-        <h1 className="text-2xl font-bold text-gray-900 mt-2">Smart Inventory Assistant</h1>
-        <p className="text-gray-500 text-sm mt-1">Never run out of stock again</p>
-      </div>
-
-      {/* Business type tabs */}
-      <div className="flex gap-2 mb-6 flex-wrap">
-        {BUSINESS_TYPES.map((bt) => (
-          <button
-            type="button"
-            key={bt.key}
-            onClick={() => switchBusiness(bt.key)}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl border-2 text-sm font-medium transition-all ${
-              businessType === bt.key
-                ? "border-amber-400 bg-amber-50 text-amber-700"
-                : "border-gray-200 text-gray-600 hover:border-gray-300"
-            }`}
-          >
-            <span>{bt.icon}</span>
-            {bt.label}
-          </button>
-        ))}
-      </div>
+    <DemoLayout
+      demoNumber={4}
+      title="Smart Inventory Assistant"
+      subtitle="Never run out of stock again"
+      maxWidth="lg"
+    >
+      <BusinessSwitcher
+        options={BUSINESS_TYPES}
+        activeKey={businessType}
+        onSelect={switchBusiness}
+      />
 
       <div className="grid lg:grid-cols-5 gap-6">
-        {/* Inventory table — 3 cols */}
+        {/* Inventory table */}
         <div className="lg:col-span-3 space-y-4">
           <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
             <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
@@ -123,7 +108,7 @@ export default function InventoryDemo() {
                   {INVENTORY_PRESETS[businessType].businessName}
                 </h2>
                 <p className="text-xs text-gray-500 mt-0.5">
-                  Edit quantities inline — AI updates in real time
+                  Edit quantities inline &mdash; AI updates in real time
                 </p>
               </div>
               <div className="flex gap-2">
@@ -153,11 +138,11 @@ export default function InventoryDemo() {
                           <span
                             className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${STATUS_BADGE[status]}`}
                           >
-                            {status === "ok" ? "✓ OK" : status === "low" ? "Low" : "Out"}
+                            {status === "ok" ? "\u2713 OK" : status === "low" ? "Low" : "Out"}
                           </span>
                         </div>
                         <p className="text-xs text-gray-500 mt-0.5">
-                          Par: {item.par} {item.unit} · {item.supplier}
+                          Par: {item.par} {item.unit} &middot; {item.supplier}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 flex-shrink-0">
@@ -166,7 +151,7 @@ export default function InventoryDemo() {
                           min="0"
                           value={item.current}
                           onChange={(e) => updateQty(item.id, e.target.value)}
-                          className="w-16 text-center border border-gray-200 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:border-amber-400"
+                          className="w-16 text-center border border-gray-200 rounded-lg px-2 py-1 text-sm font-semibold focus:outline-none focus:border-brand-300"
                         />
                         <span className="text-xs text-gray-400">{item.unit}</span>
                       </div>
@@ -177,7 +162,6 @@ export default function InventoryDemo() {
             </div>
           </div>
 
-          {/* Quick stats */}
           <div className="grid grid-cols-3 gap-3">
             {[
               { label: "Total Items", value: items.length, color: "text-gray-800" },
@@ -195,15 +179,13 @@ export default function InventoryDemo() {
           </div>
         </div>
 
-        {/* Chat panel — 2 cols */}
+        {/* Chat panel */}
         <div className="lg:col-span-2 flex flex-col">
           <div className="bg-white rounded-2xl border border-gray-200 shadow-sm flex flex-col h-full">
             <div className="px-5 py-4 border-b border-gray-100">
               <h2 className="font-semibold text-gray-900">AI Assistant</h2>
               <p className="text-xs text-gray-500">Ask anything about your inventory</p>
             </div>
-
-            {/* Messages */}
             <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[280px]">
               {chat.length === 0 && (
                 <p className="text-sm text-gray-400 text-center pt-6">
@@ -216,7 +198,7 @@ export default function InventoryDemo() {
                     <div
                       className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm ${
                         msg.role === "user"
-                          ? "bg-amber-500 text-white rounded-br-sm"
+                          ? "bg-brand-400 text-white rounded-br-sm"
                           : "bg-gray-100 text-gray-800 rounded-bl-sm"
                       }`}
                     >
@@ -226,16 +208,17 @@ export default function InventoryDemo() {
                       )}
                     </div>
                   </div>
-                  {/* Purchase order */}
                   {msg.purchaseOrder && msg.purchaseOrder.length > 0 && (
-                    <div className="mt-2 bg-amber-50 border border-amber-200 rounded-xl p-3">
-                      <p className="text-xs font-semibold text-amber-700 mb-2">📦 Purchase Order</p>
+                    <div className="mt-2 bg-brand-50 border border-brand-200 rounded-xl p-3">
+                      <p className="text-xs font-semibold text-brand-700 mb-2">
+                        &#x1F4E6; Purchase Order
+                      </p>
                       {msg.purchaseOrder.map((group) => (
                         <div key={group.supplier} className="mb-2">
                           <p className="text-xs font-bold text-gray-700">{group.supplier}</p>
                           {group.items.map((item) => (
                             <p key={item.name} className="text-xs text-gray-600 ml-2">
-                              · {item.name}: {item.qty} {item.unit}
+                              &middot; {item.name}: {item.qty} {item.unit}
                             </p>
                           ))}
                         </div>
@@ -244,29 +227,8 @@ export default function InventoryDemo() {
                   )}
                 </div>
               ))}
-              {aiLoading && (
-                <div className="flex justify-start">
-                  <div className="bg-gray-100 rounded-2xl rounded-bl-sm px-4 py-3">
-                    <div className="flex gap-1">
-                      <span
-                        className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "0ms" }}
-                      />
-                      <span
-                        className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "150ms" }}
-                      />
-                      <span
-                        className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "300ms" }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
+              {aiLoading && <TypingIndicator />}
             </div>
-
-            {/* Chips */}
             {chat.length === 0 && (
               <div className="px-4 pb-2 flex flex-wrap gap-1.5">
                 {CHIPS.map((chip) => (
@@ -274,67 +236,49 @@ export default function InventoryDemo() {
                     type="button"
                     key={chip}
                     onClick={() => sendMessage(chip)}
-                    className="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1.5 rounded-full hover:bg-amber-100 transition-colors"
+                    className="text-xs bg-brand-50 text-brand-700 border border-brand-200 px-2.5 py-1.5 rounded-full hover:bg-brand-100 transition-colors"
                   >
                     {chip}
                   </button>
                 ))}
               </div>
             )}
-
-            {/* Input */}
             <div className="p-3 border-t border-gray-100">
               <div className="flex gap-2">
                 <input
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && sendMessage(input)}
-                  placeholder="Ask about your inventory…"
-                  className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-amber-400"
+                  placeholder="Ask about your inventory\u2026"
+                  className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-300"
                 />
-                <button
-                  type="button"
+                <Button
                   onClick={() => sendMessage(input)}
                   disabled={aiLoading || !input.trim()}
-                  className="bg-amber-500 hover:bg-amber-600 disabled:opacity-50 text-white px-4 py-2 rounded-xl text-sm font-medium transition-colors"
+                  size="md"
                 >
                   Send
-                </button>
+                </Button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Selling points */}
-      <div className="grid grid-cols-2 gap-3 mt-6">
-        {[
-          ["📦", "Know exactly what to order before you run out"],
-          ["💬", "Update stock with plain English — no spreadsheets"],
-          ["🛒", "Generates a ready-to-send purchase order in seconds"],
-          ["🔗", "Connects to Toast POS, Square, Shopify, and QuickBooks"],
-        ].map(([icon, text]) => (
-          <div
-            key={text}
-            className="bg-amber-50 border border-amber-100 rounded-xl p-4 flex items-start gap-3"
-          >
-            <span className="text-lg">{icon}</span>
-            <span className="text-sm text-amber-800">{text}</span>
-          </div>
-        ))}
-      </div>
+      <SellingPointsGrid
+        points={[
+          ["\uD83D\uDCE6", "Know exactly what to order before you run out"],
+          ["\uD83D\uDCAC", "Update stock with plain English \u2014 no spreadsheets"],
+          ["\uD83D\uDED2", "Generates a ready-to-send purchase order in seconds"],
+          ["\uD83D\uDD17", "Connects to Toast POS, Square, Shopify, and QuickBooks"],
+        ]}
+      />
 
-      {/* CTA */}
-      <div className="mt-6 bg-gray-900 rounded-2xl p-6 text-center">
-        <p className="text-white font-semibold mb-1">Automate this for your business</p>
-        <p className="text-gray-400 text-sm mb-4">Connect your POS or spreadsheet in under a day</p>
-        <button
-          type="button"
-          className="bg-amber-500 hover:bg-amber-600 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
-        >
-          Connect My Inventory System →
-        </button>
-      </div>
-    </div>
+      <CtaSection
+        title="Automate this for your business"
+        subtitle="Connect your POS or spreadsheet in under a day"
+        buttonText="Connect My Inventory System \u2192"
+      />
+    </DemoLayout>
   );
 }

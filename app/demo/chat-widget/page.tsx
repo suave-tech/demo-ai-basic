@@ -1,12 +1,18 @@
 "use client";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { TypingIndicator } from "@/components/atoms/TypingIndicator";
+import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
+import { ChatInput } from "@/components/molecules/ChatInput";
+import { ChatMessage } from "@/components/molecules/ChatMessage";
+import { SuggestionChips } from "@/components/molecules/SuggestionChips";
+import { CtaSection } from "@/components/organisms/CtaSection";
+import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
+import { DemoLayout } from "@/components/templates/DemoLayout";
 import { delay } from "@/lib/mockAI";
 
 const BUSINESSES = {
   retail: {
     name: "Harbor & Hues Boutique",
-    color: "bg-pink-600",
     tagline: "Women's fashion & accessories",
     chips: [
       "What are your store hours?",
@@ -17,7 +23,7 @@ const BUSINESSES = {
     qa: [
       {
         q: ["hours", "open", "close", "when"],
-        a: "We're open Monday–Saturday 10am–7pm and Sunday 11am–5pm. Stop by anytime!",
+        a: "We're open Monday\u2013Saturday 10am\u20137pm and Sunday 11am\u20135pm. Stop by anytime!",
       },
       {
         q: ["return", "exchange", "refund"],
@@ -25,7 +31,7 @@ const BUSINESSES = {
       },
       {
         q: ["shipping", "delivery", "ship"],
-        a: "We offer free shipping on all orders over $75! Standard delivery takes 3–5 business days.",
+        a: "We offer free shipping on all orders over $75! Standard delivery takes 3\u20135 business days.",
       },
       {
         q: ["loyalty", "points", "reward"],
@@ -41,7 +47,7 @@ const BUSINESSES = {
       },
       {
         q: ["parking", "location", "address", "where"],
-        a: "We're at 248 Harbor Blvd, Suite 102. There's a free parking lot right behind the building — super easy to find!",
+        a: "We're at 248 Harbor Blvd, Suite 102. There's a free parking lot right behind the building \u2014 super easy to find!",
       },
     ],
     fallback:
@@ -49,7 +55,6 @@ const BUSINESSES = {
   },
   restaurant: {
     name: "Casa Verde Kitchen",
-    color: "bg-green-700",
     tagline: "Mexican-American cuisine",
     chips: [
       "Do you take reservations?",
@@ -60,11 +65,11 @@ const BUSINESSES = {
     qa: [
       {
         q: ["hours", "open", "close", "when"],
-        a: "We're open Tuesday–Sunday 11am–9pm. We're closed on Mondays.",
+        a: "We're open Tuesday\u2013Sunday 11am\u20139pm. We're closed on Mondays.",
       },
       {
         q: ["reservation", "book", "table"],
-        a: "Absolutely! You can reserve via phone or OpenTable. Walk-ins are always welcome too — we do our best to seat you quickly.",
+        a: "Absolutely! You can reserve via phone or OpenTable. Walk-ins are always welcome too \u2014 we do our best to seat you quickly.",
       },
       {
         q: ["vegan", "vegetarian", "gluten", "dietary", "allergy"],
@@ -72,7 +77,7 @@ const BUSINESSES = {
       },
       {
         q: ["happy hour", "specials", "deals"],
-        a: "Happy hour is Tuesday–Friday 3–6pm: $5 tacos and $6 margaritas. It's one of our favorites!",
+        a: "Happy hour is Tuesday\u2013Friday 3\u20136pm: $5 tacos and $6 margaritas. It's one of our favorites!",
       },
       {
         q: ["catering", "event", "party", "large group"],
@@ -84,15 +89,14 @@ const BUSINESSES = {
       },
       {
         q: ["menu", "food", "dish"],
-        a: "Our full menu is at casaverde.menu — we serve Mexican-American cuisine with fresh, locally-sourced ingredients.",
+        a: "Our full menu is at casaverde.menu \u2014 we serve Mexican-American cuisine with fresh, locally-sourced ingredients.",
       },
     ],
     fallback:
-      "I'd love to help with that! Reach us at (555) 310-7700 or stop by — our team will be happy to answer any questions.",
+      "I'd love to help with that! Reach us at (555) 310-7700 or stop by \u2014 our team will be happy to answer any questions.",
   },
   gym: {
     name: "Iron & Motion Fitness",
-    color: "bg-orange-600",
     tagline: "Your goals. Our mission.",
     chips: [
       "How much is a membership?",
@@ -103,23 +107,23 @@ const BUSINESSES = {
     qa: [
       {
         q: ["hours", "open", "close", "when"],
-        a: "We're open 5am–11pm weekdays and 7am–9pm on weekends. Always here when you need us!",
+        a: "We're open 5am\u201311pm weekdays and 7am\u20139pm on weekends. Always here when you need us!",
       },
       {
         q: ["membership", "cost", "price", "fee", "join", "sign up"],
-        a: "Monthly memberships start at $39/mo. We also offer a 3-day free trial — no credit card required. Come check us out!",
+        a: "Monthly memberships start at $39/mo. We also offer a 3-day free trial \u2014 no credit card required. Come check us out!",
       },
       {
         q: ["trial", "free", "try"],
-        a: "Yes! We offer a free 3-day trial — just come in with a photo ID and we'll get you set up, no commitment needed.",
+        a: "Yes! We offer a free 3-day trial \u2014 just come in with a photo ID and we'll get you set up, no commitment needed.",
       },
       {
         q: ["class", "classes", "schedule", "yoga", "spin", "hiit"],
-        a: "We offer HIIT, yoga, spin, boxing, and pilates — over 40 classes a week. Full schedule is on our app.",
+        a: "We offer HIIT, yoga, spin, boxing, and pilates \u2014 over 40 classes a week. Full schedule is on our app.",
       },
       {
         q: ["personal trainer", "trainer", "training"],
-        a: "We have certified personal trainers available for 1-on-1 sessions. Sessions start at $60/hr — message us to get matched.",
+        a: "We have certified personal trainers available for 1-on-1 sessions. Sessions start at $60/hr \u2014 message us to get matched.",
       },
       {
         q: ["guest", "bring", "friend"],
@@ -131,11 +135,10 @@ const BUSINESSES = {
       },
     ],
     fallback:
-      "Good question! For more details, call us at (555) 470-8800 or stop by the front desk — we're happy to help.",
+      "Good question! For more details, call us at (555) 470-8800 or stop by the front desk \u2014 we're happy to help.",
   },
   hvac: {
     name: "Reliable Home Services",
-    color: "bg-blue-700",
     tagline: "HVAC, plumbing & electrical",
     chips: [
       "Do you offer free estimates?",
@@ -170,7 +173,7 @@ const BUSINESSES = {
       },
       {
         q: ["license", "insured", "certified"],
-        a: "Absolutely — we're fully licensed, bonded, and insured. All technicians are certified in their trade. Happy to provide documentation.",
+        a: "Absolutely \u2014 we're fully licensed, bonded, and insured. All technicians are certified in their trade. Happy to provide documentation.",
       },
     ],
     fallback:
@@ -178,8 +181,7 @@ const BUSINESSES = {
   },
   salon: {
     name: "Glow & Go Salon",
-    color: "bg-purple-600",
-    tagline: "Hair • Color • Extensions",
+    tagline: "Hair \u2022 Color \u2022 Extensions",
     chips: [
       "How do I book an appointment?",
       "What services do you offer?",
@@ -193,7 +195,7 @@ const BUSINESSES = {
       },
       {
         q: ["hours", "open", "close", "when"],
-        a: "We're open Tuesday–Saturday 9am–7pm and Sunday 10am–4pm. Closed Mondays.",
+        a: "We're open Tuesday\u2013Saturday 9am\u20137pm and Sunday 10am\u20134pm. Closed Mondays.",
       },
       {
         q: ["service", "what do you", "offer", "do"],
@@ -209,7 +211,7 @@ const BUSINESSES = {
       },
       {
         q: ["parking", "location", "address", "where"],
-        a: "We're at 77 Grove Lane — there's street parking and a small lot right next door.",
+        a: "We're at 77 Grove Lane \u2014 there's street parking and a small lot right next door.",
       },
       {
         q: ["cancel", "reschedule", "change"],
@@ -217,7 +219,7 @@ const BUSINESSES = {
       },
     ],
     fallback:
-      "I'm not sure about that one! Our stylists at Glow & Go would be happy to help — call (555) 660-3300 or visit us in person.",
+      "I'm not sure about that one! Our stylists at Glow & Go would be happy to help \u2014 call (555) 660-3300 or visit us in person.",
   },
 };
 
@@ -250,8 +252,8 @@ export default function ChatWidgetDemo() {
 
   const biz = BUSINESSES[bizKey];
 
-  function switchBiz(key: BizKey) {
-    setBizKey(key);
+  function switchBiz(key: string) {
+    setBizKey(key as BizKey);
     setMessages([]);
     setOpen(false);
     setChipsUsed(false);
@@ -263,7 +265,7 @@ export default function ChatWidgetDemo() {
         {
           id: 0,
           role: "bot",
-          text: `Hi there! 👋 Welcome to ${biz.name}. How can I help you today?`,
+          text: `Hi there! \uD83D\uDC4B Welcome to ${biz.name}. How can I help you today?`,
           ts: new Date(),
         },
       ]);
@@ -292,47 +294,19 @@ export default function ChatWidgetDemo() {
     setTyping(false);
   }
 
-  const formatTime = (d: Date) =>
-    d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  const bizOptions = (Object.keys(BUSINESSES) as BizKey[]).map((key) => ({
+    key,
+    label: BUSINESSES[key].name,
+  }));
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <Link href="/" className="text-sm text-teal-600 hover:underline mb-6 block">
-        ← Back to demos
-      </Link>
-
-      <div className="mb-6">
-        <span className="text-xs font-semibold bg-teal-100 text-teal-700 px-2 py-1 rounded-full">
-          Demo 7
-        </span>
-        <h1 className="text-2xl font-bold text-gray-900 mt-2">24/7 AI Customer Support Chat</h1>
-        <p className="text-gray-500 text-sm mt-1">
-          Answers customers instantly — even when you're closed
-        </p>
-      </div>
-
-      {/* Business switcher */}
-      <div className="mb-4">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-2">
-          Choose a business type
-        </p>
-        <div className="flex gap-2 flex-wrap">
-          {(Object.keys(BUSINESSES) as BizKey[]).map((key) => (
-            <button
-              type="button"
-              key={key}
-              onClick={() => switchBiz(key)}
-              className={`px-4 py-2 rounded-xl border-2 text-sm font-medium transition-all ${
-                bizKey === key
-                  ? "border-teal-400 bg-teal-50 text-teal-700"
-                  : "border-gray-200 text-gray-600 hover:border-gray-300"
-              }`}
-            >
-              {BUSINESSES[key].name}
-            </button>
-          ))}
-        </div>
-      </div>
+    <DemoLayout
+      demoNumber={7}
+      title="24/7 AI Customer Support Chat"
+      subtitle="Answers customers instantly \u2014 even when you're closed"
+      maxWidth="lg"
+    >
+      <BusinessSwitcher options={bizOptions} activeKey={bizKey} onSelect={switchBiz} />
 
       {/* Mock website frame */}
       <div
@@ -340,7 +314,7 @@ export default function ChatWidgetDemo() {
         style={{ minHeight: 480 }}
       >
         {/* Mock nav */}
-        <div className={`${biz.color} px-6 py-3 flex items-center justify-between`}>
+        <div className="bg-brand-400 px-6 py-3 flex items-center justify-between">
           <span className="text-white font-bold text-lg">{biz.name}</span>
           <div className="flex gap-6 text-white text-sm opacity-80">
             {["Home", "About", "Services", "Contact"].map((n) => (
@@ -384,157 +358,83 @@ export default function ChatWidgetDemo() {
           <button
             type="button"
             onClick={openChat}
-            className={`absolute bottom-5 right-5 ${biz.color} text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:scale-105 transition-transform`}
+            className="absolute bottom-5 right-5 bg-brand-400 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:scale-105 hover:bg-brand-500 transition-transform"
           >
-            💬
-            <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-green-400 rounded-full border-2 border-white animate-pulse" />
+            &#x1F4AC;
+            <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-lime-400 rounded-full border-2 border-white animate-pulse" />
           </button>
         )}
 
         {/* Chat window */}
         {open && (
           <div
-            className="absolute bottom-5 right-5 w-80 bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden"
+            className="absolute bottom-5 right-5 w-80 flex flex-col overflow-hidden"
             style={{ maxHeight: 420 }}
           >
-            {/* Header */}
-            <div className={`${biz.color} px-4 py-3 flex items-center justify-between`}>
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold text-white">
-                  {biz.name.charAt(0)}
+            <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden">
+              {/* Header */}
+              <div className="bg-brand-400 px-4 py-3 flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-7 h-7 bg-white/20 rounded-full flex items-center justify-center text-sm font-bold text-white">
+                    {biz.name.charAt(0)}
+                  </div>
+                  <div>
+                    <p className="text-white text-xs font-semibold leading-tight">{biz.name}</p>
+                    <p className="text-white/70 text-xs">Typically replies instantly</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-white text-xs font-semibold leading-tight">{biz.name}</p>
-                  <p className="text-white/70 text-xs">Typically replies instantly</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                className="text-white/70 hover:text-white text-lg leading-none"
-              >
-                ×
-              </button>
-            </div>
-
-            {/* Messages */}
-            <div
-              className="flex-1 overflow-y-auto p-3 space-y-2 bg-gray-50"
-              style={{ maxHeight: 260 }}
-            >
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="text-white/70 hover:text-white text-lg leading-none"
                 >
-                  <div
-                    className={`max-w-[80%] rounded-2xl px-3 py-2 text-xs leading-relaxed ${
-                      msg.role === "user"
-                        ? `${biz.color} text-white rounded-br-sm`
-                        : "bg-white text-gray-800 shadow-sm rounded-bl-sm"
-                    }`}
-                  >
-                    {msg.text}
-                    <p
-                      className={`text-xs mt-0.5 ${msg.role === "user" ? "text-white/60" : "text-gray-400"}`}
-                    >
-                      {formatTime(msg.ts)}
-                    </p>
-                  </div>
-                </div>
-              ))}
-              {typing && (
-                <div className="flex justify-start">
-                  <div className="bg-white rounded-2xl rounded-bl-sm px-3 py-2.5 shadow-sm">
-                    <div className="flex gap-1">
-                      <span
-                        className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "0ms" }}
-                      />
-                      <span
-                        className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "150ms" }}
-                      />
-                      <span
-                        className="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce"
-                        style={{ animationDelay: "300ms" }}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-
-            {/* Chips (first message only) */}
-            {!chipsUsed && messages.length === 1 && (
-              <div className="px-3 py-2 bg-gray-50 border-t border-gray-100 flex flex-wrap gap-1.5">
-                {biz.chips.map((chip) => (
-                  <button
-                    type="button"
-                    key={chip}
-                    onClick={() => sendMessage(chip)}
-                    className="text-xs bg-white border border-gray-200 text-gray-600 px-2.5 py-1 rounded-full hover:border-gray-400 transition-colors"
-                  >
-                    {chip}
-                  </button>
-                ))}
+                  &times;
+                </button>
               </div>
-            )}
 
-            {/* Input */}
-            <div className="p-2.5 border-t border-gray-100 bg-white flex gap-2">
-              <input
-                value={input}
-                onChange={(e) => setInput(e.target.value)}
-                onKeyDown={(e) => e.key === "Enter" && sendMessage(input)}
-                placeholder="Type a message…"
-                className="flex-1 text-xs border border-gray-200 rounded-xl px-3 py-2 focus:outline-none focus:border-gray-400"
-              />
-              <button
-                type="button"
-                onClick={() => sendMessage(input)}
-                disabled={typing || !input.trim()}
-                className={`${biz.color} disabled:opacity-50 text-white text-xs px-3 py-2 rounded-xl font-semibold`}
+              {/* Messages */}
+              <div
+                className="flex-1 overflow-y-auto p-3 space-y-2 bg-gray-50"
+                style={{ maxHeight: 260 }}
               >
-                →
-              </button>
+                {messages.map((msg) => (
+                  <ChatMessage key={msg.id} role={msg.role} text={msg.text} timestamp={msg.ts} />
+                ))}
+                {typing && <TypingIndicator />}
+                <div ref={messagesEndRef} />
+              </div>
+
+              {/* Chips */}
+              {!chipsUsed && messages.length === 1 && (
+                <SuggestionChips chips={biz.chips} onSelect={sendMessage} />
+              )}
+
+              {/* Input */}
+              <ChatInput
+                value={input}
+                onChange={setInput}
+                onSend={() => sendMessage(input)}
+                disabled={typing}
+              />
             </div>
           </div>
         )}
       </div>
 
-      {/* Selling points */}
-      <div className="grid grid-cols-2 gap-3 mt-6">
-        {[
-          ["🕐", "Answers customers 24/7 — even when you're closed"],
-          ["💬", "Handles FAQs so your team handles real problems"],
-          ["🚀", "Set up in under a day with your own business info"],
-          ["📊", "Every conversation logged — see what customers ask"],
-        ].map(([icon, text]) => (
-          <div
-            key={text}
-            className="bg-teal-50 border border-teal-100 rounded-xl p-4 flex items-start gap-3"
-          >
-            <span className="text-lg">{icon}</span>
-            <span className="text-sm text-teal-800">{text}</span>
-          </div>
-        ))}
-      </div>
+      <SellingPointsGrid
+        points={[
+          ["\uD83D\uDD50", "Answers customers 24/7 \u2014 even when you're closed"],
+          ["\uD83D\uDCAC", "Handles FAQs so your team handles real problems"],
+          ["\uD83D\uDE80", "Set up in under a day with your own business info"],
+          ["\uD83D\uDCCA", "Every conversation logged \u2014 see what customers ask"],
+        ]}
+      />
 
-      {/* CTA */}
-      <div className="mt-6 bg-gray-900 rounded-2xl p-6 text-center">
-        <p className="text-white font-semibold mb-1">Want this on your website?</p>
-        <p className="text-gray-400 text-sm mb-4">
-          We set it up with your real business info in under a day
-        </p>
-        <button
-          type="button"
-          className="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
-        >
-          Talk to Us →
-        </button>
-      </div>
-    </div>
+      <CtaSection
+        title="Want this on your website?"
+        subtitle="We set it up with your real business info in under a day"
+        buttonText="Talk to Us \u2192"
+      />
+    </DemoLayout>
   );
 }

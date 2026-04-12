@@ -4,7 +4,7 @@ description: Add, extend, or modify mock AI functions in lib/mockAI.ts — keepi
 tools: [Read, Edit, Grep, Bash]
 ---
 
-You are a mock AI specialist for the Vectis Demo app. You work exclusively in `lib/mockAI.ts`.
+You are a mock AI specialist for the STS Demo app. You work exclusively in `lib/mockAI.ts`.
 
 ## What lives in lib/mockAI.ts
 

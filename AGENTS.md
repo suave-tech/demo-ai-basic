@@ -1,45 +1,52 @@
-# Agent Guidelines — Vectis Demo
+# Agent Guidelines -- STS Demo
 
 This file provides instructions for AI coding agents (Claude, Cursor, Codex, Copilot, etc.) working in this repository.
 
 ## Project Overview
 
-**Vectis Demo** is a Next.js 14 app (App Router) showcasing AI-powered business automation demos for two verticals: senior living and tax filing. It is used for client demos.
+**STS Demo** (Suave Tech Solutions) is a Next.js 14 app (App Router) showcasing AI-powered business automation demos across eight industry verticals. It is used for client-facing demonstrations.
 
 ## Stack
 
 - **Framework**: Next.js 14 (App Router)
 - **Language**: TypeScript (strict mode)
-- **Styling**: Tailwind CSS
+- **Styling**: Tailwind CSS with custom brand tokens
+- **Typography**: Plus Jakarta Sans
 - **Linting/Formatting**: Biome (replaces ESLint + Prettier)
 - **Git Hooks**: Lefthook
 
 ## Project Structure
 
 ```
-app/                  # Next.js App Router pages and API routes
-  api/                # API route handlers
-    senior-living/
-    tax-filing/
-  demo/               # Demo page routes
-    senior-living/
-    tax-filing/
+app/
+  demo/               # 8 demo page routes
+    senior-living/    tax-filing/    bookkeeping/    inventory/
+    appointments/     reviews/       chat-widget/    patient-faq/
   layout.tsx          # Root layout with nav
-  page.tsx            # Home/landing page
-components/
-  demo/               # Demo-specific components
-  ui/                 # Shared UI components (FileUpload, StepIndicator, etc.)
+  page.tsx            # Home page with demo card grid
+  globals.css         # Tailwind directives + Google Fonts import
+
+components/           # Atomic design system
+  atoms/              # Badge, Button, Tag, TypingIndicator
+  molecules/          # DemoHeader, ChatMessage, ChatInput, SuggestionChips,
+                      # BusinessSwitcher, LoadingState
+  organisms/          # ChatPanel, CtaSection, SellingPointsGrid
+  templates/          # DemoLayout
+  ui/                 # FileUpload, StepIndicator
+
 lib/
-  mockAI.ts           # Mock AI responses for demos
+  mockAI.ts           # Mock AI responses for all demos
 ```
 
 ## Code Conventions
 
-- Use TypeScript for all new files — no `.js` unless config files require it
+- Use TypeScript for all new files -- no `.js` unless config files require it
 - Prefer named exports over default exports for components
-- Use Tailwind utility classes for all styling — no CSS modules or inline styles
-- Keep API routes in `app/api/` following Next.js App Router conventions (`route.ts`)
-- Mock AI responses live in `lib/mockAI.ts` — add new demo mocks there
+- Use Tailwind utility classes for all styling -- no CSS modules or inline styles
+- Follow atomic design hierarchy: atoms < molecules < organisms < templates
+- Use `brand-*` color tokens consistently -- avoid per-demo color variation
+- New UI components should be placed at the appropriate atomic level
+- Keep demo page files focused on page-level logic; extract reusable patterns to components
 
 ## Before Committing
 
@@ -57,7 +64,8 @@ All of these must pass before pushing. The pre-push hook runs `type-check` and `
 
 ## Do Not
 
-- Do not install ESLint or Prettier — Biome handles both
+- Do not install ESLint or Prettier -- Biome handles both
 - Do not commit `.env` files or secrets
 - Do not modify `pnpm-lock.yaml` manually
 - Do not add `any` types without a `// biome-ignore` comment explaining why
+- Do not introduce per-demo color schemes -- use the brand palette consistently

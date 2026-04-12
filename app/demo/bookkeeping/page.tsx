@@ -1,12 +1,25 @@
 "use client";
-import Link from "next/link";
 import { useState } from "react";
+import { LoadingState } from "@/components/molecules/LoadingState";
+import { CtaSection } from "@/components/organisms/CtaSection";
+import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
+import { DemoLayout } from "@/components/templates/DemoLayout";
 import { type BookkeepingResult, processBookkeeping, type Transaction } from "@/lib/mockAI";
 
 const SAMPLES = [
-  { key: "receipts" as const, label: "Restaurant Receipts", icon: "🧾", desc: "3 supply receipts" },
-  { key: "bank" as const, label: "Bank Statement", icon: "🏦", desc: "20-row export" },
-  { key: "invoice" as const, label: "Contractor Invoice", icon: "📋", desc: "Labor + materials" },
+  {
+    key: "receipts" as const,
+    label: "Restaurant Receipts",
+    icon: "\uD83E\uDDFE",
+    desc: "3 supply receipts",
+  },
+  { key: "bank" as const, label: "Bank Statement", icon: "\uD83C\uDFE6", desc: "20-row export" },
+  {
+    key: "invoice" as const,
+    label: "Contractor Invoice",
+    icon: "\uD83D\uDCCB",
+    desc: "Labor + materials",
+  },
 ];
 
 const CATEGORY_COLORS: Record<string, string> = {
@@ -47,19 +60,12 @@ export default function BookkeepingDemo() {
   const flagCount = result ? result.transactions.filter((t) => t.flagged).length : 0;
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <Link href="/" className="text-sm text-emerald-600 hover:underline mb-6 block">
-        ← Back to demos
-      </Link>
-
-      <div className="mb-6">
-        <span className="text-xs font-semibold bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full">
-          Demo 3
-        </span>
-        <h1 className="text-2xl font-bold text-gray-900 mt-2">Smart Bookkeeping Assistant</h1>
-        <p className="text-gray-500 text-sm mt-1">Stop doing bookkeeping by hand</p>
-      </div>
-
+    <DemoLayout
+      demoNumber={3}
+      title="Smart Bookkeeping Assistant"
+      subtitle="Stop doing bookkeeping by hand"
+      maxWidth="lg"
+    >
       {/* Sample loader */}
       <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm mb-6">
         <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">
@@ -74,7 +80,7 @@ export default function BookkeepingDemo() {
               disabled={loading}
               className={`p-4 rounded-xl border-2 text-left transition-all ${
                 activeSample === s.key
-                  ? "border-emerald-400 bg-emerald-50"
+                  ? "border-brand-300 bg-brand-50"
                   : "border-gray-200 hover:border-gray-300"
               } disabled:opacity-60`}
             >
@@ -89,21 +95,15 @@ export default function BookkeepingDemo() {
         </p>
       </div>
 
-      {/* Loading */}
       {loading && (
-        <div className="bg-white rounded-2xl border border-gray-200 p-10 shadow-sm text-center mb-6">
-          <div className="text-4xl mb-4 animate-pulse">🤖</div>
-          <h2 className="text-lg font-semibold text-gray-900">Analyzing your documents…</h2>
-          <p className="text-sm text-gray-400 mt-2">
-            Extracting transactions, categorizing expenses, flagging anomalies
-          </p>
-          <div className="mt-6 h-2 bg-gray-100 rounded-full overflow-hidden max-w-xs mx-auto">
-            <div className="h-2 bg-emerald-500 rounded-full animate-pulse w-2/3" />
-          </div>
+        <div className="mb-6">
+          <LoadingState
+            title="Analyzing your documents\u2026"
+            subtitle="Extracting transactions, categorizing expenses, flagging anomalies"
+          />
         </div>
       )}
 
-      {/* Results */}
       {result && !loading && (
         <div className="space-y-5">
           {/* Summary stats */}
@@ -112,7 +112,7 @@ export default function BookkeepingDemo() {
               {
                 label: "Total Spend",
                 value: `$${grandTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
-                color: "text-emerald-600",
+                color: "text-brand-500",
               },
               {
                 label: "Transactions",
@@ -165,7 +165,7 @@ export default function BookkeepingDemo() {
           <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
             <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
               <h2 className="font-semibold text-gray-900">Extracted Transactions</h2>
-              <span className="text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-semibold">
+              <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-semibold">
                 AI Parsed
               </span>
             </div>
@@ -211,7 +211,7 @@ export default function BookkeepingDemo() {
                       <td className="px-4 py-3">
                         {t.flagged && (
                           <span className="text-xs font-semibold text-red-600 bg-red-100 px-2 py-0.5 rounded-full">
-                            ⚑ Review
+                            &marker; Review
                           </span>
                         )}
                       </td>
@@ -225,47 +225,28 @@ export default function BookkeepingDemo() {
           {/* AI Summary */}
           <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-lg">🤖</span>
+              <span className="text-lg">&#x1F916;</span>
               <h2 className="font-semibold text-gray-900">AI Summary</h2>
             </div>
             <p className="text-sm text-gray-700 leading-relaxed">{result.summary}</p>
           </div>
 
-          {/* Selling points */}
-          <div className="grid grid-cols-2 gap-3">
-            {[
-              ["⏱️", "Processes a month of receipts in under 30 seconds"],
-              ["🏷️", "Automatically categorizes expenses for tax time"],
-              ["🚩", "Flags duplicates and anomalies before they become problems"],
-              ["🔗", "Connects to QuickBooks, FreshBooks, and Wave"],
-            ].map(([icon, text]) => (
-              <div
-                key={text}
-                className="bg-emerald-50 border border-emerald-100 rounded-xl p-4 flex items-start gap-3"
-              >
-                <span className="text-lg">{icon}</span>
-                <span className="text-sm text-emerald-800">{text}</span>
-              </div>
-            ))}
-          </div>
+          <SellingPointsGrid
+            points={[
+              ["\u23F1\uFE0F", "Processes a month of receipts in under 30 seconds"],
+              ["\uD83C\uDFF7\uFE0F", "Automatically categorizes expenses for tax time"],
+              ["\uD83D\uDEA9", "Flags duplicates and anomalies before they become problems"],
+              ["\uD83D\uDD17", "Connects to QuickBooks, FreshBooks, and Wave"],
+            ]}
+          />
         </div>
       )}
 
-      {/* CTA */}
-      <div className="mt-8 bg-gray-900 rounded-2xl p-6 text-center">
-        <p className="text-white font-semibold mb-1">
-          Want this running automatically for your business?
-        </p>
-        <p className="text-gray-400 text-sm mb-4">
-          We connect to your bank, POS, and accounting software
-        </p>
-        <button
-          type="button"
-          className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-6 py-2.5 rounded-xl transition-colors text-sm"
-        >
-          Book a Free Demo →
-        </button>
-      </div>
-    </div>
+      <CtaSection
+        title="Want this running automatically for your business?"
+        subtitle="We connect to your bank, POS, and accounting software"
+        buttonText="Book a Free Demo \u2192"
+      />
+    </DemoLayout>
   );
 }

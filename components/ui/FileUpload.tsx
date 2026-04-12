@@ -6,25 +6,11 @@ interface FileUploadProps {
   accept?: string;
   hint?: string;
   onFile: (file: File) => void;
-  color?: "indigo" | "violet";
 }
 
-export function FileUpload({
-  label,
-  accept = ".pdf",
-  hint,
-  onFile,
-  color = "indigo",
-}: FileUploadProps) {
+export function FileUpload({ label, accept = ".pdf", hint, onFile }: FileUploadProps) {
   const [dragging, setDragging] = useState(false);
   const [fileName, setFileName] = useState<string | null>(null);
-
-  const borderColor =
-    color === "indigo"
-      ? "border-indigo-300 hover:border-indigo-500"
-      : "border-violet-300 hover:border-violet-500";
-  const bgColor = color === "indigo" ? "bg-indigo-50" : "bg-violet-50";
-  const textColor = color === "indigo" ? "text-indigo-600" : "text-violet-600";
 
   function handleFile(file: File) {
     setFileName(file.name);
@@ -33,7 +19,7 @@ export function FileUpload({
 
   return (
     <label
-      className={`relative border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all block ${borderColor} ${dragging ? bgColor : "bg-white"}`}
+      className={`relative border-2 border-dashed rounded-xl p-6 text-center cursor-pointer transition-all block border-brand-200 hover:border-brand-400 ${dragging ? "bg-brand-50" : "bg-white"}`}
       onDragOver={(e) => {
         e.preventDefault();
         setDragging(true);
@@ -57,7 +43,7 @@ export function FileUpload({
       />
       {fileName ? (
         <div className="flex items-center justify-center gap-2">
-          <span className="text-green-500 text-xl">✓</span>
+          <span className="text-green-500 text-xl">&check;</span>
           <span className="text-sm font-medium text-gray-700">{fileName}</span>
           <button
             type="button"
@@ -72,10 +58,10 @@ export function FileUpload({
         </div>
       ) : (
         <>
-          <div className="text-3xl mb-2">📎</div>
-          <p className={`font-semibold text-sm ${textColor}`}>{label}</p>
+          <div className="text-3xl mb-2">&#x1F4CE;</div>
+          <p className="font-semibold text-sm text-brand-500">{label}</p>
           <p className="text-xs text-gray-400 mt-1">
-            {hint || "Drag & drop or click to browse · PDF"}
+            {hint || "Drag & drop or click to browse \u00B7 PDF"}
           </p>
         </>
       )}
