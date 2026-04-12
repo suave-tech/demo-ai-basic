@@ -71,6 +71,21 @@ components/               # Atomic design system (Brad Frost methodology)
     StepIndicator.tsx     # Multi-step progress indicator
 
 lib/
+  hooks/                  # Shared React hooks
+    useChatState.ts       # Chat messages, typing, scroll, send
+    useCopyToClipboard.ts # Copy with visual feedback
+  utils/                  # Pure utility functions
+    format.ts             # Currency formatting (formatCurrency, formatUSD)
+    aggregation.ts        # Data aggregation (groupBySum)
+  constants/              # Shared reference data
+    locations.ts          # US state abbreviations
+  config/                 # Per-demo constants and helper functions
+    appointments.ts       # Business configs, send times
+    bookkeeping.ts        # Sample docs, category colors
+    chat-widget.ts        # Business Q&A configs, response matching
+    inventory.ts          # Business types, status styles, chips
+    patient-faq.ts        # Practice configs, HIPAA guardrails
+    reviews.ts            # Review samples, tones, business types
   mockAI.ts               # Simulated AI responses (no API keys needed)
 
 docs/                     # Specification documents and workflow diagrams

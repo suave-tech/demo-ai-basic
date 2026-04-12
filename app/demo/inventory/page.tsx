@@ -7,38 +7,18 @@ import { CtaSection } from "@/components/organisms/CtaSection";
 import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import {
+  BUSINESS_TYPES,
+  INVENTORY_CHIPS,
+  STATUS_BADGE,
+  STATUS_STYLES,
+} from "@/lib/config/inventory";
+import {
   getInventoryResponse,
   INVENTORY_PRESETS,
   type InventoryAIResponse,
   type InventoryItem,
   inventoryStatus,
 } from "@/lib/mockAI";
-
-const BUSINESS_TYPES = [
-  { key: "restaurant", label: "Restaurant", icon: "\uD83C\uDF7D\uFE0F" },
-  { key: "retail", label: "Retail Shop", icon: "\uD83D\uDC57" },
-  { key: "salon", label: "Salon / Spa", icon: "\uD83D\uDC87" },
-  { key: "contractor", label: "Contractor", icon: "\uD83D\uDD27" },
-];
-
-const STATUS_STYLES = {
-  ok: "bg-green-50 border-l-4 border-l-green-400",
-  low: "bg-yellow-50 border-l-4 border-l-yellow-400",
-  out: "bg-red-50 border-l-4 border-l-red-400",
-};
-
-const STATUS_BADGE = {
-  ok: "bg-green-100 text-green-700",
-  low: "bg-yellow-100 text-yellow-700",
-  out: "bg-red-100 text-red-700",
-};
-
-const CHIPS = [
-  "What do I need to order?",
-  "Check my stock status",
-  "Generate a purchase order",
-  "What to prioritize before the weekend rush?",
-];
 
 interface ChatMessage {
   id: number;
@@ -231,7 +211,7 @@ export default function InventoryDemo() {
             </div>
             {chat.length === 0 && (
               <div className="px-4 pb-2 flex flex-wrap gap-1.5">
-                {CHIPS.map((chip) => (
+                {INVENTORY_CHIPS.map((chip) => (
                   <button
                     type="button"
                     key={chip}

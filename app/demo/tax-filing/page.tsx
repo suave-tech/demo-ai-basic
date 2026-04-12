@@ -5,6 +5,7 @@ import { LoadingState } from "@/components/molecules/LoadingState";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { FileUpload } from "@/components/ui/FileUpload";
 import { StepIndicator } from "@/components/ui/StepIndicator";
+import { US_STATES } from "@/lib/constants/locations";
 import {
   type BrokerageData,
   determineSchedules,
@@ -15,6 +16,7 @@ import {
   type ScheduleFlags,
   type W2Data,
 } from "@/lib/mockAI";
+import { formatCurrency } from "@/lib/utils/format";
 
 const STEPS = [
   { label: "Upload W-2" },
@@ -63,65 +65,6 @@ function ScheduleBadge({
     </div>
   );
 }
-
-function currency(n: number) {
-  return n < 0
-    ? `-$${Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2 })}`
-    : `$${n.toLocaleString(undefined, { minimumFractionDigits: 2 })}`;
-}
-
-const US_STATES = [
-  "AL",
-  "AK",
-  "AZ",
-  "AR",
-  "CA",
-  "CO",
-  "CT",
-  "DE",
-  "FL",
-  "GA",
-  "HI",
-  "ID",
-  "IL",
-  "IN",
-  "IA",
-  "KS",
-  "KY",
-  "LA",
-  "ME",
-  "MD",
-  "MA",
-  "MI",
-  "MN",
-  "MS",
-  "MO",
-  "MT",
-  "NE",
-  "NV",
-  "NH",
-  "NJ",
-  "NM",
-  "NY",
-  "NC",
-  "ND",
-  "OH",
-  "OK",
-  "OR",
-  "PA",
-  "RI",
-  "SC",
-  "SD",
-  "TN",
-  "TX",
-  "UT",
-  "VT",
-  "VA",
-  "WA",
-  "WV",
-  "WI",
-  "WY",
-];
 
 export default function TaxFilingDemo() {
   const [step, setStep] = useState<Step>(0);
@@ -228,30 +171,34 @@ export default function TaxFilingDemo() {
             <div className="grid grid-cols-2 gap-3">
               <Field label="Employer" value={w2Data.employerName} source="W-2 Header" />
               <Field label="EIN" value={w2Data.employerEIN} source="W-2 Header" />
-              <Field label="Box 1 \u00B7 Wages" value={currency(w2Data.wages)} source="W-2 Box 1" />
+              <Field
+                label="Box 1 \u00B7 Wages"
+                value={formatCurrency(w2Data.wages)}
+                source="W-2 Box 1"
+              />
               <Field
                 label="Box 2 \u00B7 Fed Withheld"
-                value={currency(w2Data.federalWithheld)}
+                value={formatCurrency(w2Data.federalWithheld)}
                 source="W-2 Box 2"
               />
               <Field
                 label="Box 4 \u00B7 SS Withheld"
-                value={currency(w2Data.socialSecurityWithheld)}
+                value={formatCurrency(w2Data.socialSecurityWithheld)}
                 source="W-2 Box 4"
               />
               <Field
                 label="Box 6 \u00B7 Medicare"
-                value={currency(w2Data.medicareWithheld)}
+                value={formatCurrency(w2Data.medicareWithheld)}
                 source="W-2 Box 6"
               />
               <Field
                 label="Box 16 \u00B7 State Wages"
-                value={currency(w2Data.stateWages)}
+                value={formatCurrency(w2Data.stateWages)}
                 source="W-2 Box 16"
               />
               <Field
                 label="Box 17 \u00B7 State Withheld"
-                value={currency(w2Data.stateWithheld)}
+                value={formatCurrency(w2Data.stateWithheld)}
                 source="W-2 Box 17"
               />
             </div>
@@ -262,11 +209,20 @@ export default function TaxFilingDemo() {
             <h2 className="font-semibold mb-4">Form 1040 &mdash; Auto-Populated</h2>
             <div className="space-y-2 text-sm">
               {[
-                { label: "Wages (Line 1a)", value: currency(form1040.wages) },
-                { label: "Standard Deduction", value: `-${currency(form1040.standardDeduction)}` },
-                { label: "Taxable Income (Line 15)", value: currency(form1040.taxableIncome) },
-                { label: "Estimated Tax", value: currency(form1040.estimatedTax) },
-                { label: "Federal Tax Withheld", value: `-${currency(form1040.totalWithheld)}` },
+                { label: "Wages (Line 1a)", value: formatCurrency(form1040.wages) },
+                {
+                  label: "Standard Deduction",
+                  value: `-${formatCurrency(form1040.standardDeduction)}`,
+                },
+                {
+                  label: "Taxable Income (Line 15)",
+                  value: formatCurrency(form1040.taxableIncome),
+                },
+                { label: "Estimated Tax", value: formatCurrency(form1040.estimatedTax) },
+                {
+                  label: "Federal Tax Withheld",
+                  value: `-${formatCurrency(form1040.totalWithheld)}`,
+                },
               ].map((row) => (
                 <div key={row.label} className="flex justify-between py-2 border-b border-gray-100">
                   <span className="text-gray-600">{row.label}</span>
@@ -277,7 +233,7 @@ export default function TaxFilingDemo() {
                 className={`flex justify-between py-3 rounded-lg px-3 font-bold ${form1040.refundOrOwed >= 0 ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}
               >
                 <span>{form1040.refundOrOwed >= 0 ? "Estimated Refund" : "Amount Owed"}</span>
-                <span className="font-mono">{currency(Math.abs(form1040.refundOrOwed))}</span>
+                <span className="font-mono">{formatCurrency(Math.abs(form1040.refundOrOwed))}</span>
               </div>
             </div>
             {step === 1 && (
@@ -396,22 +352,22 @@ export default function TaxFilingDemo() {
                   <div className="grid grid-cols-2 gap-3">
                     <Field
                       label="Total Dividends"
-                      value={currency(brokerageData.totalDividends)}
+                      value={formatCurrency(brokerageData.totalDividends)}
                       source="1099-DIV Box 1a"
                     />
                     <Field
                       label="Qualified Dividends"
-                      value={currency(brokerageData.qualifiedDividends)}
+                      value={formatCurrency(brokerageData.qualifiedDividends)}
                       source="1099-DIV Box 1b"
                     />
                     <Field
                       label="Interest Income"
-                      value={currency(brokerageData.totalInterest)}
+                      value={formatCurrency(brokerageData.totalInterest)}
                       source="1099-INT Box 1"
                     />
                     <Field
                       label="Net Gain / Loss"
-                      value={currency(brokerageData.netGainLoss)}
+                      value={formatCurrency(brokerageData.netGainLoss)}
                       source="1099-B Summary"
                     />
                   </div>
@@ -426,7 +382,7 @@ export default function TaxFilingDemo() {
                     label="Schedule A \u2014 Itemized Deductions"
                     detail={
                       schedules.scheduleAData
-                        ? `Itemized total: ${currency(schedules.scheduleAData.totalItemized)} vs standard ${currency(schedules.scheduleAData.standardDeduction)}`
+                        ? `Itemized total: ${formatCurrency(schedules.scheduleAData.totalItemized)} vs standard ${formatCurrency(schedules.scheduleAData.standardDeduction)}`
                         : "Standard deduction applies \u2014 Schedule A not required"
                     }
                   />
@@ -435,7 +391,7 @@ export default function TaxFilingDemo() {
                     label="Schedule B \u2014 Interest & Dividend Income"
                     detail={
                       schedules.scheduleBData
-                        ? `Dividends: ${currency(schedules.scheduleBData.dividends)} \u00B7 Interest: ${currency(schedules.scheduleBData.interest)} (exceeds $1,500 threshold)`
+                        ? `Dividends: ${formatCurrency(schedules.scheduleBData.dividends)} \u00B7 Interest: ${formatCurrency(schedules.scheduleBData.interest)} (exceeds $1,500 threshold)`
                         : "Total dividend + interest income under $1,500 \u2014 Schedule B not required"
                     }
                   />
@@ -444,7 +400,7 @@ export default function TaxFilingDemo() {
                     label="Schedule D \u2014 Capital Gains & Losses"
                     detail={
                       schedules.scheduleDData
-                        ? `Short-term: ${currency(schedules.scheduleDData.shortTerm)} \u00B7 Long-term: ${currency(schedules.scheduleDData.longTerm)} \u00B7 Net: ${currency(schedules.scheduleDData.net)}`
+                        ? `Short-term: ${formatCurrency(schedules.scheduleDData.shortTerm)} \u00B7 Long-term: ${formatCurrency(schedules.scheduleDData.longTerm)} \u00B7 Net: ${formatCurrency(schedules.scheduleDData.net)}`
                         : "No securities sold \u2014 Schedule D not required"
                     }
                   />
@@ -460,8 +416,8 @@ export default function TaxFilingDemo() {
                   {selectedState === "CO"
                     ? "Colorado Form DR 0104 pre-populated. State income: "
                     : `${selectedState} state return pre-populated. State income: `}
-                  <strong>{currency(w2Data.stateWages)}</strong> &middot; State withheld:{" "}
-                  <strong>{currency(w2Data.stateWithheld)}</strong>
+                  <strong>{formatCurrency(w2Data.stateWages)}</strong> &middot; State withheld:{" "}
+                  <strong>{formatCurrency(w2Data.stateWithheld)}</strong>
                 </p>
               </div>
 

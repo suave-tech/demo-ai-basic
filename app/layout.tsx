@@ -20,12 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <span className="text-white font-bold text-xl tracking-tight">STS</span>
                 <span className="text-brand-400 font-bold text-xl">.</span>
               </div>
-              <span className="text-zinc-700">|</span>
-              <span className="text-sm text-zinc-500">AI Automation</span>
             </div>
-            <span className="text-xs bg-brand-400/10 text-brand-300 border border-brand-400/20 px-3 py-1 rounded-full font-medium">
-              April 24, 2026 Client Demo
-            </span>
           </div>
         </header>
         <main className="max-w-6xl mx-auto px-6 py-10">{children}</main>

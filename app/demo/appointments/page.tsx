@@ -5,49 +5,12 @@ import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
 import { LoadingState } from "@/components/molecules/LoadingState";
 import { CtaSection } from "@/components/organisms/CtaSection";
 import { DemoLayout } from "@/components/templates/DemoLayout";
+import { type AppointmentBizKey, BUSINESS_CONFIGS, SEND_TIMES } from "@/lib/config/appointments";
+import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
 import { type AppointmentMessages, generateAppointmentMessages } from "@/lib/mockAI";
 
-const BUSINESS_CONFIGS = {
-  salon: {
-    label: "Hair Salon",
-    icon: "\uD83D\uDC87",
-    name: "Glow & Go Salon",
-    services: ["Haircut & Style", "Color", "Balayage", "Blowout", "Keratin Treatment"],
-    providers: ["Jamie", "Alex", "Morgan"],
-  },
-  chiro: {
-    label: "Chiro / PT",
-    icon: "\uD83E\uDDB4",
-    name: "Peak Spine & Wellness",
-    services: ["New Patient Exam", "Adjustment", "Sports Rehab", "Deep Tissue Massage"],
-    providers: ["Dr. Patel", "Dr. Chen"],
-  },
-  trainer: {
-    label: "Personal Trainer",
-    icon: "\uD83D\uDCAA",
-    name: "Iron & Motion Fitness",
-    services: ["1-on-1 Training Session", "Nutrition Consult", "Fitness Assessment", "Group Class"],
-    providers: ["Marcus", "Jenna"],
-  },
-  contractor: {
-    label: "Home Service",
-    icon: "\uD83D\uDD27",
-    name: "Reliable Home Services",
-    services: ["HVAC Inspection", "Plumbing Repair", "Electrical Walkthrough", "Free Estimate"],
-    providers: ["Mike", "Dave"],
-  },
-};
-
-type BizKey = keyof typeof BUSINESS_CONFIGS;
-
-const SEND_TIMES = [
-  { key: "confirmation", label: "Confirmation", timing: "Sent immediately", icon: "\u2705" },
-  { key: "reminder", label: "Reminder", timing: "Sent 24 hrs before", icon: "\uD83D\uDD14" },
-  { key: "follow_up", label: "Follow-Up", timing: "Sent 2 hrs after", icon: "\u2B50" },
-];
-
 export default function AppointmentsDemo() {
-  const [bizKey, setBizKey] = useState<BizKey>("salon");
+  const [bizKey, setBizKey] = useState<AppointmentBizKey>("salon");
   const biz = BUSINESS_CONFIGS[bizKey];
 
   const [form, setForm] = useState({
@@ -61,10 +24,10 @@ export default function AppointmentsDemo() {
 
   const [messages, setMessages] = useState<AppointmentMessages | null>(null);
   const [loading, setLoading] = useState(false);
-  const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const { copiedKey, copy } = useCopyToClipboard();
 
   function switchBiz(key: string) {
-    const k = key as BizKey;
+    const k = key as AppointmentBizKey;
     setBizKey(k);
     const cfg = BUSINESS_CONFIGS[k];
     setForm((f) => ({ ...f, service: cfg.services[0], provider: cfg.providers[0] }));
@@ -87,13 +50,7 @@ export default function AppointmentsDemo() {
     setLoading(false);
   }
 
-  function copyMsg(key: string, text: string) {
-    navigator.clipboard.writeText(text);
-    setCopiedKey(key);
-    setTimeout(() => setCopiedKey(null), 2000);
-  }
-
-  const bizOptions = (Object.keys(BUSINESS_CONFIGS) as BizKey[]).map((key) => ({
+  const bizOptions = (Object.keys(BUSINESS_CONFIGS) as AppointmentBizKey[]).map((key) => ({
     key,
     label: BUSINESS_CONFIGS[key].label,
     icon: BUSINESS_CONFIGS[key].icon,
@@ -281,7 +238,7 @@ export default function AppointmentsDemo() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => copyMsg(t.key, text)}
+                    onClick={() => copy(t.key, text)}
                     className="mt-3 w-full text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-600 py-2 rounded-lg transition-colors"
                   >
                     {copiedKey === t.key ? "\u2713 Copied!" : "Copy Message"}

@@ -3,37 +3,9 @@ import { useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { CtaSection } from "@/components/organisms/CtaSection";
 import { DemoLayout } from "@/components/templates/DemoLayout";
+import { REVIEW_BUSINESS_TYPES, REVIEWS, TONES } from "@/lib/config/reviews";
+import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
 import { generateReviewResponse } from "@/lib/mockAI";
-
-const REVIEWS = [
-  {
-    id: "positive",
-    stars: 5,
-    label: "\u2B50\u2B50\u2B50\u2B50\u2B50 Positive",
-    reviewer: "Sarah M.",
-    text: "Best tacos in town! The al pastor was perfectly seasoned and the service was incredibly fast. We'll definitely be back every Friday.",
-    sentiment: "positive" as const,
-  },
-  {
-    id: "negative",
-    stars: 2,
-    label: "\u2B50\u2B50 Negative",
-    reviewer: "David K.",
-    text: "Waited 45 minutes for our food and it came out cold. The server never checked on us. Really disappointed \u2014 we've been coming here for years.",
-    sentiment: "negative" as const,
-  },
-  {
-    id: "mixed",
-    stars: 3,
-    label: "\u2B50\u2B50\u2B50 Mixed",
-    reviewer: "Lisa T.",
-    text: "Food was fantastic but parking was a nightmare and the wait time wasn't communicated well. The margaritas made up for it though!",
-    sentiment: "mixed" as const,
-  },
-];
-
-const BUSINESS_TYPES = ["Restaurant", "Cafe", "Bar & Nightlife", "Bakery", "Food Truck"];
-const TONES = ["Very Formal", "Professional", "Friendly", "Very Casual"];
 
 export default function ReviewsDemo() {
   const [selectedReview, setSelectedReview] = useState(REVIEWS[0]);
@@ -42,7 +14,7 @@ export default function ReviewsDemo() {
   const [tone, setTone] = useState("Friendly");
   const [response, setResponse] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const { copiedKey, copy } = useCopyToClipboard();
 
   async function handleGenerate() {
     setLoading(true);
@@ -60,9 +32,7 @@ export default function ReviewsDemo() {
 
   function handleCopy() {
     if (response) {
-      navigator.clipboard.writeText(response);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      copy("response", response);
     }
   }
 
@@ -131,7 +101,7 @@ export default function ReviewsDemo() {
                   onChange={(e) => setBusinessType(e.target.value)}
                   className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
                 >
-                  {BUSINESS_TYPES.map((t) => (
+                  {REVIEW_BUSINESS_TYPES.map((t) => (
                     <option key={t}>{t}</option>
                   ))}
                 </select>
@@ -225,7 +195,7 @@ export default function ReviewsDemo() {
               <p className="text-sm text-gray-800 leading-relaxed">{response}</p>
               <div className="flex gap-2 mt-4">
                 <Button variant="secondary" fullWidth onClick={handleCopy}>
-                  {copied ? "\u2713 Copied!" : "Copy Response"}
+                  {copiedKey === "response" ? "\u2713 Copied!" : "Copy Response"}
                 </Button>
                 <Button variant="ghost" fullWidth onClick={handleGenerate}>
                   Regenerate

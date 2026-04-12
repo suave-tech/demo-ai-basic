@@ -35,6 +35,10 @@ components/           # Atomic design system
   ui/                 # FileUpload, StepIndicator
 
 lib/
+  hooks/              # useChatState, useCopyToClipboard
+  utils/              # format (currency), aggregation (groupBySum)
+  constants/          # Shared reference data (US states, etc.)
+  config/             # Per-demo constants and helper functions
   mockAI.ts           # Mock AI responses for all demos
 ```
 

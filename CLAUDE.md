@@ -35,6 +35,19 @@ components/
   ui/           → FileUpload, StepIndicator
 ```
 
+### Shared Utilities (`lib/`)
+
+```
+lib/
+  hooks/        → useChatState, useCopyToClipboard
+  utils/        → format (currency), aggregation (groupBySum)
+  constants/    → locations (US states)
+  config/       → per-demo constants and helper functions
+  mockAI.ts     → simulated AI responses
+```
+
+Demo page files should stay lean — rendering logic only. Constants, config data, and reusable logic live in `lib/`.
+
 ### Design System
 
 All styling uses custom Tailwind tokens defined in `tailwind.config.ts`:

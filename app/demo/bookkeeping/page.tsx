@@ -4,42 +4,10 @@ import { LoadingState } from "@/components/molecules/LoadingState";
 import { CtaSection } from "@/components/organisms/CtaSection";
 import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
 import { DemoLayout } from "@/components/templates/DemoLayout";
-import { type BookkeepingResult, processBookkeeping, type Transaction } from "@/lib/mockAI";
-
-const SAMPLES = [
-  {
-    key: "receipts" as const,
-    label: "Restaurant Receipts",
-    icon: "\uD83E\uDDFE",
-    desc: "3 supply receipts",
-  },
-  { key: "bank" as const, label: "Bank Statement", icon: "\uD83C\uDFE6", desc: "20-row export" },
-  {
-    key: "invoice" as const,
-    label: "Contractor Invoice",
-    icon: "\uD83D\uDCCB",
-    desc: "Labor + materials",
-  },
-];
-
-const CATEGORY_COLORS: Record<string, string> = {
-  Supplies: "bg-blue-100 text-blue-700",
-  Labor: "bg-purple-100 text-purple-700",
-  Rent: "bg-orange-100 text-orange-700",
-  Utilities: "bg-yellow-100 text-yellow-700",
-  Software: "bg-cyan-100 text-cyan-700",
-  Marketing: "bg-pink-100 text-pink-700",
-  Meals: "bg-lime-100 text-lime-700",
-  Travel: "bg-indigo-100 text-indigo-700",
-  Other: "bg-gray-100 text-gray-600",
-};
-
-function categoryTotals(transactions: Transaction[]): Record<string, number> {
-  return transactions.reduce<Record<string, number>>((acc, t) => {
-    acc[t.category] = (acc[t.category] ?? 0) + t.amount;
-    return acc;
-  }, {});
-}
+import { CATEGORY_COLORS, SAMPLES } from "@/lib/config/bookkeeping";
+import { type BookkeepingResult, processBookkeeping } from "@/lib/mockAI";
+import { groupBySum } from "@/lib/utils/aggregation";
+import { formatUSD } from "@/lib/utils/format";
 
 export default function BookkeepingDemo() {
   const [loading, setLoading] = useState(false);
@@ -55,7 +23,7 @@ export default function BookkeepingDemo() {
     setLoading(false);
   }
 
-  const totals = result ? categoryTotals(result.transactions) : {};
+  const totals = result ? groupBySum(result.transactions, "category", "amount") : {};
   const grandTotal = result ? result.transactions.reduce((s, t) => s + t.amount, 0) : 0;
   const flagCount = result ? result.transactions.filter((t) => t.flagged).length : 0;
 
@@ -111,7 +79,7 @@ export default function BookkeepingDemo() {
             {[
               {
                 label: "Total Spend",
-                value: `$${grandTotal.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+                value: formatUSD(grandTotal),
                 color: "text-brand-500",
               },
               {
@@ -149,13 +117,7 @@ export default function BookkeepingDemo() {
                     className={`flex items-center gap-2 px-3 py-2 rounded-xl ${CATEGORY_COLORS[cat] ?? "bg-gray-100 text-gray-600"}`}
                   >
                     <span className="text-xs font-semibold">{cat}</span>
-                    <span className="text-xs font-bold">
-                      $
-                      {total.toLocaleString("en-US", {
-                        minimumFractionDigits: 2,
-                        maximumFractionDigits: 2,
-                      })}
-                    </span>
+                    <span className="text-xs font-bold">{formatUSD(total)}</span>
                   </div>
                 ))}
             </div>
@@ -194,11 +156,7 @@ export default function BookkeepingDemo() {
                       </td>
                       <td className="px-4 py-3 font-medium text-gray-900">{t.vendor}</td>
                       <td className="px-4 py-3 font-semibold text-gray-900 whitespace-nowrap">
-                        $
-                        {t.amount.toLocaleString("en-US", {
-                          minimumFractionDigits: 2,
-                          maximumFractionDigits: 2,
-                        })}
+                        {formatUSD(t.amount)}
                       </td>
                       <td className="px-4 py-3">
                         <span
