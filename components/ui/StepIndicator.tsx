@@ -1,15 +1,18 @@
-interface Step { label: string; }
+interface Step {
+  label: string;
+}
 
 interface StepIndicatorProps {
   steps: Step[];
   current: number;
-  color?: "blue" | "violet";
+  color?: "indigo" | "violet";
 }
 
-export function StepIndicator({ steps, current, color = "blue" }: StepIndicatorProps) {
-  const activeColor = color === "blue" ? "bg-blue-600" : "bg-violet-600";
-  const doneColor = color === "blue" ? "bg-blue-200 text-blue-700" : "bg-violet-200 text-violet-700";
-  const lineActive = color === "blue" ? "bg-blue-600" : "bg-violet-600";
+export function StepIndicator({ steps, current, color = "indigo" }: StepIndicatorProps) {
+  const activeColor = color === "indigo" ? "bg-indigo-600" : "bg-violet-600";
+  const doneColor =
+    color === "indigo" ? "bg-indigo-200 text-indigo-700" : "bg-violet-200 text-violet-700";
+  const lineActive = color === "indigo" ? "bg-indigo-600" : "bg-violet-600";
 
   return (
     <div className="flex items-center w-full mb-8">
@@ -22,12 +25,16 @@ export function StepIndicator({ steps, current, color = "blue" }: StepIndicatorP
             >
               {i < current ? "✓" : i + 1}
             </div>
-            <span className={`text-xs mt-1 font-medium whitespace-nowrap ${i === current ? "text-gray-900" : "text-gray-400"}`}>
+            <span
+              className={`text-xs mt-1 font-medium whitespace-nowrap ${i === current ? "text-gray-900" : "text-gray-400"}`}
+            >
               {step.label}
             </span>
           </div>
           {i < steps.length - 1 && (
-            <div className={`flex-1 h-0.5 mx-2 mb-4 transition-all ${i < current ? lineActive : "bg-gray-200"}`} />
+            <div
+              className={`flex-1 h-0.5 mx-2 mb-4 transition-all ${i < current ? lineActive : "bg-gray-200"}`}
+            />
           )}
         </div>
       ))}
