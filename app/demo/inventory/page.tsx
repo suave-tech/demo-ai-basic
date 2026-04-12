@@ -116,7 +116,7 @@ export default function InventoryDemo() {
                           <span
                             className={`text-xs font-semibold px-1.5 py-0.5 rounded-full ${STATUS_BADGE[status]}`}
                           >
-                            {status === "ok" ? "\u2713 OK" : status === "low" ? "Low" : "Out"}
+                            {status === "ok" ? "✓ OK" : status === "low" ? "Low" : "Out"}
                           </span>
                         </div>
                         <p className="text-xs text-gray-500 mt-0.5">
@@ -227,7 +227,7 @@ export default function InventoryDemo() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => e.key === "Enter" && sendMessage(input)}
-                  placeholder="Ask about your inventory\u2026"
+                  placeholder="Ask about your inventory…"
                   className="flex-1 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-brand-300"
                 />
                 <Button
@@ -245,10 +245,10 @@ export default function InventoryDemo() {
 
       <SellingPointsGrid
         points={[
-          ["\uD83D\uDCE6", "Know exactly what to order before you run out"],
-          ["\uD83D\uDCAC", "Update stock with plain English \u2014 no spreadsheets"],
-          ["\uD83D\uDED2", "Generates a ready-to-send purchase order in seconds"],
-          ["\uD83D\uDD17", "Connects to Toast POS, Square, Shopify, and QuickBooks"],
+          ["📦", "Know exactly what to order before you run out"],
+          ["💬", "Update stock with plain English — no spreadsheets"],
+          ["🛒", "Generates a ready-to-send purchase order in seconds"],
+          ["🔗", "Connects to Toast POS, Square, Shopify, and QuickBooks"],
         ]}
       />
     </DemoLayout>

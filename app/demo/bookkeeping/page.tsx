@@ -69,7 +69,7 @@ export default function BookkeepingDemo() {
       {loading && (
         <div className="mb-6">
           <LoadingState
-            title="Analyzing your documents\u2026"
+            title="Analyzing your documents…"
             subtitle="Extracting transactions, categorizing expenses, flagging anomalies"
           />
         </div>
@@ -194,10 +194,10 @@ export default function BookkeepingDemo() {
 
           <SellingPointsGrid
             points={[
-              ["\u23F1\uFE0F", "Processes a month of receipts in under 30 seconds"],
-              ["\uD83C\uDFF7\uFE0F", "Automatically categorizes expenses for tax time"],
-              ["\uD83D\uDEA9", "Flags duplicates and anomalies before they become problems"],
-              ["\uD83D\uDD17", "Connects to QuickBooks, FreshBooks, and Wave"],
+              ["⏱️", "Processes a month of receipts in under 30 seconds"],
+              ["🏷️", "Automatically categorizes expenses for tax time"],
+              ["🚩", "Flags duplicates and anomalies before they become problems"],
+              ["🔗", "Connects to QuickBooks, FreshBooks, and Wave"],
             ]}
           />
         </div>

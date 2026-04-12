@@ -92,7 +92,7 @@ export default function AppointmentsDemo() {
   return (
     <DemoLayout
       title="Smart Appointment Booking & Follow-Up"
-      subtitle="Automatic confirmations, reminders, and reviews \u2014 hands-free"
+      subtitle="Automatic confirmations, reminders, and reviews — hands-free"
       maxWidth="lg"
     >
       <BusinessSwitcher options={bizOptions} activeKey={bizKey} onSelect={switchBiz} />
@@ -213,7 +213,7 @@ export default function AppointmentsDemo() {
                 onChange={(e) => setField("notes", e.target.value)}
                 rows={2}
                 className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300 resize-none"
-                placeholder="Any preferences or notes\u2026"
+                placeholder="Any preferences or notes…"
               />
             </div>
             <Button
@@ -222,7 +222,7 @@ export default function AppointmentsDemo() {
               onClick={handleBook}
               disabled={loading || !form.clientName.trim()}
             >
-              {loading ? "Generating messages\u2026" : "Book Appointment \u2192"}
+              {loading ? "Generating messages…" : "Book Appointment →"}
             </Button>
           </div>
         </div>
@@ -238,7 +238,7 @@ export default function AppointmentsDemo() {
             </div>
           )}
 
-          {loading && <LoadingState title="Generating your messages\u2026" />}
+          {loading && <LoadingState title="Generating your messages…" />}
 
           {messages &&
             !loading &&
@@ -272,7 +272,7 @@ export default function AppointmentsDemo() {
                     onClick={() => copy(t.key, text)}
                     className="mt-3 w-full text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-600 py-2 rounded-lg transition-colors"
                   >
-                    {copiedKey === t.key ? "\u2713 Copied!" : "Copy Message"}
+                    {copiedKey === t.key ? "✓ Copied!" : "Copy Message"}
                   </button>
                 </div>
               );
@@ -282,10 +282,10 @@ export default function AppointmentsDemo() {
           <div className="bg-brand-50 border border-brand-100 rounded-2xl p-4">
             <div className="grid grid-cols-2 gap-2">
               {[
-                ["\uD83D\uDCF1", "Confirmation sent immediately"],
-                ["\u23F0", "Reminders cut no-shows by 30%"],
-                ["\u2B50", "Follow-ups that ask for reviews"],
-                ["\uD83D\uDCAC", "Works via SMS, email, or both"],
+                ["📱", "Confirmation sent immediately"],
+                ["⏰", "Reminders cut no-shows by 30%"],
+                ["⭐", "Follow-ups that ask for reviews"],
+                ["💬", "Works via SMS, email, or both"],
               ].map(([icon, text]) => (
                 <div key={text} className="flex items-center gap-2 text-xs text-brand-700">
                   <span>{icon}</span>

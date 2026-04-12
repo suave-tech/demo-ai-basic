@@ -14,8 +14,8 @@ export const demos: Demo[] = [
     title: "Senior Living Intake",
     subtitle: "Resident onboarding automation",
     description:
-      "Upload a prospect\u2019s intake form. AI checks eligibility, generates a PDF packet, and updates the CRM \u2014 zero manual entry.",
-    icon: "\uD83C\uDFE0",
+      "Upload a prospect’s intake form. AI checks eligibility, generates a PDF packet, and updates the CRM — zero manual entry.",
+    icon: "🏠",
     href: "/demo/senior-living",
     tags: ["Healthcare", "Document AI", "CRM"],
   },
@@ -25,7 +25,7 @@ export const demos: Demo[] = [
     subtitle: "AI-powered return preparation",
     description:
       "Upload a W-2 and brokerage statement. AI extracts all fields, populates Form 1040, and generates required schedules.",
-    icon: "\uD83D\uDCC4",
+    icon: "📄",
     href: "/demo/tax-filing",
     tags: ["Accounting", "Document AI", "PDF"],
   },
@@ -35,7 +35,7 @@ export const demos: Demo[] = [
     subtitle: "Automated expense categorization",
     description:
       "Upload receipts, bank statements, or invoices. AI extracts transactions, categorizes expenses, and flags anomalies.",
-    icon: "\uD83D\uDCCA",
+    icon: "📊",
     href: "/demo/bookkeeping",
     tags: ["Finance", "Document AI", "Restaurants"],
   },
@@ -45,7 +45,7 @@ export const demos: Demo[] = [
     subtitle: "Natural language stock management",
     description:
       "Tell the AI what sold or arrived in plain English. It updates your inventory table and generates a ready-to-send purchase order.",
-    icon: "\uD83D\uDCE6",
+    icon: "📦",
     href: "/demo/inventory",
     tags: ["Retail", "Chat AI", "Operations"],
   },
@@ -55,7 +55,7 @@ export const demos: Demo[] = [
     subtitle: "Confirmations, reminders & follow-ups",
     description:
       "Book an appointment and watch AI instantly write a confirmation, 24-hour reminder, and post-visit follow-up message.",
-    icon: "\uD83D\uDCC5",
+    icon: "📅",
     href: "/demo/appointments",
     tags: ["Salons", "Clinics", "Contractors"],
   },
@@ -65,7 +65,7 @@ export const demos: Demo[] = [
     subtitle: "Respond to every review in seconds",
     description:
       "Paste a Google review and choose your tone. AI writes a personalized, on-brand owner response ready to post.",
-    icon: "\u2B50",
+    icon: "⭐",
     href: "/demo/reviews",
     tags: ["Restaurants", "Reputation", "Marketing"],
   },
@@ -75,7 +75,7 @@ export const demos: Demo[] = [
     subtitle: "AI chat widget for any business",
     description:
       "See a live chat widget on a mock business website. AI answers customer questions instantly using your business info.",
-    icon: "\uD83D\uDCAC",
+    icon: "💬",
     href: "/demo/chat-widget",
     tags: ["Retail", "Restaurants", "Gyms"],
   },
@@ -84,8 +84,8 @@ export const demos: Demo[] = [
     title: "Patient FAQ Chatbot",
     subtitle: "HIPAA-safe healthcare assistant",
     description:
-      "A chat widget for medical practices that answers patient FAQ \u2014 hours, insurance, appointments \u2014 while blocking all PHI.",
-    icon: "\uD83C\uDFE5",
+      "A chat widget for medical practices that answers patient FAQ — hours, insurance, appointments — while blocking all PHI.",
+    icon: "🏥",
     href: "/demo/patient-faq",
     tags: ["Healthcare", "HIPAA", "Chat AI"],
   },

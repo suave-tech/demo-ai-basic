@@ -53,7 +53,7 @@ function ScheduleBadge({
     >
       <div className="flex items-center gap-2 mb-1">
         <span className={`text-sm font-bold ${active ? "text-brand-700" : "text-gray-400"}`}>
-          {active ? "\u2713" : "\u2014"} {label}
+          {active ? "✓" : "—"} {label}
         </span>
         {active && (
           <span className="text-xs bg-brand-200 text-brand-700 px-2 py-0.5 rounded-full font-semibold">
@@ -120,7 +120,7 @@ export default function TaxFilingDemo() {
   return (
     <DemoLayout
       title="W-2 Tax Filing"
-      subtitle="Upload your documents \u2014 AI populates your return"
+      subtitle="Upload your documents — AI populates your return"
       maxWidth="sm"
     >
       <StepIndicator steps={STEPS} current={step} />
@@ -143,15 +143,15 @@ export default function TaxFilingDemo() {
                   label: "W-2 Wage Statement",
                   fileName: "acme-corp-w2-2025.pdf",
                   fileSize: "94 KB",
-                  icon: "\uD83D\uDCC4",
-                  desc: "Acme Corp \u00B7 $92,400 wages",
+                  icon: "📄",
+                  desc: "Acme Corp · $92,400 wages",
                 },
                 {
                   label: "1099-NEC Contractor",
                   fileName: "freelance-1099-nec-2025.pdf",
                   fileSize: "67 KB",
-                  icon: "\uD83D\uDCCB",
-                  desc: "Freelance income \u00B7 $92,400",
+                  icon: "📋",
+                  desc: "Freelance income · $92,400",
                 },
               ].map((sample) => (
                 <button
@@ -177,7 +177,7 @@ export default function TaxFilingDemo() {
             <p className="text-xs text-gray-400 text-center mb-3">Or upload your own</p>
             <FileUpload
               label="Drop W-2 PDF here"
-              hint="PDF from your employer \u00B7 Max 20MB"
+              hint="PDF from your employer · Max 20MB"
               onFile={setW2File}
             />
             {w2File && (
@@ -192,7 +192,7 @@ export default function TaxFilingDemo() {
       {/* Step 1 — Parsing */}
       {step === 1 && loading && (
         <LoadingState
-          title="AI is reading your W-2\u2026"
+          title="AI is reading your W-2…"
           subtitle="Extracting wages, withholdings, employer info"
         />
       )}
@@ -213,32 +213,32 @@ export default function TaxFilingDemo() {
               <Field label="Employer" value={w2Data.employerName} source="W-2 Header" />
               <Field label="EIN" value={w2Data.employerEIN} source="W-2 Header" />
               <Field
-                label="Box 1 \u00B7 Wages"
+                label="Box 1 · Wages"
                 value={formatCurrency(w2Data.wages)}
                 source="W-2 Box 1"
               />
               <Field
-                label="Box 2 \u00B7 Fed Withheld"
+                label="Box 2 · Fed Withheld"
                 value={formatCurrency(w2Data.federalWithheld)}
                 source="W-2 Box 2"
               />
               <Field
-                label="Box 4 \u00B7 SS Withheld"
+                label="Box 4 · SS Withheld"
                 value={formatCurrency(w2Data.socialSecurityWithheld)}
                 source="W-2 Box 4"
               />
               <Field
-                label="Box 6 \u00B7 Medicare"
+                label="Box 6 · Medicare"
                 value={formatCurrency(w2Data.medicareWithheld)}
                 source="W-2 Box 6"
               />
               <Field
-                label="Box 16 \u00B7 State Wages"
+                label="Box 16 · State Wages"
                 value={formatCurrency(w2Data.stateWages)}
                 source="W-2 Box 16"
               />
               <Field
-                label="Box 17 \u00B7 State Withheld"
+                label="Box 17 · State Withheld"
                 value={formatCurrency(w2Data.stateWithheld)}
                 source="W-2 Box 17"
               />
@@ -369,7 +369,7 @@ export default function TaxFilingDemo() {
               <p className="text-xs text-gray-400 text-center mb-3">Or upload your own</p>
               <FileUpload
                 label="Drop brokerage statement here (optional)"
-                hint="Robinhood, Fidelity, Schwab, etc. \u00B7 PDF"
+                hint="Robinhood, Fidelity, Schwab, etc. · PDF"
                 onFile={setBrokerageFile}
               />
               <div className="mt-4">
@@ -400,7 +400,7 @@ export default function TaxFilingDemo() {
                   onClick={handleBrokerage}
                   disabled={loading}
                 >
-                  {loading ? "Processing\u2026" : "Generate Return Package \u2192"}
+                  {loading ? "Processing…" : "Generate Return Package →"}
                 </Button>
               )}
             </div>
@@ -448,29 +448,29 @@ export default function TaxFilingDemo() {
                 <div className="grid grid-cols-1 gap-3">
                   <ScheduleBadge
                     active={schedules.scheduleA}
-                    label="Schedule A \u2014 Itemized Deductions"
+                    label="Schedule A — Itemized Deductions"
                     detail={
                       schedules.scheduleAData
                         ? `Itemized total: ${formatCurrency(schedules.scheduleAData.totalItemized)} vs standard ${formatCurrency(schedules.scheduleAData.standardDeduction)}`
-                        : "Standard deduction applies \u2014 Schedule A not required"
+                        : "Standard deduction applies — Schedule A not required"
                     }
                   />
                   <ScheduleBadge
                     active={schedules.scheduleB}
-                    label="Schedule B \u2014 Interest & Dividend Income"
+                    label="Schedule B — Interest & Dividend Income"
                     detail={
                       schedules.scheduleBData
-                        ? `Dividends: ${formatCurrency(schedules.scheduleBData.dividends)} \u00B7 Interest: ${formatCurrency(schedules.scheduleBData.interest)} (exceeds $1,500 threshold)`
-                        : "Total dividend + interest income under $1,500 \u2014 Schedule B not required"
+                        ? `Dividends: ${formatCurrency(schedules.scheduleBData.dividends)} · Interest: ${formatCurrency(schedules.scheduleBData.interest)} (exceeds $1,500 threshold)`
+                        : "Total dividend + interest income under $1,500 — Schedule B not required"
                     }
                   />
                   <ScheduleBadge
                     active={schedules.scheduleD}
-                    label="Schedule D \u2014 Capital Gains & Losses"
+                    label="Schedule D — Capital Gains & Losses"
                     detail={
                       schedules.scheduleDData
-                        ? `Short-term: ${formatCurrency(schedules.scheduleDData.shortTerm)} \u00B7 Long-term: ${formatCurrency(schedules.scheduleDData.longTerm)} \u00B7 Net: ${formatCurrency(schedules.scheduleDData.net)}`
-                        : "No securities sold \u2014 Schedule D not required"
+                        ? `Short-term: ${formatCurrency(schedules.scheduleDData.shortTerm)} · Long-term: ${formatCurrency(schedules.scheduleDData.longTerm)} · Net: ${formatCurrency(schedules.scheduleDData.net)}`
+                        : "No securities sold — Schedule D not required"
                     }
                   />
                 </div>
@@ -495,22 +495,22 @@ export default function TaxFilingDemo() {
                 <div className="space-y-2 mb-4">
                   {[
                     {
-                      icon: "\uD83D\uDCCA",
+                      icon: "📊",
                       label: "ProSeries Import File",
-                      detail: "CSV \u00B7 All 1040 fields mapped",
+                      detail: "CSV · All 1040 fields mapped",
                     },
                     {
-                      icon: "\uD83D\uDCC4",
+                      icon: "📄",
                       label: "Form 1040 (filled PDF)",
                       detail: "Federal return, all schedules attached",
                     },
                     {
-                      icon: "\uD83D\uDCCB",
+                      icon: "📋",
                       label: "State Return PDF",
-                      detail: `${selectedState} \u00B7 Pre-populated`,
+                      detail: `${selectedState} · Pre-populated`,
                     },
                     {
-                      icon: "\uD83D\uDCDD",
+                      icon: "📝",
                       label: "AI Extraction Log",
                       detail: "All fields, sources, confidence scores",
                     },

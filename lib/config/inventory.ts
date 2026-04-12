@@ -1,8 +1,8 @@
 export const BUSINESS_TYPES = [
-  { key: "restaurant", label: "Restaurant", icon: "\uD83C\uDF7D\uFE0F" },
-  { key: "retail", label: "Retail Shop", icon: "\uD83D\uDC57" },
-  { key: "salon", label: "Salon / Spa", icon: "\uD83D\uDC87" },
-  { key: "contractor", label: "Contractor", icon: "\uD83D\uDD27" },
+  { key: "restaurant", label: "Restaurant", icon: "🍽️" },
+  { key: "retail", label: "Retail Shop", icon: "👗" },
+  { key: "salon", label: "Salon / Spa", icon: "💇" },
+  { key: "contractor", label: "Contractor", icon: "🔧" },
 ];
 
 export const STATUS_STYLES: Record<string, string> = {

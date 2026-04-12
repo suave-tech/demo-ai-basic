@@ -2,7 +2,7 @@ export const SAMPLES = [
   {
     key: "receipts" as const,
     label: "Restaurant Receipts",
-    icon: "\uD83E\uDDFE",
+    icon: "🧾",
     desc: "3 supply receipts",
     fileName: "casa-fuego-receipts-march-2026.pdf",
     fileSize: "148 KB",
@@ -10,7 +10,7 @@ export const SAMPLES = [
   {
     key: "bank" as const,
     label: "Bank Statement",
-    icon: "\uD83C\uDFE6",
+    icon: "🏦",
     desc: "20-row export",
     fileName: "chase-business-checking-march-2026.pdf",
     fileSize: "312 KB",
@@ -18,7 +18,7 @@ export const SAMPLES = [
   {
     key: "invoice" as const,
     label: "Contractor Invoice",
-    icon: "\uD83D\uDCCB",
+    icon: "📋",
     desc: "Labor + materials",
     fileName: "reliable-plumbing-inv-4821.pdf",
     fileSize: "89 KB",

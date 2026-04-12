@@ -24,13 +24,7 @@ type Step = 0 | 1 | 2 | 3 | 4;
 
 const CARE_LEVELS = ["Independent Living", "Assisted Living", "Memory Care", "Skilled Nursing"];
 
-const TIMELINES = [
-  "Immediately",
-  "Within 30 days",
-  "1\u20133 months",
-  "3\u20136 months",
-  "Just exploring",
-];
+const TIMELINES = ["Immediately", "Within 30 days", "1–3 months", "3–6 months", "Just exploring"];
 
 const DEFAULT_FORM = {
   name: "Margaret Thornton",
@@ -59,7 +53,7 @@ function EligibilityBadge({ ok, label }: { ok: boolean; label: string }) {
     <div
       className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium ${ok ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}
     >
-      <span>{ok ? "\u2713" : "\u2717"}</span> {label}
+      <span>{ok ? "✓" : "✗"}</span> {label}
     </div>
   );
 }
@@ -89,7 +83,7 @@ export default function SeniorLivingDemo() {
       careLevel: form.careLevel,
       monthlyIncome: Number(form.monthlyIncome) || 0,
       moveInTimeline: form.moveInTimeline,
-      emergencyContact: `${form.emergencyName} (${form.emergencyRelation}) \u00B7 ${form.emergencyPhone}`,
+      emergencyContact: `${form.emergencyName} (${form.emergencyRelation}) · ${form.emergencyPhone}`,
     };
     setProspect(data);
     setStep(2);
@@ -126,7 +120,7 @@ export default function SeniorLivingDemo() {
   return (
     <DemoLayout
       title="Senior Living Intake"
-      subtitle="Fill out the application \u2014 AI handles the rest"
+      subtitle="Fill out the application — AI handles the rest"
       maxWidth="sm"
     >
       <StepIndicator steps={STEPS} current={step} />
@@ -320,7 +314,7 @@ export default function SeniorLivingDemo() {
       {/* Step 1 — Processing */}
       {step === 1 && (
         <LoadingState
-          title="AI is processing the application\u2026"
+          title="AI is processing the application…"
           subtitle="Validating data, running eligibility checks, preparing intake packet"
         />
       )}
@@ -356,11 +350,11 @@ export default function SeniorLivingDemo() {
               <div className="space-y-2 mb-4">
                 <EligibilityBadge
                   ok={eligibility.incomeCheck}
-                  label={`Income check \u00B7 $${prospect.monthlyIncome.toLocaleString()}/mo vs $2,500 threshold`}
+                  label={`Income check · $${prospect.monthlyIncome.toLocaleString()}/mo vs $2,500 threshold`}
                 />
                 <EligibilityBadge
                   ok={eligibility.availabilityCheck}
-                  label="Bed availability \u00B7 Confirmed"
+                  label="Bed availability · Confirmed"
                 />
               </div>
               <div
@@ -421,7 +415,7 @@ export default function SeniorLivingDemo() {
                         </span>
                       </td>
                       <td className="px-3 py-2 text-brand-500 underline cursor-pointer">
-                        {pdfName || "\u2014"}
+                        {pdfName || "—"}
                       </td>
                       <td className="px-3 py-2 text-gray-400">{new Date().toLocaleString()}</td>
                     </tr>

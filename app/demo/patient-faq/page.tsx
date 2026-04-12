@@ -29,7 +29,7 @@ export default function PatientFAQDemo() {
         {
           id: 0,
           role: "bot",
-          text: `Hi there! \uD83D\uDC4B I'm the ${practice.name} virtual assistant. I can help with hours, insurance, appointments, and general questions. What can I help you with today?`,
+          text: `Hi there! 👋 I'm the ${practice.name} virtual assistant. I can help with hours, insurance, appointments, and general questions. What can I help you with today?`,
           ts: new Date(),
         },
       ]);
@@ -49,7 +49,7 @@ export default function PatientFAQDemo() {
   return (
     <DemoLayout
       title="HIPAA-Safe Patient FAQ Chatbot"
-      subtitle="Answers patient questions 24/7 \u2014 never collects health information"
+      subtitle="Answers patient questions 24/7 — never collects health information"
       maxWidth="lg"
     >
       {/* HIPAA compliance banner */}
@@ -191,7 +191,7 @@ export default function PatientFAQDemo() {
                 onChange={chat.setInput}
                 onSend={() => handleSend(chat.input)}
                 disabled={chat.typing}
-                placeholder="Ask a question\u2026"
+                placeholder="Ask a question…"
               />
             </div>
           </div>
@@ -212,7 +212,7 @@ export default function PatientFAQDemo() {
             },
             {
               label: "PHI attempt",
-              example: "My name is John, DOB 4/12/1980\u2026",
+              example: "My name is John, DOB 4/12/1980…",
               tag: "Blocks personal info",
             },
             {
@@ -242,10 +242,10 @@ export default function PatientFAQDemo() {
 
       <SellingPointsGrid
         points={[
-          ["\uD83D\uDD12", "HIPAA-safe \u2014 never collects health information"],
-          ["\uD83D\uDCDE", "Cuts front desk call volume on FAQ traffic"],
-          ["\uD83C\uDF19", "Answers patients at 2 AM when your office is closed"],
-          ["\uD83D\uDCC5", "Converts website visitors into booked appointments"],
+          ["🔒", "HIPAA-safe — never collects health information"],
+          ["📞", "Cuts front desk call volume on FAQ traffic"],
+          ["🌙", "Answers patients at 2 AM when your office is closed"],
+          ["📅", "Converts website visitors into booked appointments"],
         ]}
       />
     </DemoLayout>

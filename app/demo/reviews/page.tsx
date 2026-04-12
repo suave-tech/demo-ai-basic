@@ -169,7 +169,7 @@ export default function ReviewsDemo() {
           </div>
 
           <Button fullWidth size="lg" onClick={handleGenerate} disabled={loading}>
-            {loading ? "Generating response\u2026" : "Generate Response \u2192"}
+            {loading ? "Generating response…" : "Generate Response →"}
           </Button>
         </div>
 
@@ -256,7 +256,7 @@ export default function ReviewsDemo() {
               <p className="text-sm text-gray-800 leading-relaxed">{response}</p>
               <div className="flex gap-2 mt-4">
                 <Button variant="secondary" fullWidth onClick={handleCopy}>
-                  {copiedKey === "response" ? "\u2713 Copied!" : "Copy Response"}
+                  {copiedKey === "response" ? "✓ Copied!" : "Copy Response"}
                 </Button>
                 <Button variant="ghost" fullWidth onClick={handleGenerate}>
                   Regenerate
@@ -297,10 +297,10 @@ export default function ReviewsDemo() {
           <div className="bg-brand-50 border border-brand-100 rounded-2xl p-4">
             <div className="grid grid-cols-2 gap-2">
               {[
-                ["\u26A1", "Under 10 seconds per response"],
-                ["\uD83C\uDFAF", "Tone-matched to your brand"],
-                ["\uD83D\uDCC8", "Improves your search ranking"],
-                ["\uD83E\uDD16", "Scale to 100+ reviews/month"],
+                ["⚡", "Under 10 seconds per response"],
+                ["🎯", "Tone-matched to your brand"],
+                ["📈", "Improves your search ranking"],
+                ["🤖", "Scale to 100+ reviews/month"],
               ].map(([icon, text]) => (
                 <div key={text} className="flex items-center gap-2 text-xs text-brand-700">
                   <span>{icon}</span>

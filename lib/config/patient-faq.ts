@@ -30,7 +30,7 @@ export const PRACTICES = {
       },
       {
         q: ["same day", "today", "urgent", "sick", "walk in"],
-        a: "Same-day sick visits are available most days \u2014 call by 8:30 AM to get on the schedule. Telehealth is also available for established patients.",
+        a: "Same-day sick visits are available most days — call by 8:30 AM to get on the schedule. Telehealth is also available for established patients.",
       },
       {
         q: ["bring", "first visit", "new patient", "prepare"],
@@ -38,11 +38,11 @@ export const PRACTICES = {
       },
       {
         q: ["hours", "open", "close", "when", "saturday"],
-        a: "We're open Monday\u2013Friday 8am\u20135pm and Saturday 9am\u20131pm. For after-hours questions, our nurse line is available at (555) 320-8899.",
+        a: "We're open Monday–Friday 8am–5pm and Saturday 9am–1pm. For after-hours questions, our nurse line is available at (555) 320-8899.",
       },
       {
         q: ["referral"],
-        a: "Referrals are processed within 2\u20133 business days. You can request one by phone or through the patient portal at portal.riversidefamilymed.com.",
+        a: "Referrals are processed within 2–3 business days. You can request one by phone or through the patient portal at portal.riversidefamilymed.com.",
       },
       {
         q: ["prescription", "refill", "medication"],
@@ -50,13 +50,13 @@ export const PRACTICES = {
       },
       {
         q: ["telehealth", "video", "virtual", "remote"],
-        a: "Telehealth is available for established patients \u2014 just call or use the patient portal to schedule a virtual visit.",
+        a: "Telehealth is available for established patients — just call or use the patient portal to schedule a virtual visit.",
       },
     ],
     fallback:
-      "That's a great question for one of our providers. Please call us at (555) 320-8800 or message through the patient portal \u2014 they'll give you the right guidance.",
+      "That's a great question for one of our providers. Please call us at (555) 320-8800 or message through the patient portal — they'll give you the right guidance.",
     clinicalRedirect:
-      "That's a great question for one of our providers. Please call us at (555) 320-8800 or use the patient portal \u2014 they'll give you the right medical guidance.",
+      "That's a great question for one of our providers. Please call us at (555) 320-8800 or use the patient portal — they'll give you the right medical guidance.",
   },
   dental: {
     name: "Bright Smile Dental",
@@ -76,15 +76,15 @@ export const PRACTICES = {
       },
       {
         q: ["hours", "open", "when"],
-        a: "We're open Monday\u2013Thursday 8am\u20135pm and Friday 8am\u20132pm. Emergency dental care is available via our line at (555) 440-2199.",
+        a: "We're open Monday–Thursday 8am–5pm and Friday 8am–2pm. Emergency dental care is available via our line at (555) 440-2199.",
       },
       {
         q: ["whitening", "white", "bleaching"],
-        a: "Yes! We offer professional teeth whitening \u2014 both in-office and take-home kits. Ask about it when you book.",
+        a: "Yes! We offer professional teeth whitening — both in-office and take-home kits. Ask about it when you book.",
       },
       {
         q: ["anxious", "nervous", "scared", "afraid", "fear"],
-        a: "Absolutely \u2014 we specialize in caring for anxious patients. Sedation is available and we'll go at whatever pace you're comfortable with.",
+        a: "Absolutely — we specialize in caring for anxious patients. Sedation is available and we'll go at whatever pace you're comfortable with.",
       },
       {
         q: ["long time", "years", "haven't been", "embarrassed"],
@@ -104,7 +104,7 @@ export const PRACTICES = {
       },
     ],
     fallback:
-      "Great question! Please call us at (555) 440-2100 or visit brightsmile.com \u2014 our team is happy to help.",
+      "Great question! Please call us at (555) 440-2100 or visit brightsmile.com — our team is happy to help.",
     clinicalRedirect:
       "That's something our dentist will need to address directly. Please call us at (555) 440-2100 to schedule a consultation.",
   },
@@ -122,7 +122,7 @@ export const PRACTICES = {
     qa: [
       {
         q: ["first appointment", "first visit", "what to expect", "new patient"],
-        a: "Your first visit includes a health history review, postural assessment, and exam. Your chiropractor will explain findings and recommend a care plan \u2014 it usually takes about 45\u201360 minutes.",
+        a: "Your first visit includes a health history review, postural assessment, and exam. Your chiropractor will explain findings and recommend a care plan — it usually takes about 45–60 minutes.",
       },
       {
         q: ["referral", "do i need", "doctor"],
@@ -138,7 +138,7 @@ export const PRACTICES = {
       },
       {
         q: ["hours", "open", "when"],
-        a: "We're open Monday\u2013Friday 8am\u20136pm and Saturday 9am\u20131pm. Book at peakspine.com or call (555) 570-6600.",
+        a: "We're open Monday–Friday 8am–6pm and Saturday 9am–1pm. Book at peakspine.com or call (555) 570-6600.",
       },
       {
         q: ["x-ray", "xray", "imaging", "mri"],
@@ -150,7 +150,7 @@ export const PRACTICES = {
       },
     ],
     fallback:
-      "For that question, please call us at (555) 570-6600 or visit peakspine.com \u2014 we'd love to help.",
+      "For that question, please call us at (555) 570-6600 or visit peakspine.com — we'd love to help.",
     clinicalRedirect:
       "That's a clinical question our doctors are best equipped to answer. Please call (555) 570-6600 and we'll get you the right guidance.",
   },
@@ -168,11 +168,11 @@ export const PRACTICES = {
     qa: [
       {
         q: ["confidential", "private", "privacy", "hipaa"],
-        a: "Yes \u2014 everything you share in therapy is completely confidential. There are only a few exceptions required by law (e.g., immediate safety concerns), which your therapist will explain at your first session.",
+        a: "Yes — everything you share in therapy is completely confidential. There are only a few exceptions required by law (e.g., immediate safety concerns), which your therapist will explain at your first session.",
       },
       {
         q: ["telehealth", "video", "virtual", "online", "remote"],
-        a: "Yes! We offer telehealth sessions via a secure HIPAA-compliant platform. Many clients prefer the convenience \u2014 you can schedule online at serenitymh.com.",
+        a: "Yes! We offer telehealth sessions via a secure HIPAA-compliant platform. Many clients prefer the convenience — you can schedule online at serenitymh.com.",
       },
       {
         q: ["therapist", "match", "choose", "right fit", "who"],
@@ -188,7 +188,7 @@ export const PRACTICES = {
       },
       {
         q: ["new patient", "first session", "start", "begin", "intake"],
-        a: "Starting is simple \u2014 just fill out our intake form at serenitymh.com/start or call us. Your first session focuses on getting to know you and your goals.",
+        a: "Starting is simple — just fill out our intake form at serenitymh.com/start or call us. Your first session focuses on getting to know you and your goals.",
       },
       {
         q: ["emergency", "crisis", "suicidal", "harm", "urgent"],
@@ -196,7 +196,7 @@ export const PRACTICES = {
       },
     ],
     fallback:
-      "I'd recommend speaking with one of our team members for that. Call (555) 610-4400 or visit serenitymh.com \u2014 we're here for you.",
+      "I'd recommend speaking with one of our team members for that. Call (555) 610-4400 or visit serenitymh.com — we're here for you.",
     clinicalRedirect:
       "That's something best discussed with your therapist or care team. Please call us at (555) 610-4400 and we'll connect you with the right person.",
   },
@@ -214,15 +214,15 @@ export const PRACTICES = {
     qa: [
       {
         q: ["appointment", "walk in", "walk-in", "wait", "do i need"],
-        a: "Walk-ins are always welcome \u2014 no appointment needed! You can also check in online at fastcareuc.com to reduce your wait time.",
+        a: "Walk-ins are always welcome — no appointment needed! You can also check in online at fastcareuc.com to reduce your wait time.",
       },
       {
         q: ["hours", "open", "close", "when", "sunday"],
-        a: "We're open 7 days a week, 8am\u20138pm including holidays. We're here when your regular doctor isn't available.",
+        a: "We're open 7 days a week, 8am–8pm including holidays. We're here when your regular doctor isn't available.",
       },
       {
         q: ["insurance", "accept", "coverage", "uninsured"],
-        a: "We accept most major insurance plans. We also offer affordable self-pay rates \u2014 ask about our pricing when you check in.",
+        a: "We accept most major insurance plans. We also offer affordable self-pay rates — ask about our pricing when you check in.",
       },
       {
         q: ["treat", "what", "service", "handle", "can you"],
@@ -230,11 +230,11 @@ export const PRACTICES = {
       },
       {
         q: ["x-ray", "lab", "test", "blood", "imaging"],
-        a: "Yes \u2014 we have on-site X-ray and basic lab services. Results are typically available same-day.",
+        a: "Yes — we have on-site X-ray and basic lab services. Results are typically available same-day.",
       },
       {
         q: ["wait", "how long", "time"],
-        a: "Wait times vary, but most patients are seen within 30\u201360 minutes. Check-in online at fastcareuc.com to save your spot!",
+        a: "Wait times vary, but most patients are seen within 30–60 minutes. Check-in online at fastcareuc.com to save your spot!",
       },
       {
         q: ["prescription", "medication", "medicine"],
@@ -242,7 +242,7 @@ export const PRACTICES = {
       },
     ],
     fallback:
-      "Great question! Please call us at (555) 780-2200 or visit fastcareuc.com \u2014 we can help.",
+      "Great question! Please call us at (555) 780-2200 or visit fastcareuc.com — we can help.",
     clinicalRedirect:
       "That's something our medical providers should address. Please visit us in person or call (555) 780-2200 for clinical guidance.",
   },
@@ -303,13 +303,13 @@ export function getPatientResponse(
     lower.includes("911")
   ) {
     return {
-      text: "\uD83D\uDEA8 If this is a medical emergency, please call 911 immediately or go to your nearest emergency room.",
+      text: "🚨 If this is a medical emergency, please call 911 immediately or go to your nearest emergency room.",
       isEmergency: true,
     };
   }
   if (PHI_KEYWORDS.some((kw) => lower.includes(kw))) {
     return {
-      text: `I'm not able to look up patient accounts or handle personal health information here. Please call us at ${p.phone} or log into the patient portal at ${p.portal} \u2014 our team can help securely.`,
+      text: `I'm not able to look up patient accounts or handle personal health information here. Please call us at ${p.phone} or log into the patient portal at ${p.portal} — our team can help securely.`,
       isGuardrail: true,
     };
   }

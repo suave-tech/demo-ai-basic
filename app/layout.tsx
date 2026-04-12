@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "STS. \u2014 AI Business Automation",
+  title: "STS. — AI Business Automation",
   description: "AI-powered automation demos for senior living, accounting, and more",
 };
 

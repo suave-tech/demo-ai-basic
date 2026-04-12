@@ -11,7 +11,7 @@ export const BUSINESSES = {
     qa: [
       {
         q: ["hours", "open", "close", "when"],
-        a: "We're open Monday\u2013Saturday 10am\u20137pm and Sunday 11am\u20135pm. Stop by anytime!",
+        a: "We're open Monday–Saturday 10am–7pm and Sunday 11am–5pm. Stop by anytime!",
       },
       {
         q: ["return", "exchange", "refund"],
@@ -19,7 +19,7 @@ export const BUSINESSES = {
       },
       {
         q: ["shipping", "delivery", "ship"],
-        a: "We offer free shipping on all orders over $75! Standard delivery takes 3\u20135 business days.",
+        a: "We offer free shipping on all orders over $75! Standard delivery takes 3–5 business days.",
       },
       {
         q: ["loyalty", "points", "reward"],
@@ -35,7 +35,7 @@ export const BUSINESSES = {
       },
       {
         q: ["parking", "location", "address", "where"],
-        a: "We're at 248 Harbor Blvd, Suite 102. There's a free parking lot right behind the building \u2014 super easy to find!",
+        a: "We're at 248 Harbor Blvd, Suite 102. There's a free parking lot right behind the building — super easy to find!",
       },
     ],
     fallback:
@@ -53,11 +53,11 @@ export const BUSINESSES = {
     qa: [
       {
         q: ["hours", "open", "close", "when"],
-        a: "We're open Tuesday\u2013Sunday 11am\u20139pm. We're closed on Mondays.",
+        a: "We're open Tuesday–Sunday 11am–9pm. We're closed on Mondays.",
       },
       {
         q: ["reservation", "book", "table"],
-        a: "Absolutely! You can reserve via phone or OpenTable. Walk-ins are always welcome too \u2014 we do our best to seat you quickly.",
+        a: "Absolutely! You can reserve via phone or OpenTable. Walk-ins are always welcome too — we do our best to seat you quickly.",
       },
       {
         q: ["vegan", "vegetarian", "gluten", "dietary", "allergy"],
@@ -65,7 +65,7 @@ export const BUSINESSES = {
       },
       {
         q: ["happy hour", "specials", "deals"],
-        a: "Happy hour is Tuesday\u2013Friday 3\u20136pm: $5 tacos and $6 margaritas. It's one of our favorites!",
+        a: "Happy hour is Tuesday–Friday 3–6pm: $5 tacos and $6 margaritas. It's one of our favorites!",
       },
       {
         q: ["catering", "event", "party", "large group"],
@@ -77,11 +77,11 @@ export const BUSINESSES = {
       },
       {
         q: ["menu", "food", "dish"],
-        a: "Our full menu is at casaverde.menu \u2014 we serve Mexican-American cuisine with fresh, locally-sourced ingredients.",
+        a: "Our full menu is at casaverde.menu — we serve Mexican-American cuisine with fresh, locally-sourced ingredients.",
       },
     ],
     fallback:
-      "I'd love to help with that! Reach us at (555) 310-7700 or stop by \u2014 our team will be happy to answer any questions.",
+      "I'd love to help with that! Reach us at (555) 310-7700 or stop by — our team will be happy to answer any questions.",
   },
   gym: {
     name: "Iron & Motion Fitness",
@@ -95,23 +95,23 @@ export const BUSINESSES = {
     qa: [
       {
         q: ["hours", "open", "close", "when"],
-        a: "We're open 5am\u201311pm weekdays and 7am\u20139pm on weekends. Always here when you need us!",
+        a: "We're open 5am–11pm weekdays and 7am–9pm on weekends. Always here when you need us!",
       },
       {
         q: ["membership", "cost", "price", "fee", "join", "sign up"],
-        a: "Monthly memberships start at $39/mo. We also offer a 3-day free trial \u2014 no credit card required. Come check us out!",
+        a: "Monthly memberships start at $39/mo. We also offer a 3-day free trial — no credit card required. Come check us out!",
       },
       {
         q: ["trial", "free", "try"],
-        a: "Yes! We offer a free 3-day trial \u2014 just come in with a photo ID and we'll get you set up, no commitment needed.",
+        a: "Yes! We offer a free 3-day trial — just come in with a photo ID and we'll get you set up, no commitment needed.",
       },
       {
         q: ["class", "classes", "schedule", "yoga", "spin", "hiit"],
-        a: "We offer HIIT, yoga, spin, boxing, and pilates \u2014 over 40 classes a week. Full schedule is on our app.",
+        a: "We offer HIIT, yoga, spin, boxing, and pilates — over 40 classes a week. Full schedule is on our app.",
       },
       {
         q: ["personal trainer", "trainer", "training"],
-        a: "We have certified personal trainers available for 1-on-1 sessions. Sessions start at $60/hr \u2014 message us to get matched.",
+        a: "We have certified personal trainers available for 1-on-1 sessions. Sessions start at $60/hr — message us to get matched.",
       },
       {
         q: ["guest", "bring", "friend"],
@@ -123,7 +123,7 @@ export const BUSINESSES = {
       },
     ],
     fallback:
-      "Good question! For more details, call us at (555) 470-8800 or stop by the front desk \u2014 we're happy to help.",
+      "Good question! For more details, call us at (555) 470-8800 or stop by the front desk — we're happy to help.",
   },
   hvac: {
     name: "Reliable Home Services",
@@ -161,7 +161,7 @@ export const BUSINESSES = {
       },
       {
         q: ["license", "insured", "certified"],
-        a: "Absolutely \u2014 we're fully licensed, bonded, and insured. All technicians are certified in their trade. Happy to provide documentation.",
+        a: "Absolutely — we're fully licensed, bonded, and insured. All technicians are certified in their trade. Happy to provide documentation.",
       },
     ],
     fallback:
@@ -169,7 +169,7 @@ export const BUSINESSES = {
   },
   salon: {
     name: "Glow & Go Salon",
-    tagline: "Hair \u2022 Color \u2022 Extensions",
+    tagline: "Hair • Color • Extensions",
     chips: [
       "How do I book an appointment?",
       "What services do you offer?",
@@ -183,7 +183,7 @@ export const BUSINESSES = {
       },
       {
         q: ["hours", "open", "close", "when"],
-        a: "We're open Tuesday\u2013Saturday 9am\u20137pm and Sunday 10am\u20134pm. Closed Mondays.",
+        a: "We're open Tuesday–Saturday 9am–7pm and Sunday 10am–4pm. Closed Mondays.",
       },
       {
         q: ["service", "what do you", "offer", "do"],
@@ -199,7 +199,7 @@ export const BUSINESSES = {
       },
       {
         q: ["parking", "location", "address", "where"],
-        a: "We're at 77 Grove Lane \u2014 there's street parking and a small lot right next door.",
+        a: "We're at 77 Grove Lane — there's street parking and a small lot right next door.",
       },
       {
         q: ["cancel", "reschedule", "change"],
@@ -207,7 +207,7 @@ export const BUSINESSES = {
       },
     ],
     fallback:
-      "I'm not sure about that one! Our stylists at Glow & Go would be happy to help \u2014 call (555) 660-3300 or visit us in person.",
+      "I'm not sure about that one! Our stylists at Glow & Go would be happy to help — call (555) 660-3300 or visit us in person.",
   },
 };
 

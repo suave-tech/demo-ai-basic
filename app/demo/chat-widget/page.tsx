@@ -29,7 +29,7 @@ export default function ChatWidgetDemo() {
         {
           id: 0,
           role: "bot",
-          text: `Hi there! \uD83D\uDC4B Welcome to ${biz.name}. How can I help you today?`,
+          text: `Hi there! 👋 Welcome to ${biz.name}. How can I help you today?`,
           ts: new Date(),
         },
       ]);
@@ -49,7 +49,7 @@ export default function ChatWidgetDemo() {
   return (
     <DemoLayout
       title="24/7 AI Customer Support Chat"
-      subtitle="Answers customers instantly \u2014 even when you're closed"
+      subtitle="Answers customers instantly — even when you're closed"
       maxWidth="lg"
     >
       <BusinessSwitcher options={bizOptions} activeKey={bizKey} onSelect={switchBiz} />
@@ -169,10 +169,10 @@ export default function ChatWidgetDemo() {
 
       <SellingPointsGrid
         points={[
-          ["\uD83D\uDD50", "Answers customers 24/7 \u2014 even when you're closed"],
-          ["\uD83D\uDCAC", "Handles FAQs so your team handles real problems"],
-          ["\uD83D\uDE80", "Set up in under a day with your own business info"],
-          ["\uD83D\uDCCA", "Every conversation logged \u2014 see what customers ask"],
+          ["🕐", "Answers customers 24/7 — even when you're closed"],
+          ["💬", "Handles FAQs so your team handles real problems"],
+          ["🚀", "Set up in under a day with your own business info"],
+          ["📊", "Every conversation logged — see what customers ask"],
         ]}
       />
     </DemoLayout>
