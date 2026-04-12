@@ -1,11 +1,10 @@
 import Link from "next/link";
-import { Badge } from "@/components/atoms/Badge";
 import { Tag } from "@/components/atoms/Tag";
 
 const demos = [
   {
     id: "senior-living",
-    label: "Demo 1",
+
     title: "Senior Living Intake",
     subtitle: "Resident onboarding automation",
     description:
@@ -16,7 +15,7 @@ const demos = [
   },
   {
     id: "tax-filing",
-    label: "Demo 2",
+
     title: "W-2 Tax Filing",
     subtitle: "AI-powered return preparation",
     description:
@@ -27,7 +26,7 @@ const demos = [
   },
   {
     id: "bookkeeping",
-    label: "Demo 3",
+
     title: "Smart Bookkeeping",
     subtitle: "Automated expense categorization",
     description:
@@ -38,7 +37,7 @@ const demos = [
   },
   {
     id: "inventory",
-    label: "Demo 4",
+
     title: "Inventory Assistant",
     subtitle: "Natural language stock management",
     description:
@@ -49,7 +48,7 @@ const demos = [
   },
   {
     id: "appointments",
-    label: "Demo 5",
+
     title: "Appointment Automation",
     subtitle: "Confirmations, reminders & follow-ups",
     description:
@@ -60,7 +59,7 @@ const demos = [
   },
   {
     id: "reviews",
-    label: "Demo 6",
+
     title: "Review Response Generator",
     subtitle: "Respond to every review in seconds",
     description:
@@ -71,7 +70,7 @@ const demos = [
   },
   {
     id: "chat-widget",
-    label: "Demo 7",
+
     title: "24/7 Support Chat",
     subtitle: "AI chat widget for any business",
     description:
@@ -82,7 +81,7 @@ const demos = [
   },
   {
     id: "patient-faq",
-    label: "Demo 8",
+
     title: "Patient FAQ Chatbot",
     subtitle: "HIPAA-safe healthcare assistant",
     description:
@@ -116,9 +115,6 @@ export default function HomePage() {
             <div className="flex items-start gap-3 mb-3">
               <span className="text-2xl">{demo.icon}</span>
               <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-0.5">
-                  <Badge>{demo.label}</Badge>
-                </div>
                 <h2 className="text-base font-bold text-gray-900">{demo.title}</h2>
                 <p className="text-xs text-gray-500">{demo.subtitle}</p>
               </div>

@@ -84,10 +84,9 @@ export default function TaxFilingDemo() {
   const [selectedState, setSelectedState] = useState("CO");
 
   async function handleUploadW2() {
-    if (!w2File) return;
     setLoading(true);
     setStep(1);
-    const w2 = await parseW2(w2File);
+    const w2 = await parseW2(w2File ?? new File([], "sample.pdf"));
     setW2Data(w2);
     const f1040 = await populate1040(w2);
     setForm1040(f1040);
@@ -120,7 +119,6 @@ export default function TaxFilingDemo() {
 
   return (
     <DemoLayout
-      demoNumber={2}
       title="W-2 Tax Filing"
       subtitle="Upload your documents \u2014 AI populates your return"
       maxWidth="sm"
@@ -132,19 +130,62 @@ export default function TaxFilingDemo() {
         <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
           <h2 className="text-lg font-semibold mb-2">Upload Your W-2</h2>
           <p className="text-sm text-gray-500 mb-6">
-            Your employer&apos;s W-2 PDF (received by Jan 31). AI will extract all fields and
-            populate Form 1040 automatically.
+            Choose a sample W-2 below to see AI extract all fields and populate Form 1040
+            automatically.
           </p>
-          <FileUpload
-            label="Drop W-2 PDF here"
-            hint="PDF from your employer \u00B7 Max 20MB"
-            onFile={setW2File}
-          />
-          {w2File && (
-            <Button fullWidth className="mt-6" size="lg" onClick={handleUploadW2}>
-              Extract &amp; Populate 1040 &rarr;
-            </Button>
-          )}
+          <div className="space-y-3 mb-6">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide">
+              Sample Documents
+            </p>
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                {
+                  label: "W-2 Wage Statement",
+                  fileName: "acme-corp-w2-2025.pdf",
+                  fileSize: "94 KB",
+                  icon: "\uD83D\uDCC4",
+                  desc: "Acme Corp \u00B7 $92,400 wages",
+                },
+                {
+                  label: "1099-NEC Contractor",
+                  fileName: "freelance-1099-nec-2025.pdf",
+                  fileSize: "67 KB",
+                  icon: "\uD83D\uDCCB",
+                  desc: "Freelance income \u00B7 $92,400",
+                },
+              ].map((sample) => (
+                <button
+                  type="button"
+                  key={sample.fileName}
+                  onClick={handleUploadW2}
+                  disabled={loading}
+                  className="p-4 rounded-xl border-2 border-gray-200 hover:border-brand-300 hover:bg-brand-50 text-left transition-all disabled:opacity-60"
+                >
+                  <div className="text-2xl mb-2">{sample.icon}</div>
+                  <div className="text-sm font-semibold text-gray-800">{sample.label}</div>
+                  <div className="text-xs text-gray-500 mt-0.5">{sample.desc}</div>
+                  <div className="mt-2 flex items-center gap-1.5 text-xs text-brand-500">
+                    <span>&#x1F4C4;</span>
+                    <span className="truncate">{sample.fileName}</span>
+                    <span className="text-gray-400 flex-shrink-0">{sample.fileSize}</span>
+                  </div>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="border-t border-gray-100 pt-4">
+            <p className="text-xs text-gray-400 text-center mb-3">Or upload your own</p>
+            <FileUpload
+              label="Drop W-2 PDF here"
+              hint="PDF from your employer \u00B7 Max 20MB"
+              onFile={setW2File}
+            />
+            {w2File && (
+              <Button fullWidth className="mt-4" size="lg" onClick={handleUploadW2}>
+                Extract &amp; Populate 1040 &rarr;
+              </Button>
+            )}
+          </div>
         </div>
       )}
 
@@ -295,9 +336,37 @@ export default function TaxFilingDemo() {
             <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
               <h2 className="font-semibold mb-1">Investment Accounts</h2>
               <p className="text-sm text-gray-500 mb-4">
-                Did you have any investment accounts last year? Upload your brokerage tax statement
-                (e.g., Robinhood 1099).
+                Did you have any investment accounts last year? Use the sample below or upload your
+                own brokerage tax statement.
               </p>
+              <button
+                type="button"
+                onClick={() =>
+                  setBrokerageFile(
+                    new File(["sample"], "robinhood-1099-2025.pdf", { type: "application/pdf" })
+                  )
+                }
+                className={`w-full p-3 rounded-xl border-2 text-left transition-all mb-3 ${
+                  brokerageFile
+                    ? "border-brand-300 bg-brand-50"
+                    : "border-gray-200 hover:border-brand-300 hover:bg-brand-50"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-xl">&#x1F4C8;</span>
+                  <div className="flex-1 min-w-0">
+                    <div className="text-sm font-semibold text-gray-800">Sample Brokerage 1099</div>
+                    <div className="text-xs text-gray-500">
+                      Robinhood &middot; Dividends, interest &amp; capital gains
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 text-xs text-brand-500 flex-shrink-0">
+                    <span>&#x1F4C4;</span>
+                    <span>robinhood-1099-2025.pdf</span>
+                  </div>
+                </div>
+              </button>
+              <p className="text-xs text-gray-400 text-center mb-3">Or upload your own</p>
               <FileUpload
                 label="Drop brokerage statement here (optional)"
                 hint="Robinhood, Fidelity, Schwab, etc. \u00B7 PDF"

@@ -4,13 +4,24 @@ export const SAMPLES = [
     label: "Restaurant Receipts",
     icon: "\uD83E\uDDFE",
     desc: "3 supply receipts",
+    fileName: "casa-fuego-receipts-march-2026.pdf",
+    fileSize: "148 KB",
   },
-  { key: "bank" as const, label: "Bank Statement", icon: "\uD83C\uDFE6", desc: "20-row export" },
+  {
+    key: "bank" as const,
+    label: "Bank Statement",
+    icon: "\uD83C\uDFE6",
+    desc: "20-row export",
+    fileName: "chase-business-checking-march-2026.pdf",
+    fileSize: "312 KB",
+  },
   {
     key: "invoice" as const,
     label: "Contractor Invoice",
     icon: "\uD83D\uDCCB",
     desc: "Labor + materials",
+    fileName: "reliable-plumbing-inv-4821.pdf",
+    fileSize: "89 KB",
   },
 ];
 

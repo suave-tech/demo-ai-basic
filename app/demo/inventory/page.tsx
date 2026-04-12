@@ -3,7 +3,6 @@ import { useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { TypingIndicator } from "@/components/atoms/TypingIndicator";
 import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
-import { CtaSection } from "@/components/organisms/CtaSection";
 import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import {
@@ -67,7 +66,6 @@ export default function InventoryDemo() {
 
   return (
     <DemoLayout
-      demoNumber={4}
       title="Smart Inventory Assistant"
       subtitle="Never run out of stock again"
       maxWidth="lg"
@@ -252,12 +250,6 @@ export default function InventoryDemo() {
           ["\uD83D\uDED2", "Generates a ready-to-send purchase order in seconds"],
           ["\uD83D\uDD17", "Connects to Toast POS, Square, Shopify, and QuickBooks"],
         ]}
-      />
-
-      <CtaSection
-        title="Automate this for your business"
-        subtitle="Connect your POS or spreadsheet in under a day"
-        buttonText="Connect My Inventory System \u2192"
       />
     </DemoLayout>
   );

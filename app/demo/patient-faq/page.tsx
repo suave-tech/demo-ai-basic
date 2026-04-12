@@ -5,7 +5,6 @@ import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
 import { ChatInput } from "@/components/molecules/ChatInput";
 import { ChatMessage } from "@/components/molecules/ChatMessage";
 import { SuggestionChips } from "@/components/molecules/SuggestionChips";
-import { CtaSection } from "@/components/organisms/CtaSection";
 import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { getPatientResponse, PRACTICES, type PracticeKey } from "@/lib/config/patient-faq";
@@ -49,7 +48,6 @@ export default function PatientFAQDemo() {
 
   return (
     <DemoLayout
-      demoNumber={8}
       title="HIPAA-Safe Patient FAQ Chatbot"
       subtitle="Answers patient questions 24/7 \u2014 never collects health information"
       maxWidth="lg"
@@ -249,12 +247,6 @@ export default function PatientFAQDemo() {
           ["\uD83C\uDF19", "Answers patients at 2 AM when your office is closed"],
           ["\uD83D\uDCC5", "Converts website visitors into booked appointments"],
         ]}
-      />
-
-      <CtaSection
-        title="Add this to your practice website"
-        subtitle="Includes HIPAA compliance setup and BAA documentation"
-        buttonText="Book a Free Setup Consultation \u2192"
       />
     </DemoLayout>
   );

@@ -5,7 +5,6 @@ import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
 import { ChatInput } from "@/components/molecules/ChatInput";
 import { ChatMessage } from "@/components/molecules/ChatMessage";
 import { SuggestionChips } from "@/components/molecules/SuggestionChips";
-import { CtaSection } from "@/components/organisms/CtaSection";
 import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { type BizKey, BUSINESSES, getAIResponse } from "@/lib/config/chat-widget";
@@ -49,7 +48,6 @@ export default function ChatWidgetDemo() {
 
   return (
     <DemoLayout
-      demoNumber={7}
       title="24/7 AI Customer Support Chat"
       subtitle="Answers customers instantly \u2014 even when you're closed"
       maxWidth="lg"
@@ -176,12 +174,6 @@ export default function ChatWidgetDemo() {
           ["\uD83D\uDE80", "Set up in under a day with your own business info"],
           ["\uD83D\uDCCA", "Every conversation logged \u2014 see what customers ask"],
         ]}
-      />
-
-      <CtaSection
-        title="Want this on your website?"
-        subtitle="We set it up with your real business info in under a day"
-        buttonText="Talk to Us \u2192"
       />
     </DemoLayout>
   );

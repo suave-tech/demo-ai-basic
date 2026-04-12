@@ -1,6 +1,5 @@
 export interface Demo {
   id: string;
-  label: string;
   title: string;
   subtitle: string;
   description: string;
@@ -12,7 +11,6 @@ export interface Demo {
 export const demos: Demo[] = [
   {
     id: "senior-living",
-    label: "Demo 1",
     title: "Senior Living Intake",
     subtitle: "Resident onboarding automation",
     description:
@@ -23,7 +21,6 @@ export const demos: Demo[] = [
   },
   {
     id: "tax-filing",
-    label: "Demo 2",
     title: "W-2 Tax Filing",
     subtitle: "AI-powered return preparation",
     description:
@@ -34,7 +31,6 @@ export const demos: Demo[] = [
   },
   {
     id: "bookkeeping",
-    label: "Demo 3",
     title: "Smart Bookkeeping",
     subtitle: "Automated expense categorization",
     description:
@@ -45,7 +41,6 @@ export const demos: Demo[] = [
   },
   {
     id: "inventory",
-    label: "Demo 4",
     title: "Inventory Assistant",
     subtitle: "Natural language stock management",
     description:
@@ -56,7 +51,6 @@ export const demos: Demo[] = [
   },
   {
     id: "appointments",
-    label: "Demo 5",
     title: "Appointment Automation",
     subtitle: "Confirmations, reminders & follow-ups",
     description:
@@ -67,7 +61,6 @@ export const demos: Demo[] = [
   },
   {
     id: "reviews",
-    label: "Demo 6",
     title: "Review Response Generator",
     subtitle: "Respond to every review in seconds",
     description:
@@ -78,7 +71,6 @@ export const demos: Demo[] = [
   },
   {
     id: "chat-widget",
-    label: "Demo 7",
     title: "24/7 Support Chat",
     subtitle: "AI chat widget for any business",
     description:
@@ -89,7 +81,6 @@ export const demos: Demo[] = [
   },
   {
     id: "patient-faq",
-    label: "Demo 8",
     title: "Patient FAQ Chatbot",
     subtitle: "HIPAA-safe healthcare assistant",
     description:

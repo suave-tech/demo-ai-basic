@@ -3,25 +3,47 @@ import { useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { LoadingState } from "@/components/molecules/LoadingState";
 import { DemoLayout } from "@/components/templates/DemoLayout";
-import { FileUpload } from "@/components/ui/FileUpload";
 import { StepIndicator } from "@/components/ui/StepIndicator";
 import {
+  delay,
   type EligibilityResult,
   generateIntakePDF,
   type ProspectData,
-  parseIntakeForm,
   runEligibilityCheck,
 } from "@/lib/mockAI";
 
 const STEPS = [
-  { label: "Upload" },
-  { label: "Parsing" },
+  { label: "Apply" },
+  { label: "Processing" },
   { label: "Eligibility" },
   { label: "PDF Ready" },
   { label: "Complete" },
 ];
 
 type Step = 0 | 1 | 2 | 3 | 4;
+
+const CARE_LEVELS = ["Independent Living", "Assisted Living", "Memory Care", "Skilled Nursing"];
+
+const TIMELINES = [
+  "Immediately",
+  "Within 30 days",
+  "1\u20133 months",
+  "3\u20136 months",
+  "Just exploring",
+];
+
+const DEFAULT_FORM = {
+  name: "Margaret Thornton",
+  dob: "1942-03-15",
+  email: "m.thornton@email.com",
+  phone: "(303) 555-0182",
+  careLevel: "Assisted Living",
+  monthlyIncome: "4200",
+  moveInTimeline: "Within 30 days",
+  emergencyName: "James Thornton",
+  emergencyRelation: "Son",
+  emergencyPhone: "(303) 555-0199",
+};
 
 function Field({ label, value }: { label: string; value: string }) {
   return (
@@ -44,18 +66,31 @@ function EligibilityBadge({ ok, label }: { ok: boolean; label: string }) {
 
 export default function SeniorLivingDemo() {
   const [step, setStep] = useState<Step>(0);
-  const [file, setFile] = useState<File | null>(null);
+  const [form, setForm] = useState(DEFAULT_FORM);
   const [loading, setLoading] = useState(false);
   const [prospect, setProspect] = useState<ProspectData | null>(null);
   const [eligibility, setEligibility] = useState<EligibilityResult | null>(null);
   const [pdfName, setPdfName] = useState<string | null>(null);
   const [crmUpdated, setCrmUpdated] = useState(false);
 
-  async function handleProcess() {
-    if (!file) return;
+  function setField(field: string, value: string) {
+    setForm((f) => ({ ...f, [field]: value }));
+  }
+
+  async function handleSubmit() {
     setLoading(true);
     setStep(1);
-    const data = await parseIntakeForm(file);
+    await delay(1600);
+    const data: ProspectData = {
+      name: form.name,
+      dob: form.dob,
+      email: form.email,
+      phone: form.phone,
+      careLevel: form.careLevel,
+      monthlyIncome: Number(form.monthlyIncome) || 0,
+      moveInTimeline: form.moveInTimeline,
+      emergencyContact: `${form.emergencyName} (${form.emergencyRelation}) \u00B7 ${form.emergencyPhone}`,
+    };
     setProspect(data);
     setStep(2);
     const result = await runEligibilityCheck(data);
@@ -72,12 +107,15 @@ export default function SeniorLivingDemo() {
 
   function reset() {
     setStep(0);
-    setFile(null);
+    setForm(DEFAULT_FORM);
     setProspect(null);
     setEligibility(null);
     setPdfName(null);
     setCrmUpdated(false);
   }
+
+  const isFormValid =
+    form.name.trim() && form.dob && form.email.trim() && form.phone.trim() && form.monthlyIncome;
 
   const statusColors: Record<string, string> = {
     approved: "bg-green-100 text-green-800 border-green-200",
@@ -87,39 +125,203 @@ export default function SeniorLivingDemo() {
 
   return (
     <DemoLayout
-      demoNumber={1}
       title="Senior Living Intake"
-      subtitle="Upload a prospect file \u2014 AI handles the rest"
+      subtitle="Fill out the application \u2014 AI handles the rest"
       maxWidth="sm"
     >
       <StepIndicator steps={STEPS} current={step} />
 
-      {/* Step 0 — Upload */}
+      {/* Step 0 — Application Form */}
       {step === 0 && (
-        <div className="bg-white rounded-2xl border border-gray-200 p-8 shadow-sm">
-          <h2 className="text-lg font-semibold mb-2">Upload Prospect File</h2>
-          <p className="text-sm text-gray-500 mb-6">
-            Upload the prospect&apos;s intake form. AI will extract all fields, run eligibility
-            checks, and generate an intake packet automatically.
+        <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
+          <h2 className="text-lg font-semibold mb-1">Prospect Application</h2>
+          <p className="text-sm text-gray-500 mb-5">
+            Fill out the form below. AI will run eligibility checks, generate an intake packet, and
+            update the CRM automatically.
           </p>
-          <FileUpload
-            label="Drop intake form PDF here"
-            hint="PDF \u00B7 Max 20MB"
-            onFile={setFile}
-          />
-          {file && (
-            <Button fullWidth className="mt-6" size="lg" onClick={handleProcess}>
-              Process with AI &rarr;
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  htmlFor="intake-name"
+                  className="text-xs font-semibold text-gray-500 block mb-1"
+                >
+                  Full Name *
+                </label>
+                <input
+                  id="intake-name"
+                  value={form.name}
+                  onChange={(e) => setField("name", e.target.value)}
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="intake-dob"
+                  className="text-xs font-semibold text-gray-500 block mb-1"
+                >
+                  Date of Birth *
+                </label>
+                <input
+                  id="intake-dob"
+                  type="date"
+                  value={form.dob}
+                  onChange={(e) => setField("dob", e.target.value)}
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  htmlFor="intake-email"
+                  className="text-xs font-semibold text-gray-500 block mb-1"
+                >
+                  Email *
+                </label>
+                <input
+                  id="intake-email"
+                  type="email"
+                  value={form.email}
+                  onChange={(e) => setField("email", e.target.value)}
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="intake-phone"
+                  className="text-xs font-semibold text-gray-500 block mb-1"
+                >
+                  Phone *
+                </label>
+                <input
+                  id="intake-phone"
+                  type="tel"
+                  value={form.phone}
+                  onChange={(e) => setField("phone", e.target.value)}
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label
+                  htmlFor="intake-care"
+                  className="text-xs font-semibold text-gray-500 block mb-1"
+                >
+                  Care Level Needed
+                </label>
+                <select
+                  id="intake-care"
+                  value={form.careLevel}
+                  onChange={(e) => setField("careLevel", e.target.value)}
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+                >
+                  {CARE_LEVELS.map((c) => (
+                    <option key={c}>{c}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label
+                  htmlFor="intake-income"
+                  className="text-xs font-semibold text-gray-500 block mb-1"
+                >
+                  Monthly Income *
+                </label>
+                <div className="relative">
+                  <span className="absolute left-3 top-2.5 text-gray-400 text-sm">$</span>
+                  <input
+                    id="intake-income"
+                    type="number"
+                    min="0"
+                    value={form.monthlyIncome}
+                    onChange={(e) => setField("monthlyIncome", e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl py-2.5 pl-7 pr-3 text-sm focus:outline-none focus:border-brand-300"
+                  />
+                </div>
+              </div>
+            </div>
+            <div>
+              <label
+                htmlFor="intake-timeline"
+                className="text-xs font-semibold text-gray-500 block mb-1"
+              >
+                Move-in Timeline
+              </label>
+              <select
+                id="intake-timeline"
+                value={form.moveInTimeline}
+                onChange={(e) => setField("moveInTimeline", e.target.value)}
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+              >
+                {TIMELINES.map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </div>
+            <div className="border-t border-gray-100 pt-4">
+              <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
+                Emergency Contact
+              </p>
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label
+                    htmlFor="intake-ec-name"
+                    className="text-xs font-medium text-gray-500 block mb-1"
+                  >
+                    Name
+                  </label>
+                  <input
+                    id="intake-ec-name"
+                    value={form.emergencyName}
+                    onChange={(e) => setField("emergencyName", e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="intake-ec-relation"
+                    className="text-xs font-medium text-gray-500 block mb-1"
+                  >
+                    Relation
+                  </label>
+                  <input
+                    id="intake-ec-relation"
+                    value={form.emergencyRelation}
+                    onChange={(e) => setField("emergencyRelation", e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="intake-ec-phone"
+                    className="text-xs font-medium text-gray-500 block mb-1"
+                  >
+                    Phone
+                  </label>
+                  <input
+                    id="intake-ec-phone"
+                    type="tel"
+                    value={form.emergencyPhone}
+                    onChange={(e) => setField("emergencyPhone", e.target.value)}
+                    className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+                  />
+                </div>
+              </div>
+            </div>
+            <Button fullWidth size="lg" onClick={handleSubmit} disabled={loading || !isFormValid}>
+              Submit Application &rarr;
             </Button>
-          )}
+          </div>
         </div>
       )}
 
-      {/* Step 1 — Parsing */}
+      {/* Step 1 — Processing */}
       {step === 1 && (
         <LoadingState
-          title="AI is reading the intake form\u2026"
-          subtitle="Extracting name, contact info, care level, income data"
+          title="AI is processing the application\u2026"
+          subtitle="Validating data, running eligibility checks, preparing intake packet"
         />
       )}
 
@@ -130,9 +332,9 @@ export default function SeniorLivingDemo() {
           <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm">
             <div className="flex items-center gap-2 mb-4">
               <span className="text-green-500 font-bold text-lg">&check;</span>
-              <h2 className="font-semibold text-gray-900">Fields Extracted from PDF</h2>
+              <h2 className="font-semibold text-gray-900">Application Data Verified</h2>
               <span className="ml-auto text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">
-                AI Parsed
+                AI Verified
               </span>
             </div>
             <div className="grid grid-cols-2 gap-3">

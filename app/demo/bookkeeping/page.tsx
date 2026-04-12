@@ -1,7 +1,6 @@
 "use client";
 import { useState } from "react";
 import { LoadingState } from "@/components/molecules/LoadingState";
-import { CtaSection } from "@/components/organisms/CtaSection";
 import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { CATEGORY_COLORS, SAMPLES } from "@/lib/config/bookkeeping";
@@ -29,7 +28,6 @@ export default function BookkeepingDemo() {
 
   return (
     <DemoLayout
-      demoNumber={3}
       title="Smart Bookkeeping Assistant"
       subtitle="Stop doing bookkeeping by hand"
       maxWidth="lg"
@@ -37,7 +35,7 @@ export default function BookkeepingDemo() {
       {/* Sample loader */}
       <div className="bg-white rounded-2xl border border-gray-200 p-6 shadow-sm mb-6">
         <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-4">
-          Load a Sample Document
+          Choose a Sample PDF to Upload
         </p>
         <div className="grid grid-cols-3 gap-3">
           {SAMPLES.map((s) => (
@@ -55,11 +53,16 @@ export default function BookkeepingDemo() {
               <div className="text-2xl mb-2">{s.icon}</div>
               <div className="text-sm font-semibold text-gray-800">{s.label}</div>
               <div className="text-xs text-gray-500 mt-0.5">{s.desc}</div>
+              <div className="mt-2 flex items-center gap-1.5 text-xs text-brand-500">
+                <span>&#x1F4C4;</span>
+                <span className="truncate">{s.fileName}</span>
+                <span className="text-gray-400 flex-shrink-0">{s.fileSize}</span>
+              </div>
             </button>
           ))}
         </div>
         <p className="text-xs text-gray-400 mt-3 text-center">
-          This demo does not retain your financial data.
+          Click a sample to upload and parse it instantly. No real data is stored.
         </p>
       </div>
 
@@ -199,12 +202,6 @@ export default function BookkeepingDemo() {
           />
         </div>
       )}
-
-      <CtaSection
-        title="Want this running automatically for your business?"
-        subtitle="We connect to your bank, POS, and accounting software"
-        buttonText="Book a Free Demo \u2192"
-      />
     </DemoLayout>
   );
 }

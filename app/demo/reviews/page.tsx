@@ -1,20 +1,35 @@
 "use client";
 import { useState } from "react";
 import { Button } from "@/components/atoms/Button";
-import { CtaSection } from "@/components/organisms/CtaSection";
 import { DemoLayout } from "@/components/templates/DemoLayout";
-import { REVIEW_BUSINESS_TYPES, REVIEWS, TONES } from "@/lib/config/reviews";
+import {
+  PLATFORMS,
+  REVIEW_BUSINESS_TYPES,
+  REVIEWS,
+  type ReviewPlatform,
+  TONES,
+} from "@/lib/config/reviews";
 import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
 import { generateReviewResponse } from "@/lib/mockAI";
 
 export default function ReviewsDemo() {
-  const [selectedReview, setSelectedReview] = useState(REVIEWS[0]);
+  const [platform, setPlatform] = useState<ReviewPlatform>("google");
+  const platformReviews = REVIEWS[platform];
+  const [selectedReview, setSelectedReview] = useState(platformReviews[0]);
   const [businessName, setBusinessName] = useState("Casa Fuego Restaurant");
   const [businessType, setBusinessType] = useState("Restaurant");
   const [tone, setTone] = useState("Friendly");
   const [response, setResponse] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const { copiedKey, copy } = useCopyToClipboard();
+
+  const activePlatform = PLATFORMS.find((p) => p.key === platform) ?? PLATFORMS[0];
+
+  function switchPlatform(key: ReviewPlatform) {
+    setPlatform(key);
+    setSelectedReview(REVIEWS[key][0]);
+    setResponse(null);
+  }
 
   async function handleGenerate() {
     setLoading(true);
@@ -38,20 +53,42 @@ export default function ReviewsDemo() {
 
   return (
     <DemoLayout
-      demoNumber={6}
       title="AI Review Response Generator"
       subtitle="Respond to every review in under 10 seconds"
       maxWidth="lg"
     >
+      {/* Platform selector */}
+      <div className="flex gap-2 mb-6">
+        {PLATFORMS.map((p) => (
+          <button
+            type="button"
+            key={p.key}
+            onClick={() => switchPlatform(p.key)}
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl border-2 text-sm font-semibold transition-all ${
+              platform === p.key
+                ? "border-brand-300 bg-brand-50 text-brand-700"
+                : "border-gray-200 text-gray-600 hover:border-gray-300"
+            }`}
+          >
+            <div
+              className={`w-5 h-5 rounded-full ${p.bgColor} flex items-center justify-center flex-shrink-0`}
+            >
+              <span className="text-white text-xs font-bold">{p.icon}</span>
+            </div>
+            {p.label}
+          </button>
+        ))}
+      </div>
+
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Left: Inputs */}
         <div className="space-y-4">
           <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
             <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
-              Select a Review
+              {activePlatform.label} &mdash; Select a Review
             </p>
             <div className="space-y-2">
-              {REVIEWS.map((review) => (
+              {platformReviews.map((review) => (
                 <button
                   type="button"
                   key={review.id}
@@ -65,7 +102,10 @@ export default function ReviewsDemo() {
                       : "border-gray-200 hover:border-gray-300"
                   }`}
                 >
-                  <div className="text-xs font-semibold text-gray-700 mb-1">{review.label}</div>
+                  <div className="flex items-center justify-between mb-1">
+                    <span className="text-xs font-semibold text-gray-700">{review.label}</span>
+                    <span className="text-xs text-gray-400">{review.date}</span>
+                  </div>
                   <div className="text-xs text-gray-500 line-clamp-2">
                     &ldquo;{review.text}&rdquo;
                   </div>
@@ -153,9 +193,19 @@ export default function ReviewsDemo() {
                   ))}
                 </div>
               </div>
-              <span className="text-xs text-gray-400 flex-shrink-0">Google Review</span>
+              <div className="flex items-center gap-1.5 flex-shrink-0">
+                <div
+                  className={`w-4 h-4 rounded-full ${activePlatform.bgColor} flex items-center justify-center`}
+                >
+                  <span className="text-white text-[8px] font-bold">{activePlatform.icon}</span>
+                </div>
+                <span className="text-xs text-gray-400">
+                  {activePlatform.label.replace(" Reviews", "")}
+                </span>
+              </div>
             </div>
             <p className="text-sm text-gray-700">&ldquo;{selectedReview.text}&rdquo;</p>
+            <p className="text-xs text-gray-400 mt-2">{selectedReview.date}</p>
           </div>
 
           {!response && !loading && (
@@ -167,10 +217,14 @@ export default function ReviewsDemo() {
           {loading && (
             <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
               <div className="flex items-center gap-2 mb-4">
-                <div className="w-6 h-6 rounded-full bg-green-600 flex items-center justify-center flex-shrink-0">
-                  <span className="text-white text-xs font-bold">G</span>
+                <div
+                  className={`w-6 h-6 rounded-full ${activePlatform.bgColor} flex items-center justify-center flex-shrink-0`}
+                >
+                  <span className="text-white text-xs font-bold">{activePlatform.icon}</span>
                 </div>
-                <span className="text-xs font-semibold text-green-700">Owner Response</span>
+                <span className={`text-xs font-semibold ${activePlatform.color}`}>
+                  Owner Response
+                </span>
               </div>
               <div className="space-y-2 animate-pulse">
                 <div className="h-3 bg-gray-200 rounded w-full" />
@@ -185,12 +239,19 @@ export default function ReviewsDemo() {
             <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <div className="w-6 h-6 rounded-full bg-green-600 flex items-center justify-center flex-shrink-0">
-                    <span className="text-white text-xs font-bold">G</span>
+                  <div
+                    className={`w-6 h-6 rounded-full ${activePlatform.bgColor} flex items-center justify-center flex-shrink-0`}
+                  >
+                    <span className="text-white text-xs font-bold">{activePlatform.icon}</span>
                   </div>
-                  <span className="text-xs font-semibold text-green-700">Owner Response</span>
+                  <span className={`text-xs font-semibold ${activePlatform.color}`}>
+                    Owner Response
+                  </span>
                 </div>
-                <span className="text-xs text-gray-400">{tone} &middot; AI generated</span>
+                <span className="text-xs text-gray-400">
+                  {tone} &middot; AI generated &middot;{" "}
+                  {activePlatform.label.replace(" Reviews", "")}
+                </span>
               </div>
               <p className="text-sm text-gray-800 leading-relaxed">{response}</p>
               <div className="flex gap-2 mt-4">
@@ -204,12 +265,41 @@ export default function ReviewsDemo() {
             </div>
           )}
 
+          {/* Connected platforms */}
+          <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
+            <p className="text-xs font-semibold text-gray-400 uppercase tracking-wide mb-3">
+              Connected Platforms
+            </p>
+            <div className="space-y-2">
+              {PLATFORMS.map((p) => (
+                <div key={p.key} className="flex items-center gap-3 p-2.5 rounded-lg bg-gray-50">
+                  <div
+                    className={`w-8 h-8 rounded-lg ${p.bgColor} flex items-center justify-center flex-shrink-0`}
+                  >
+                    <span className="text-white text-sm font-bold">{p.icon}</span>
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-sm font-medium text-gray-800">{p.label}</p>
+                    <p className="text-xs text-gray-500">
+                      {p.key === "google"
+                        ? "Google Business Profile connected"
+                        : "Yelp Business Owner connected"}
+                    </p>
+                  </div>
+                  <span className="text-xs font-semibold text-green-600 bg-green-50 px-2 py-0.5 rounded-full flex-shrink-0">
+                    Active
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="bg-brand-50 border border-brand-100 rounded-2xl p-4">
             <div className="grid grid-cols-2 gap-2">
               {[
                 ["\u26A1", "Under 10 seconds per response"],
                 ["\uD83C\uDFAF", "Tone-matched to your brand"],
-                ["\uD83D\uDCC8", "Improves your Google ranking"],
+                ["\uD83D\uDCC8", "Improves your search ranking"],
                 ["\uD83E\uDD16", "Scale to 100+ reviews/month"],
               ].map(([icon, text]) => (
                 <div key={text} className="flex items-center gap-2 text-xs text-brand-700">
@@ -221,12 +311,6 @@ export default function ReviewsDemo() {
           </div>
         </div>
       </div>
-
-      <CtaSection
-        title="Automate responses for all your reviews"
-        subtitle="Connect your Google Business Profile and never miss a review again"
-        buttonText="Book a Free Consultation \u2192"
-      />
     </DemoLayout>
   );
 }

@@ -3,11 +3,22 @@ import { useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
 import { LoadingState } from "@/components/molecules/LoadingState";
-import { CtaSection } from "@/components/organisms/CtaSection";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { type AppointmentBizKey, BUSINESS_CONFIGS, SEND_TIMES } from "@/lib/config/appointments";
 import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
 import { type AppointmentMessages, generateAppointmentMessages } from "@/lib/mockAI";
+
+const ALL_TIMES = [
+  "9:00 AM",
+  "10:00 AM",
+  "11:00 AM",
+  "12:00 PM",
+  "1:00 PM",
+  "2:00 PM",
+  "3:00 PM",
+  "4:00 PM",
+  "5:00 PM",
+];
 
 export default function AppointmentsDemo() {
   const [bizKey, setBizKey] = useState<AppointmentBizKey>("salon");
@@ -25,6 +36,15 @@ export default function AppointmentsDemo() {
   const [messages, setMessages] = useState<AppointmentMessages | null>(null);
   const [loading, setLoading] = useState(false);
   const { copiedKey, copy } = useCopyToClipboard();
+  const [bookedSlots, setBookedSlots] = useState<Set<string>>(new Set());
+
+  function slotKey(date: string, time: string, provider: string) {
+    return `${date}|${time}|${provider}`;
+  }
+
+  const availableTimes = ALL_TIMES.filter(
+    (t) => !bookedSlots.has(slotKey(form.date, t, form.provider))
+  );
 
   function switchBiz(key: string) {
     const k = key as AppointmentBizKey;
@@ -32,6 +52,7 @@ export default function AppointmentsDemo() {
     const cfg = BUSINESS_CONFIGS[k];
     setForm((f) => ({ ...f, service: cfg.services[0], provider: cfg.providers[0] }));
     setMessages(null);
+    setBookedSlots(new Set());
   }
 
   function setField(field: string, value: string) {
@@ -47,6 +68,18 @@ export default function AppointmentsDemo() {
       ...form,
     });
     setMessages(result);
+    const bookedKey = slotKey(form.date, form.time, form.provider);
+    setBookedSlots((prev) => {
+      const next = new Set(prev);
+      next.add(bookedKey);
+      return next;
+    });
+    const nextAvailable = ALL_TIMES.find(
+      (t) => t !== form.time && !bookedSlots.has(slotKey(form.date, t, form.provider))
+    );
+    if (nextAvailable) {
+      setForm((f) => ({ ...f, time: nextAvailable }));
+    }
     setLoading(false);
   }
 
@@ -58,7 +91,6 @@ export default function AppointmentsDemo() {
 
   return (
     <DemoLayout
-      demoNumber={5}
       title="Smart Appointment Booking & Follow-Up"
       subtitle="Automatic confirmations, reminders, and reviews \u2014 hands-free"
       maxWidth="lg"
@@ -135,20 +167,19 @@ export default function AppointmentsDemo() {
                   onChange={(e) => setField("time", e.target.value)}
                   className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
                 >
-                  {[
-                    "9:00 AM",
-                    "10:00 AM",
-                    "11:00 AM",
-                    "12:00 PM",
-                    "1:00 PM",
-                    "2:00 PM",
-                    "3:00 PM",
-                    "4:00 PM",
-                    "5:00 PM",
-                  ].map((t) => (
-                    <option key={t}>{t}</option>
-                  ))}
+                  {availableTimes.length > 0 ? (
+                    availableTimes.map((t) => <option key={t}>{t}</option>)
+                  ) : (
+                    <option disabled>No slots available</option>
+                  )}
                 </select>
+                {bookedSlots.size > 0 && availableTimes.length < ALL_TIMES.length && (
+                  <p className="text-xs text-amber-600 mt-1">
+                    {ALL_TIMES.length - availableTimes.length} slot
+                    {ALL_TIMES.length - availableTimes.length > 1 ? "s" : ""} booked for this date
+                    &amp; provider
+                  </p>
+                )}
               </div>
             </div>
             <div>
@@ -265,12 +296,6 @@ export default function AppointmentsDemo() {
           </div>
         </div>
       </div>
-
-      <CtaSection
-        title="Set this up for your business in under an hour"
-        subtitle="Works with your existing booking software"
-        buttonText="Automate My Appointments \u2192"
-      />
     </DemoLayout>
   );
 }
