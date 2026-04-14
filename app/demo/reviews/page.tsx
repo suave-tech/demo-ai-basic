@@ -10,6 +10,8 @@ import {
   TONES,
 } from "@/lib/config/reviews";
 import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
+import { useStreamedText } from "@/lib/hooks/useStreamedText";
+import { logToSheet } from "@/lib/logToSheet";
 import { generateReviewResponse } from "@/lib/mockAI";
 
 export default function ReviewsDemo() {
@@ -22,6 +24,7 @@ export default function ReviewsDemo() {
   const [response, setResponse] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const { copiedKey, copy } = useCopyToClipboard();
+  const { displayText, isStreaming } = useStreamedText(response);
 
   const activePlatform = PLATFORMS.find((p) => p.key === platform) ?? PLATFORMS[0];
 
@@ -42,6 +45,15 @@ export default function ReviewsDemo() {
       selectedReview.sentiment
     );
     setResponse(result);
+    logToSheet("Reviews", [
+      new Date().toISOString(),
+      platform,
+      businessName,
+      selectedReview.sentiment,
+      tone,
+      selectedReview.reviewer,
+      result.slice(0, 200),
+    ]);
     setLoading(false);
   }
 
@@ -253,7 +265,12 @@ export default function ReviewsDemo() {
                   {activePlatform.label.replace(" Reviews", "")}
                 </span>
               </div>
-              <p className="text-sm text-gray-800 leading-relaxed">{response}</p>
+              <p className="text-sm text-gray-800 leading-relaxed">
+                {displayText}
+                {isStreaming && (
+                  <span className="inline-block w-1.5 h-4 bg-brand-400 ml-0.5 animate-pulse" />
+                )}
+              </p>
               <div className="flex gap-2 mt-4">
                 <Button variant="secondary" fullWidth onClick={handleCopy}>
                   {copiedKey === "response" ? "✓ Copied!" : "Copy Response"}

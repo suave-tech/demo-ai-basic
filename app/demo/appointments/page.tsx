@@ -1,11 +1,12 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/atoms/Button";
 import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
 import { LoadingState } from "@/components/molecules/LoadingState";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { type AppointmentBizKey, BUSINESS_CONFIGS, SEND_TIMES } from "@/lib/config/appointments";
 import { useCopyToClipboard } from "@/lib/hooks/useCopyToClipboard";
+import { logToSheet } from "@/lib/logToSheet";
 import { type AppointmentMessages, generateAppointmentMessages } from "@/lib/mockAI";
 
 const ALL_TIMES = [
@@ -37,6 +38,37 @@ export default function AppointmentsDemo() {
   const [loading, setLoading] = useState(false);
   const { copiedKey, copy } = useCopyToClipboard();
   const [bookedSlots, setBookedSlots] = useState<Set<string>>(new Set());
+  const [emailTo, setEmailTo] = useState("");
+  const [emailSending, setEmailSending] = useState(false);
+  const [emailSent, setEmailSent] = useState<string | null>(null);
+  const [emailAvailable, setEmailAvailable] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/send-message")
+      .then((r) => r.json())
+      .then((d) => setEmailAvailable(d.available === true))
+      .catch(() => setEmailAvailable(false));
+  }, []);
+
+  async function handleSendEmail(messageText: string, messageType: string) {
+    if (!emailTo.trim() || emailSending) return;
+    setEmailSending(true);
+    try {
+      const res = await fetch("/api/send-message", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          to: emailTo,
+          subject: `${biz.name} — ${messageType}`,
+          body: messageText,
+        }),
+      });
+      if (res.ok) setEmailSent(messageType);
+    } catch {
+      // silently fail
+    }
+    setEmailSending(false);
+  }
 
   function slotKey(date: string, time: string, provider: string) {
     return `${date}|${time}|${provider}`;
@@ -68,6 +100,15 @@ export default function AppointmentsDemo() {
       ...form,
     });
     setMessages(result);
+    logToSheet("Appointments", [
+      new Date().toISOString(),
+      biz.name,
+      form.clientName,
+      form.service,
+      form.date,
+      form.time,
+      form.provider,
+    ]);
     const bookedKey = slotKey(form.date, form.time, form.provider);
     setBookedSlots((prev) => {
       const next = new Set(prev);
@@ -240,6 +281,28 @@ export default function AppointmentsDemo() {
 
           {loading && <LoadingState title="Generating your messages…" />}
 
+          {messages && !loading && emailAvailable && (
+            <div className="bg-white rounded-2xl border border-gray-200 p-4 shadow-sm">
+              <label
+                htmlFor="send-email"
+                className="text-xs font-semibold text-gray-500 block mb-1"
+              >
+                Send messages to a real email
+              </label>
+              <input
+                id="send-email"
+                type="email"
+                value={emailTo}
+                onChange={(e) => {
+                  setEmailTo(e.target.value);
+                  setEmailSent(null);
+                }}
+                placeholder="audience@example.com"
+                className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-brand-300"
+              />
+            </div>
+          )}
+
           {messages &&
             !loading &&
             SEND_TIMES.map((t) => {
@@ -267,13 +330,29 @@ export default function AppointmentsDemo() {
                   <p className="text-sm text-gray-700 leading-relaxed bg-gray-50 rounded-xl p-3">
                     {text}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => copy(t.key, text)}
-                    className="mt-3 w-full text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-600 py-2 rounded-lg transition-colors"
-                  >
-                    {copiedKey === t.key ? "✓ Copied!" : "Copy Message"}
-                  </button>
+                  <div className="mt-3 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => copy(t.key, text)}
+                      className="flex-1 text-xs font-medium bg-gray-100 hover:bg-gray-200 text-gray-600 py-2 rounded-lg transition-colors"
+                    >
+                      {copiedKey === t.key ? "✓ Copied!" : "Copy Message"}
+                    </button>
+                    {emailAvailable && (
+                      <button
+                        type="button"
+                        onClick={() => handleSendEmail(text, t.label)}
+                        disabled={emailSending || !emailTo.trim() || emailSent === t.label}
+                        className="flex-1 text-xs font-medium bg-brand-400 hover:bg-brand-500 text-white py-2 rounded-lg transition-colors disabled:opacity-50"
+                      >
+                        {emailSent === t.label
+                          ? "✓ Sent!"
+                          : emailSending
+                            ? "Sending…"
+                            : "Send Email"}
+                      </button>
+                    )}
+                  </div>
                 </div>
               );
             })}

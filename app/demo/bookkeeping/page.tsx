@@ -4,6 +4,8 @@ import { LoadingState } from "@/components/molecules/LoadingState";
 import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { CATEGORY_COLORS, SAMPLES } from "@/lib/config/bookkeeping";
+import { useStreamedText } from "@/lib/hooks/useStreamedText";
+import { logToSheet } from "@/lib/logToSheet";
 import { type BookkeepingResult, processBookkeeping } from "@/lib/mockAI";
 import { groupBySum } from "@/lib/utils/aggregation";
 import { formatUSD } from "@/lib/utils/format";
@@ -19,9 +21,22 @@ export default function BookkeepingDemo() {
     setResult(null);
     const data = await processBookkeeping(key);
     setResult(data);
+    const total = data.transactions.reduce((s, t) => s + t.amount, 0);
+    const flagged = data.transactions.filter((t) => t.flagged).length;
+    logToSheet("Bookkeeping", [
+      new Date().toISOString(),
+      key,
+      String(data.transactions.length),
+      formatUSD(total),
+      String(flagged),
+      data.summary.slice(0, 200),
+    ]);
     setLoading(false);
   }
 
+  const { displayText: streamedSummary, isStreaming: summaryStreaming } = useStreamedText(
+    result?.summary ?? null
+  );
   const totals = result ? groupBySum(result.transactions, "category", "amount") : {};
   const grandTotal = result ? result.transactions.reduce((s, t) => s + t.amount, 0) : 0;
   const flagCount = result ? result.transactions.filter((t) => t.flagged).length : 0;
@@ -189,7 +204,12 @@ export default function BookkeepingDemo() {
               <span className="text-lg">&#x1F916;</span>
               <h2 className="font-semibold text-gray-900">AI Summary</h2>
             </div>
-            <p className="text-sm text-gray-700 leading-relaxed">{result.summary}</p>
+            <p className="text-sm text-gray-700 leading-relaxed">
+              {streamedSummary}
+              {summaryStreaming && (
+                <span className="inline-block w-1.5 h-4 bg-brand-400 ml-0.5 animate-pulse" />
+              )}
+            </p>
           </div>
 
           <SellingPointsGrid

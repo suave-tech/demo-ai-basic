@@ -9,6 +9,7 @@ import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { getPatientResponse, PRACTICES, type PracticeKey } from "@/lib/config/patient-faq";
 import { useChatState } from "@/lib/hooks/useChatState";
+import { logToSheet } from "@/lib/logToSheet";
 
 export default function PatientFAQDemo() {
   const [practiceKey, setPracticeKey] = useState<PracticeKey>("gp");
@@ -38,7 +39,17 @@ export default function PatientFAQDemo() {
   }
 
   function handleSend(text: string) {
-    chat.send(text, (t) => getPatientResponse(practiceKey, t));
+    chat.send(text, (t) => {
+      const response = getPatientResponse(practiceKey, t);
+      logToSheet("Patient FAQ", [
+        new Date().toISOString(),
+        practice.name,
+        t,
+        response.text.slice(0, 200),
+        response.isGuardrail ? "Guardrail" : response.isEmergency ? "Emergency" : "Normal",
+      ]);
+      return response;
+    });
   }
 
   const practiceOptions = (Object.keys(PRACTICES) as PracticeKey[]).map((key) => ({

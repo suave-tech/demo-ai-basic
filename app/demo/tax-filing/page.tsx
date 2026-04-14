@@ -6,6 +6,8 @@ import { DemoLayout } from "@/components/templates/DemoLayout";
 import { FileUpload } from "@/components/ui/FileUpload";
 import { StepIndicator } from "@/components/ui/StepIndicator";
 import { US_STATES } from "@/lib/constants/locations";
+import { downloadBlob, generateTaxSummaryPDF } from "@/lib/generatePDF";
+import { logToSheet } from "@/lib/logToSheet";
 import {
   type BrokerageData,
   determineSchedules,
@@ -100,9 +102,21 @@ export default function TaxFilingDemo() {
       brokerage = await parseBrokerage(brokerageFile);
       setBrokerageData(brokerage);
     }
-    const flags = await determineSchedules(w2Data!, brokerage, deductions);
+    // biome-ignore lint/style/noNonNullAssertion: w2Data is guaranteed set at this step
+    const w2 = w2Data!;
+    const flags = await determineSchedules(w2, brokerage, deductions);
     setSchedules(flags);
     setStep(4);
+    logToSheet("Tax Filing", [
+      new Date().toISOString(),
+      w2.employerName,
+      formatCurrency(w2.wages),
+      formatCurrency(w2.federalWithheld),
+      flags.scheduleA ? "Yes" : "No",
+      flags.scheduleB ? "Yes" : "No",
+      flags.scheduleD ? "Yes" : "No",
+      selectedState,
+    ]);
     setLoading(false);
   }
 
@@ -498,21 +512,25 @@ export default function TaxFilingDemo() {
                       icon: "📊",
                       label: "ProSeries Import File",
                       detail: "CSV · All 1040 fields mapped",
+                      filename: "proseries-import.csv",
                     },
                     {
                       icon: "📄",
                       label: "Form 1040 (filled PDF)",
                       detail: "Federal return, all schedules attached",
+                      filename: "form-1040-return.pdf",
                     },
                     {
                       icon: "📋",
                       label: "State Return PDF",
                       detail: `${selectedState} · Pre-populated`,
+                      filename: `state-return-${selectedState}.pdf`,
                     },
                     {
                       icon: "📝",
                       label: "AI Extraction Log",
                       detail: "All fields, sources, confidence scores",
+                      filename: "extraction-log.pdf",
                     },
                   ].map((item) => (
                     <div
@@ -524,12 +542,41 @@ export default function TaxFilingDemo() {
                         <p className="text-sm font-medium">{item.label}</p>
                         <p className="text-xs text-gray-400">{item.detail}</p>
                       </div>
-                      <Button size="sm">Download</Button>
+                      <Button
+                        size="sm"
+                        onClick={() => {
+                          if (w2Data && form1040) {
+                            const blob = generateTaxSummaryPDF(
+                              w2Data,
+                              form1040,
+                              schedules,
+                              selectedState
+                            );
+                            downloadBlob(blob, item.filename);
+                          }
+                        }}
+                      >
+                        Download
+                      </Button>
                     </div>
                   ))}
                 </div>
                 <div className="flex gap-3">
-                  <Button fullWidth size="lg">
+                  <Button
+                    fullWidth
+                    size="lg"
+                    onClick={() => {
+                      if (w2Data && form1040) {
+                        const blob = generateTaxSummaryPDF(
+                          w2Data,
+                          form1040,
+                          schedules,
+                          selectedState
+                        );
+                        downloadBlob(blob, "tax-return-complete.pdf");
+                      }
+                    }}
+                  >
                     &check; Approve &amp; Export All
                   </Button>
                   <Button variant="secondary" onClick={reset}>

@@ -1,3 +1,12 @@
+import {
+  CATEGORY_PRIORITY,
+  DRAFT_REPLIES,
+  type EmailCategory,
+  type InboxPreset,
+  type MockEmail,
+  TRIAGE_RESULTS,
+} from "./config/email-cleanup";
+
 // Mock AI responses — replace with real Claude API calls when key is available
 
 export async function delay(ms = 1400) {
@@ -774,4 +783,29 @@ export async function generateReviewResponse(
   };
 
   return responses[sentiment]?.[tone] ?? responses[sentiment]?.Professional ?? "";
+}
+
+// ── Email Cleanup ────────────────────────────────────────────────────────────
+
+export interface TriagedEmail extends MockEmail {
+  category: EmailCategory;
+  draftReply?: string;
+}
+
+export async function triageInbox(
+  preset: InboxPreset,
+  emails: MockEmail[]
+): Promise<TriagedEmail[]> {
+  await delay(2200);
+  const results = TRIAGE_RESULTS[preset];
+  const triaged: TriagedEmail[] = emails.map((email) => ({
+    ...email,
+    category: results[email.id] ?? "FYI",
+    draftReply: DRAFT_REPLIES[email.id],
+  }));
+  // Sort by category priority
+  triaged.sort(
+    (a, b) => CATEGORY_PRIORITY.indexOf(a.category) - CATEGORY_PRIORITY.indexOf(b.category)
+  );
+  return triaged;
 }

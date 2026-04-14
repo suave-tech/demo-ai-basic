@@ -13,9 +13,13 @@
     "prepare": "lefthook install"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.88.0",
+    "googleapis": "^171.4.0",
+    "jspdf": "^4.2.1",
     "next": "16.2.1",
     "react": "^18",
-    "react-dom": "^18"
+    "react-dom": "^18",
+    "resend": "^6.11.0"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.4.8",

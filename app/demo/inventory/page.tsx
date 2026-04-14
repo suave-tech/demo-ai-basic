@@ -11,6 +11,7 @@ import {
   STATUS_BADGE,
   STATUS_STYLES,
 } from "@/lib/config/inventory";
+import { logToSheet } from "@/lib/logToSheet";
 import {
   getInventoryResponse,
   INVENTORY_PRESETS,
@@ -57,6 +58,13 @@ export default function InventoryDemo() {
     setChat((prev) => [
       ...prev,
       { id: Date.now() + 1, role: "assistant", text: res.text, purchaseOrder: res.purchaseOrder },
+    ]);
+    logToSheet("Inventory", [
+      new Date().toISOString(),
+      INVENTORY_PRESETS[businessType].businessName,
+      text,
+      res.text.slice(0, 200),
+      res.purchaseOrder ? "Yes" : "No",
     ]);
     setAiLoading(false);
   }

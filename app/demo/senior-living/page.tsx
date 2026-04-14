@@ -4,6 +4,8 @@ import { Button } from "@/components/atoms/Button";
 import { LoadingState } from "@/components/molecules/LoadingState";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { StepIndicator } from "@/components/ui/StepIndicator";
+import { downloadBlob, generateIntakePDF as generatePDF } from "@/lib/generatePDF";
+import { logToSheet } from "@/lib/logToSheet";
 import {
   delay,
   type EligibilityResult,
@@ -96,6 +98,15 @@ export default function SeniorLivingDemo() {
     }
     setStep(4);
     setCrmUpdated(true);
+    logToSheet("Senior Living", [
+      new Date().toISOString(),
+      data.name,
+      data.email,
+      data.careLevel,
+      `$${data.monthlyIncome}`,
+      result.status,
+      result.reason,
+    ]);
     setLoading(false);
   }
 
@@ -375,7 +386,16 @@ export default function SeniorLivingDemo() {
                   <h2 className="font-semibold text-gray-900">Intake PDF Generated</h2>
                   <p className="text-sm text-gray-500">{pdfName}</p>
                 </div>
-                <Button size="sm" className="ml-auto">
+                <Button
+                  size="sm"
+                  className="ml-auto"
+                  onClick={() => {
+                    if (prospect && eligibility) {
+                      const blob = generatePDF(prospect, eligibility);
+                      downloadBlob(blob, pdfName ?? "intake.pdf");
+                    }
+                  }}
+                >
                   Download PDF
                 </Button>
               </div>

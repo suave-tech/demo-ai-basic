@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { TypingIndicator } from "@/components/atoms/TypingIndicator";
 import { BusinessSwitcher } from "@/components/molecules/BusinessSwitcher";
 import { ChatInput } from "@/components/molecules/ChatInput";
@@ -8,28 +8,56 @@ import { SuggestionChips } from "@/components/molecules/SuggestionChips";
 import { SellingPointsGrid } from "@/components/organisms/SellingPointsGrid";
 import { DemoLayout } from "@/components/templates/DemoLayout";
 import { type BizKey, BUSINESSES, getAIResponse } from "@/lib/config/chat-widget";
-import { useChatState } from "@/lib/hooks/useChatState";
+import { logToSheet } from "@/lib/logToSheet";
+
+interface Msg {
+  id: number;
+  role: "bot" | "user";
+  text: string;
+  ts: Date;
+}
 
 export default function ChatWidgetDemo() {
   const [bizKey, setBizKey] = useState<BizKey>("retail");
   const [open, setOpen] = useState(false);
-  const chat = useChatState({ delayRange: { min: 900, max: 1500 } });
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [input, setInput] = useState("");
+  const [typing, setTyping] = useState(false);
+  const [chipsUsed, setChipsUsed] = useState(false);
+  const [aiAvailable, setAiAvailable] = useState(false);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
 
   const biz = BUSINESSES[bizKey];
 
+  // Check if real Claude API is available
+  useEffect(() => {
+    fetch("/api/chat")
+      .then((r) => r.json())
+      .then((d) => setAiAvailable(d.available === true))
+      .catch(() => setAiAvailable(false));
+  }, []);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: scroll on message change
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages, typing]);
+
   function switchBiz(key: string) {
     setBizKey(key as BizKey);
-    chat.reset();
+    setMessages([]);
+    setInput("");
+    setTyping(false);
+    setChipsUsed(false);
     setOpen(false);
   }
 
   function openChat() {
-    if (chat.messages.length === 0) {
-      chat.setMessages([
+    if (messages.length === 0) {
+      setMessages([
         {
           id: 0,
           role: "bot",
-          text: `Hi there! 👋 Welcome to ${biz.name}. How can I help you today?`,
+          text: `Hi there! Welcome to ${biz.name}. How can I help you today?`,
           ts: new Date(),
         },
       ]);
@@ -37,9 +65,73 @@ export default function ChatWidgetDemo() {
     setOpen(true);
   }
 
-  function handleSend(text: string) {
-    chat.send(text, (t) => ({ text: getAIResponse(bizKey, t) }));
-  }
+  const handleSend = useCallback(
+    async (text: string) => {
+      if (!text.trim() || typing) return;
+      setChipsUsed(true);
+      setInput("");
+
+      const userMsg: Msg = { id: Date.now(), role: "user", text, ts: new Date() };
+      setMessages((prev) => [...prev, userMsg]);
+      setTyping(true);
+
+      if (aiAvailable) {
+        // Stream from real Claude API
+        const botId = Date.now() + 1;
+        setMessages((prev) => [...prev, { id: botId, role: "bot", text: "", ts: new Date() }]);
+
+        try {
+          const res = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: text, bizKey }),
+          });
+
+          if (!res.ok || !res.body) throw new Error("Stream failed");
+
+          const reader = res.body.getReader();
+          const decoder = new TextDecoder();
+          let fullText = "";
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+            fullText += decoder.decode(value, { stream: true });
+            const captured = fullText;
+            setMessages((prev) => prev.map((m) => (m.id === botId ? { ...m, text: captured } : m)));
+          }
+
+          logToSheet("Chat Widget", [
+            new Date().toISOString(),
+            biz.name,
+            text,
+            fullText.slice(0, 200),
+          ]);
+        } catch {
+          // Fallback to mock on error
+          const response = getAIResponse(bizKey, text);
+          setMessages((prev) => prev.map((m) => (m.id === botId ? { ...m, text: response } : m)));
+        }
+      } else {
+        // Mock fallback
+        await new Promise((r) => setTimeout(r, 900 + Math.random() * 600));
+        const response = getAIResponse(bizKey, text);
+        setMessages((prev) => [
+          ...prev,
+          { id: Date.now() + 1, role: "bot", text: response, ts: new Date() },
+        ]);
+        logToSheet("Chat Widget", [
+          new Date().toISOString(),
+          biz.name,
+          text,
+          response.slice(0, 200),
+        ]);
+      }
+
+      setTyping(false);
+    },
+    [typing, aiAvailable, bizKey, biz.name]
+  );
 
   const bizOptions = (Object.keys(BUSINESSES) as BizKey[]).map((key) => ({
     key,
@@ -53,6 +145,13 @@ export default function ChatWidgetDemo() {
       maxWidth="lg"
     >
       <BusinessSwitcher options={bizOptions} activeKey={bizKey} onSelect={switchBiz} />
+
+      {aiAvailable && (
+        <div className="bg-green-50 border border-green-200 rounded-xl p-2.5 mb-4 flex items-center gap-2">
+          <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+          <span className="text-xs font-medium text-green-700">Live AI — powered by Claude</span>
+        </div>
+      )}
 
       {/* Mock website frame */}
       <div
@@ -143,24 +242,27 @@ export default function ChatWidgetDemo() {
                 className="flex-1 overflow-y-auto p-3 space-y-2 bg-gray-50"
                 style={{ maxHeight: 260 }}
               >
-                {chat.messages.map((msg) => (
+                {messages.map((msg) => (
                   <ChatMessage key={msg.id} role={msg.role} text={msg.text} timestamp={msg.ts} />
                 ))}
-                {chat.typing && <TypingIndicator />}
-                <div ref={chat.messagesEndRef} />
+                {typing &&
+                  !messages.some(
+                    (m) => m.role === "bot" && m.text === "" && m.id > Date.now() - 5000
+                  ) && <TypingIndicator />}
+                <div ref={messagesEndRef} />
               </div>
 
               {/* Chips */}
-              {!chat.chipsUsed && chat.messages.length === 1 && (
+              {!chipsUsed && messages.length === 1 && (
                 <SuggestionChips chips={biz.chips} onSelect={handleSend} />
               )}
 
               {/* Input */}
               <ChatInput
-                value={chat.input}
-                onChange={chat.setInput}
-                onSend={() => handleSend(chat.input)}
-                disabled={chat.typing}
+                value={input}
+                onChange={setInput}
+                onSend={() => handleSend(input)}
+                disabled={typing}
               />
             </div>
           </div>

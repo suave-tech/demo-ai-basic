@@ -89,6 +89,16 @@ export const demos: Demo[] = [
     href: "/demo/patient-faq",
     tags: ["Healthcare", "HIPAA", "Chat AI"],
   },
+  {
+    id: "email-cleanup",
+    title: "Email Inbox Cleanup",
+    subtitle: "AI-powered email triage",
+    description:
+      "Feed AI a messy inbox. It categorizes every email by priority, flags spam, and drafts replies for urgent items — in seconds.",
+    icon: "📧",
+    href: "/demo/email-cleanup",
+    tags: ["Productivity", "Email AI", "Automation"],
+  },
 ];
 
 export const ALL_TAGS = [...new Set(demos.flatMap((d) => d.tags))].sort();

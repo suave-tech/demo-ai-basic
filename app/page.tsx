@@ -90,6 +90,17 @@ const demos = [
     href: "/demo/patient-faq",
     tags: ["Healthcare", "HIPAA", "Chat AI"],
   },
+  {
+    id: "email-cleanup",
+
+    title: "Email Inbox Cleanup",
+    subtitle: "AI-powered email triage",
+    description:
+      "Feed AI a messy inbox. It categorizes every email by priority, flags spam, and drafts replies for urgent items — in seconds.",
+    icon: "📧",
+    href: "/demo/email-cleanup",
+    tags: ["Productivity", "Email AI", "Automation"],
+  },
 ];
 
 export default function HomePage() {
@@ -99,7 +110,7 @@ export default function HomePage() {
       <div className="mb-10 text-center">
         <h1 className="text-4xl font-bold text-gray-900 mb-3">AI Business Automation</h1>
         <p className="text-lg text-gray-500 max-w-2xl mx-auto">
-          Eight live demos showing how AI eliminates manual work across industries &mdash; from
+          Nine live demos showing how AI eliminates manual work across industries &mdash; from
           restaurants and salons to medical practices and accounting firms.
         </p>
       </div>
