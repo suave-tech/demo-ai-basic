@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { demos } from "@/lib/config/demos";
 import { verifySlackRequest } from "@/lib/slack";
 
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://demo.suavetech.solutions";
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL || "https://demo.suavetech.net";
 
 export async function POST(request: Request) {
   const body = await request.text();
@@ -79,7 +79,7 @@ export async function POST(request: Request) {
       elements: [
         {
           type: "mrkdwn",
-          text: `<${BASE_URL}|suavetech.solutions> — All demos use synthetic data`,
+          text: `<${BASE_URL}|suavetech.net> — All demos use synthetic data`,
         },
       ],
     },

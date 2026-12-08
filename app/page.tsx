@@ -156,7 +156,7 @@ export default function HomePage() {
 
       {/* Footer note */}
       <p className="text-center text-xs text-gray-400 mt-10">
-        Suave Tech Solutions &middot; suavetech.solutions &middot; All demos use synthetic data only
+        Suave Tech Solutions &middot; suavetech.net &middot; All demos use synthetic data only
       </p>
     </div>
   );

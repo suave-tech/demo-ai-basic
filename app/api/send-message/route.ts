@@ -33,7 +33,7 @@ export async function POST(request: Request) {
       <div style="background:#f9f9f9;padding:24px;border:1px solid #e5e5e5;border-top:none;border-radius:0 0 12px 12px">
         <p style="white-space:pre-wrap;line-height:1.6;color:#333">${body.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</p>
         <hr style="border:none;border-top:1px solid #e5e5e5;margin:20px 0" />
-        <p style="color:#999;font-size:12px">Sent from STS Demo — suavetech.solutions</p>
+        <p style="color:#999;font-size:12px">Sent from STS Demo — suavetech.net</p>
       </div>
     </div>`,
   });

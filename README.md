@@ -94,7 +94,7 @@ agents/                   # AI agent workflow guides
 
 ## Design System
 
-The application uses a custom brand palette derived from [suavetech.solutions](https://suavetech.solutions):
+The application uses a custom brand palette derived from [suavetech.net](https://suavetech.net):
 
 | Token | Hex | Usage |
 |-------|-----|-------|
